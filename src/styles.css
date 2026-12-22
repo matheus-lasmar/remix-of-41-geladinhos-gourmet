@@ -134,6 +134,13 @@
   --pedi-text-on-dark: oklch(1 0 0);
   --pedi-text-muted-on-dark: oklch(0.953 0.050 180.8);
   --pedi-success: oklch(0.527 0.137 150.1);
+  --snack-hero-background: oklch(0.98 0.018 80);
+  --snack-hero-glow: oklch(0.93 0.065 65);
+  --snack-hero-border: oklch(0.88 0.035 65);
+  --snack-action: oklch(0.4 0.13 320);
+  --snack-action-hover: oklch(0.33 0.11 320);
+  --snack-action-text: oklch(1 0 0);
+  --snack-hero-shadow: oklch(0.35 0.06 320 / 14%);
 }
 
 .dark {

@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import mainImage from "../assets/salgados-combo-principal.webp.asset.json";
 import styles from "../geladinhos.css?url";
+import themeStyles from "../styles.css?url";
 
 const title =
   "Kit de Salgados de Carnaval | Receitas, custos e combos";
@@ -13,8 +15,13 @@ export const Route = createFileRoute("/")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "stylesheet", href: styles }],
+    links: [
+      { rel: "stylesheet", href: themeStyles },
+      { rel: "stylesheet", href: styles },
+    ],
   }),
   component: Index,
 });
@@ -204,7 +211,7 @@ function Sample() {
 function Index() {
   return (
     <div className="g-page" id="topo">
-      <header className="hero">
+      <header className="hero hero-showcase">
         <div className="wrap">
           <a href="#topo" className="wordmark" aria-label="Kit de Salgados">
             <span aria-hidden="true">✦</span> KIT DE SALGADOS
@@ -219,13 +226,22 @@ function Index() {
               renda extra: monte seu cardápio, prepare por lote e calcule quanto
               cobrar.
             </p>
-            <div className="snack-mockup" role="img" aria-label="Mockup ilustrativo do Kit de Salgados com fichas de lote, custos e combos"><div className="mock-paper mock-back"><small>FICHA DE PRODUÇÃO</small><b>Rendimento por lote</b><span>Ingredientes · preparo · porções</span><i/><i/><i/></div><div className="mock-phone"><div className="mock-phone-top">KIT DE SALGADOS <span>● ● ●</span></div><div className="mock-cover"><small>GUIA DIGITAL</small><strong>Combos de<br/>Carnaval</strong><span>RECEITAS · CUSTOS · PRODUÇÃO</span><div className="snack-shapes"><b>✦</b><b>◒</b><b>✦</b></div></div><div className="mock-phone-bottom"><b>Ficha de lote</b><span>Rendimento e custo por porção</span><i/></div></div><div className="mock-paper mock-front"><small>EXEMPLO ILUSTRATIVO</small><b>Combo Folia</b><strong>25 porções</strong><span>Composição e custo editáveis</span><div className="mock-dots"><i/><i/><i/></div></div></div>
-            <div className="actions">
+            <div className="showcase-image-frame">
+              <img
+                className="showcase-image"
+                src={mainImage.url}
+                width={1904}
+                height={1328}
+                fetchPriority="high"
+                alt="Salgados variados com ficha de lote e caixa do Combo Folia"
+              />
+            </div>
+            <div className="actions showcase-actions">
               <a className="btn primary" href="#plano-completo">
                 Ver Plano Completo <span aria-hidden="true">↓</span>
               </a>
               <a className="btn secondary" href="#conteudo">
-                Conhecer o Kit
+                Ver Kit <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
