@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import mainImage from "../assets/salgados-combo-principal.webp.asset.json";
+import mainImage from "../assets/salgados-principal-atualizado.jpg.asset.json";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
@@ -218,8 +218,8 @@ function Index() {
           </a>
           <div className="hero-inner">
             <h1>
-              Kit de Salgados para Carnaval{" "}
-              <em>e calcule o custo por porção.</em>
+              <span className="showcase-title">Kit de Salgados para Carnaval</span>
+              <em>E calcule o custo por porção.</em>
             </h1>
             <p className="lead">
               Escolha os sabores com a família ou use o mesmo guia para fazer
