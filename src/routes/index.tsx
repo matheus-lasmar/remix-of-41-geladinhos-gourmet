@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import mainImage from "../assets/kit-salgados-completo.webp.asset.json";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
@@ -209,6 +209,20 @@ function Sample() {
 }
 
 function Index() {
+  const showcaseActionsRef = useRef<HTMLDivElement>(null);
+  const [showFloatingCta, setShowFloatingCta] = useState(false);
+
+  useEffect(() => {
+    const target = showcaseActionsRef.current;
+    if (!target) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowFloatingCta(!entry.isIntersecting),
+      { threshold: 0.01 },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="g-page" id="topo">
       <header className="hero hero-showcase">
@@ -237,7 +251,7 @@ function Index() {
                   alt="Kit de Salgados completo com receitas, planilha de custo, embalagens e cardápio de combos"
                 />
               </div>
-              <div className="actions showcase-actions">
+              <div className="actions showcase-actions" ref={showcaseActionsRef}>
                 <a className="btn primary" href="#plano-completo">
                   Ver Plano Completo <span aria-hidden="true">↓</span>
                 </a>
@@ -448,7 +462,7 @@ function Index() {
           <a href="#topo">Voltar ao topo ↑</a>
         </div>
       </footer>
-      <a href="#plano-completo" className="g-fixed">
+      <a href="#plano-completo" className={`g-fixed${showFloatingCta ? "" : " is-hidden"}`} aria-hidden={!showFloatingCta} tabIndex={showFloatingCta ? 0 : -1}>
         Ver Plano Completo <span aria-hidden="true">↓</span>
       </a>
     </div>
