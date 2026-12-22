@@ -625,3 +625,75 @@ input:focus-visible {
  .g-page .mock-paper b { font-size:13px; }
  .g-page .mock-paper span { font-size:8px; }
 }
+
+
+/* Paleta final: laranja, roxo e creme. */
+.g-page {
+  --ink: #35233f;
+  --accent-text: #713b78;
+  --berry: #e56b2f;
+  --cream: #fff4df;
+  --muted: #67566a;
+  --border: #ead9c8;
+  color: #35233f;
+  background: #fffaf1;
+}
+.g-page .hero.hero-showcase {
+  background:
+    radial-gradient(ellipse at 50% 82%, #f7dfc8 0%, transparent 67%),
+    linear-gradient(125deg, #fff3df 0%, #f3eaf5 100%);
+}
+.g-page .hero-showcase h1 { color: #35233f; }
+.g-page .hero-showcase h1 em { color: #713b78; }
+.g-page .hero-showcase .lead { color: #67566a; }
+.g-page .wordmark { color: #4c3155; }
+.g-page .wordmark span { color: #e56b2f; }
+.g-page .hero-tag {
+  color: #713b78;
+  border-color: #e6d2e7;
+  background: #fffaf1;
+}
+.g-page .showcase-actions .primary,
+.g-page .actions .primary,
+.g-page .g-fixed {
+  background: #e56b2f;
+  border: 2px solid #e56b2f;
+  color: #fff;
+  box-shadow: 0 8px 22px #9c4a2526;
+}
+.g-page .showcase-actions .primary:hover,
+.g-page .actions .primary:hover,
+.g-page .g-fixed:hover {
+  background: #c65320;
+  border-color: #c65320;
+}
+.g-page .showcase-actions .secondary {
+  background: #fff4df;
+  border: 2px solid #d9c5df;
+  color: #4c3155;
+  box-shadow: 0 5px 16px #4b2b450d;
+}
+.g-page .showcase-actions .secondary:hover {
+  background: #f3eaf5;
+  border-color: #a982b0;
+}
+.g-page .benefits { background: #f0e6f1; color: #35233f; }
+.g-page .tint { background: #fff3e4; }
+.g-page .teal { background: #f2eaf4; color: #35233f; }
+.g-page .teal .tag,
+.g-page .section-label { color: #713b78; }
+.g-page .card,
+.g-page .sample,
+.g-page .calc,
+.g-page .faq details {
+  border-color: #ead9c8;
+}
+.g-page .card { background: #fffaf1; }
+.g-page .sample { background: #fff0df; }
+.g-page .plan {
+  background: linear-gradient(145deg, #56345f, #3f2948);
+  color: #fffaf1;
+}
+.g-page .plan .tag { color: #ffd0ad; }
+.g-page .g-footer { background: #f0e6f1; color: #4c3155; }
+.g-page .g-footer a { color: #713b78; }
