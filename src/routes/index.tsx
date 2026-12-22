@@ -362,8 +362,6 @@ function Index() {
             </p>
           </div>
         </Section>
-        {/* Bônus e depoimentos ficam ocultos até haver material aprovado; preservar estes pontos de inserção. */}
-        <Section id="bonus" label="BÔNUS" heading="Materiais extras, se aprovados para esta versão."><div className="pending-note"><strong>Conteúdo pendente de confirmação.</strong><p>Nenhum bônus foi anunciado nesta prévia. O espaço será preenchido somente após aprovação do conteúdo e dos arquivos correspondentes.</p></div></Section>
         <Section
           id="passo-a-passo"
           label="COMO USAR"
