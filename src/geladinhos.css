@@ -737,3 +737,22 @@ input:focus-visible {
 .g-page .g-fixed.is-hidden {
   display: none;
 }
+
+.g-page .faq-payment-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 11px;
+  padding: 7px 11px;
+  border: 1px solid var(--berry);
+  border-radius: 8px;
+  color: var(--berry);
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
+}
+.g-page .faq-payment-link:hover {
+  background: var(--berry);
+  color: #fff;
+}
