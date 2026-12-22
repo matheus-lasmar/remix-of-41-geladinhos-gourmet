@@ -227,14 +227,6 @@ function Index() {
               cobrar.
             </p>
             <div className="showcase-layout">
-              <div className="actions showcase-actions">
-                <a className="btn primary" href="#plano-completo">
-                  Ver Plano Completo <span aria-hidden="true">↓</span>
-                </a>
-                <a className="btn secondary" href="#conteudo">
-                  Ver Kit <span aria-hidden="true">↓</span>
-                </a>
-              </div>
               <div className="showcase-image-frame">
                 <img
                   className="showcase-image"
@@ -244,6 +236,14 @@ function Index() {
                   fetchPriority="high"
                   alt="Kit de Salgados completo com receitas, planilha de custo, embalagens e cardápio de combos"
                 />
+              </div>
+              <div className="actions showcase-actions">
+                <a className="btn primary" href="#plano-completo">
+                  Ver Plano Completo <span aria-hidden="true">↓</span>
+                </a>
+                <a className="btn secondary" href="#plano-completo">
+                  Ver Kit <span aria-hidden="true">↓</span>
+                </a>
               </div>
             </div>
           </div>
@@ -381,7 +381,6 @@ function Index() {
             ))}
           </ol>
         </Section>
-        <Section id="depoimentos" label="DEPOIMENTOS" heading="Relatos de clientes, quando houver autorização."><div className="pending-note"><strong>Depoimentos não inseridos.</strong><p>Esta seção permanece reservada. Só serão publicados relatos reais, verificáveis e autorizados.</p></div></Section>
         <Section
           id="planos"
           label="PLANO COMPLETO"
@@ -436,6 +435,9 @@ function Index() {
           <div className="actions">
             <a className="btn primary" href="#plano-completo">
               Ver Plano Completo <span aria-hidden="true">↓</span>
+            </a>
+            <a className="btn secondary" href="#topo">
+              Voltar ao topo ↑
             </a>
           </div>
         </Section>
