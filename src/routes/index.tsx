@@ -225,7 +225,7 @@ function Index() {
               <a className="btn primary" href="#plano-completo">
                 Ver Plano Completo <span aria-hidden="true">↓</span>
               </a>
-              <a className="btn secondary" href="#amostras">
+              <a className="btn secondary" href="#conteudo">
                 Conhecer o Kit
               </a>
             </div>
