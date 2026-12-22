@@ -487,10 +487,14 @@ input:focus-visible {
 .g-page .hero-showcase h1 em { display: block; margin-top: 10px; font-size: .78em; font-weight: 850; }
 .g-page .hero-showcase .lead { max-width: 700px; margin: 16px auto 24px; font-size: 1rem; }
 .g-page .showcase-layout {
-  display: grid;
-  grid-template-columns: minmax(220px, .65fr) minmax(0, 1.7fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 32px;
+  gap: 18px;
+}
+.g-page .showcase-image-frame {
+  width: min(100%, 620px);
+  margin: 0 auto;
 }
 .g-page .showcase-image-frame {
   width: 100%;
