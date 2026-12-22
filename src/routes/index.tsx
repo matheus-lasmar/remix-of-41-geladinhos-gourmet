@@ -210,7 +210,6 @@ function Index() {
             <span aria-hidden="true">✦</span> KIT DE SALGADOS
           </a>
           <div className="hero-inner">
-            <p className="tag hero-tag">PRÉVIA DE PRODUTO DIGITAL · CARNAVAL</p>
             <h1>
               Kit de Salgados para Carnaval{" "}
               <em>e calcule o custo por porção.</em>
