@@ -491,8 +491,8 @@ input:focus-visible {
   margin: 0 auto;
   overflow: hidden;
   border-radius: 24px;
-  background: #fffaf1;
-  border: 1px solid #fffaf1;
+  background: transparent;
+  border: 0;
   box-shadow: none;
 }
 .g-page .showcase-image {
