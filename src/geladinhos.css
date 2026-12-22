@@ -701,7 +701,7 @@ input:focus-visible {
 
 /* CTAs do topo: texto sempre em uma única linha. */
 .g-page .showcase-actions {
-  width: min(100%, 460px);
+  width: min(100%, 390px);
   align-items: stretch;
   margin-inline: auto;
 }
@@ -722,7 +722,7 @@ input:focus-visible {
     gap: 16px;
   }
   .g-page .showcase-actions {
-    width: min(100%, 440px);
+    width: min(100%, 370px);
     gap: 12px;
   }
   .g-page .showcase-actions .btn {
@@ -731,4 +731,9 @@ input:focus-visible {
     font-size: .94rem;
     white-space: nowrap;
   }
+}
+
+/* O CTA flutuante só aparece depois que os botões do topo saem da tela. */
+.g-page .g-fixed.is-hidden {
+  display: none;
 }
