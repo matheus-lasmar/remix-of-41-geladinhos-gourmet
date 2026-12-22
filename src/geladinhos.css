@@ -831,3 +831,65 @@ input:focus-visible {
   border-color: #a887b4 !important;
 }
 .g-page .showcase-image-frame { background: transparent !important; }
+
+
+/* FIX DE TEMA: impede que o navegador force a página para modo escuro. */
+:root,
+html,
+body {
+  color-scheme: only light !important;
+}
+
+html,
+body {
+  background: #fffaf1 !important;
+  color: #3f2850 !important;
+}
+
+body:has(.g-page) {
+  background: #fffaf1 !important;
+  color: #3f2850 !important;
+}
+
+.g-page {
+  color-scheme: only light !important;
+  background-color: #fffaf1 !important;
+  color: #3f2850 !important;
+  forced-color-adjust: none;
+}
+
+.g-page .benefits,
+.g-page .teal,
+.g-page .g-footer {
+  background-color: #f0e7f3 !important;
+  color: #3f2850 !important;
+}
+
+.g-page .tint,
+.g-page .card,
+.g-page .calc,
+.g-page .faq details {
+  background-color: #fffaf1 !important;
+  color: #3f2850 !important;
+}
+
+.g-page .sample {
+  background-color: #fff0df !important;
+  color: #3f2850 !important;
+}
+
+.g-page .highlight,
+.g-page output,
+.g-page .plan {
+  background: #eee2f1 !important;
+  color: #3f2850 !important;
+}
+
+.g-page .plan .tag {
+  color: #704080 !important;
+}
+
+.g-page .hero,
+.g-page .hero.hero-showcase {
+  background: linear-gradient(125deg, #fff4df 0%, #f2e8f5 100%) !important;
+}
