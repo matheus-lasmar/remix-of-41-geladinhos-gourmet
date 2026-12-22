@@ -206,9 +206,8 @@ function Index() {
     <div className="g-page" id="topo">
       <header className="hero">
         <div className="wrap">
-          <a href="#topo" className="wordmark">
-            <span aria-hidden="true">✦</span> 41 GELADINHOS{" "}
-            <strong>GOURMET</strong>
+          <a href="#topo" className="wordmark" aria-label="Kit de Salgados">
+            <span aria-hidden="true">✦</span> KIT DE SALGADOS
           </a>
           <div className="hero-inner">
             <p className="tag hero-tag">PRÉVIA DE PRODUTO DIGITAL · CARNAVAL</p>
@@ -221,13 +220,13 @@ function Index() {
               renda extra: monte seu cardápio, prepare por lote e calcule quanto
               cobrar.
             </p>
-            <div className="snack-mockup" role="img" aria-label="Mockup ilustrativo do Kit de Salgados com fichas de lote, custos e combos"><div className="mock-paper mock-back"><small>FICHA DE PRODUÇÃO</small><b>Rendimento por lote</b><span>Ingredientes · preparo · porções</span><i/><i/><i/></div><div className="mock-phone"><div className="mock-phone-top">KIT DE SALGADOS <span>● ● ●</span></div><div className="mock-cover"><small>GUIA DIGITAL</small><strong>Combos de<br/>Carnaval</strong><span>RECEITAS · CUSTOS · PRODUÇÃO</span><div className="snack-shapes"><b>✦</b><b>◒</b><b>✦</b></div></div><div className="mock-phone-bottom"><b>Ficha de lote</b><span>Rendimento e custo por porção</span><i/></div></div><div className="mock-paper mock-front"><small>EXEMPLO ILUSTRATIVO</small><b>Combo Folia</b><strong>25 porções</strong><span>Composição e custo editáveis</span><div className="mock-dots"><i/><i/><i/></div></div></div>
+            <img className="hero-art" src="/salgados-hero.webp" alt="Kit de Salgados: fichas de lote, combos de Carnaval e variedade de salgados" />
             <div className="actions">
               <a className="btn primary" href="#plano-completo">
                 Ver Plano Completo <span aria-hidden="true">↓</span>
               </a>
               <a className="btn secondary" href="#amostras">
-                Ver ficha e combos
+                Conhecer o Kit
               </a>
             </div>
           </div>
