@@ -756,3 +756,78 @@ input:focus-visible {
   background: var(--berry);
   color: #fff;
 }
+
+
+/* PALETA ÚNICA DEFINITIVA: LARANJA, CREME E ROXO. */
+.g-page {
+  --ink: #3f2850;
+  --accent-text: #704080;
+  --berry: #e87532;
+  --cream: #fff4df;
+  --muted: #66556d;
+  --border: #e8d8c5;
+  --snack-hero-glow: #f7dfc8;
+  --snack-hero-background: #fff4df;
+  --snack-action: #e87532;
+  --snack-action-text: #ffffff;
+  --snack-action-hover: #cf6024;
+  --snack-hero-shadow: #70408022;
+  color: #3f2850 !important;
+  background: #fffaf1 !important;
+  color-scheme: light;
+}
+.g-page .hero,
+.g-page .hero.hero-showcase {
+  background:
+    radial-gradient(ellipse at 50% 82%, #f8dfc7 0%, transparent 68%),
+    linear-gradient(125deg, #fff4df 0%, #f2e8f5 100%) !important;
+}
+.g-page .hero-showcase h1,
+.g-page h2,
+.g-page h3,
+.g-page .wordmark { color: #3f2850; }
+.g-page .hero-showcase h1 em,
+.g-page .tag,
+.g-page .section-label { color: #704080; }
+.g-page .hero-showcase .lead { color: #66556d; }
+.g-page .benefits,
+.g-page .teal,
+.g-page .g-footer { background: #f0e7f3 !important; color: #3f2850; }
+.g-page .tint { background: #fff1df !important; }
+.g-page .card,
+.g-page .calc,
+.g-page .faq details { background: #fffaf1 !important; }
+.g-page .sample { background: #fff0df !important; }
+.g-page .highlight,
+.g-page output { background: #f1e8f4 !important; }
+.g-page .plan {
+  background: #eee2f1 !important;
+  color: #3f2850 !important;
+  border: 1px solid #d8c3df;
+}
+.g-page .plan .tag { color: #704080 !important; }
+.g-page .showcase-actions .primary,
+.g-page .actions .primary,
+.g-page .g-fixed {
+  background: #e87532 !important;
+  border: 2px solid #e87532 !important;
+  color: #fff !important;
+}
+.g-page .showcase-actions .primary:hover,
+.g-page .actions .primary:hover,
+.g-page .g-fixed:hover {
+  background: #cf6024 !important;
+  border-color: #cf6024 !important;
+}
+.g-page .showcase-actions .secondary,
+.g-page .actions .secondary {
+  background: #fff4df !important;
+  border: 2px solid #cdb6d5 !important;
+  color: #563665 !important;
+}
+.g-page .showcase-actions .secondary:hover,
+.g-page .actions .secondary:hover {
+  background: #f1e8f4 !important;
+  border-color: #a887b4 !important;
+}
+.g-page .showcase-image-frame { background: transparent !important; }
