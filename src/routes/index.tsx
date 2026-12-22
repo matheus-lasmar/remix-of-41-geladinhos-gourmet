@@ -79,7 +79,7 @@ const faq = [
   ],
   [
     "Já posso comprar?",
-    "Ainda não. Esta é uma prévia para revisão e não recebe pagamentos.",
+    "Sim, já pode comprar, é só ir até o checkout.",
   ],
 ];
 const brl = (value: number) =>
@@ -436,6 +436,11 @@ function Index() {
               <details key={q}>
                 <summary>{q}</summary>
                 <p>{a}</p>
+                {q === "Já posso comprar?" && (
+                  <a className="faq-payment-link" href="#plano-completo">
+                    Ver formas de pagamento
+                  </a>
+                )}
               </details>
             ))}
           </div>
