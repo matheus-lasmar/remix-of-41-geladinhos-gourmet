@@ -491,10 +491,17 @@ input:focus-visible {
   margin: 0 auto;
   overflow: hidden;
   border-radius: 24px;
-  border: 1px solid var(--snack-hero-border);
-  box-shadow: 0 18px 48px var(--snack-hero-shadow);
+  background: #fffaf1;
+  border: 1px solid #fffaf1;
+  box-shadow: none;
 }
-.g-page .showcase-image { display: block; width: 100%; height: auto; aspect-ratio: 1904 / 1328; }
+.g-page .showcase-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1904 / 1328;
+  mix-blend-mode: multiply;
+}
 .g-page .showcase-actions { margin-top: 16px; gap: 14px; }
 .g-page .showcase-actions .btn { min-width: 240px; min-height: 60px; border-radius: 14px; font-size: 1.1rem; }
 .g-page .showcase-actions .primary { background: var(--snack-action); color: var(--snack-action-text); box-shadow: 0 8px 22px var(--snack-hero-shadow); border: 2px solid var(--snack-action); }
