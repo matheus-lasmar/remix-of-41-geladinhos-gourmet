@@ -3,9 +3,9 @@ import { useState, type ReactNode } from "react";
 import styles from "../geladinhos.css?url";
 
 const title =
-  "41 Geladinhos Gourmet | Para fazer em casa ou vender no Carnaval";
+  "Kit de Salgados de Carnaval | Receitas, custos e combos";
 const description =
-  "41 receitas de geladinho gourmet para fazer em família ou montar um cardápio para vender no Carnaval, com método de produção por lote e precificação.";
+  "Receitas organizadas por lote para fazer em família ou montar um cardápio para vender no Carnaval, com método de produção por lote e precificação.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -22,53 +22,53 @@ export const Route = createFileRoute("/")({
 const contents = [
   [
     "01",
-    "41 receitas de geladinho gourmet",
-    "Clássicos cremosos, sabores de frutas e combinações de sobremesa, em fichas com ingredientes, preparo e rendimento.",
+    "Receitas organizadas por lote",
+    "Fichas com ingredientes, preparo e rendimento para adaptar à sua produção.",
   ],
   [
     "02",
-    "Calculadora por lote",
-    "Some ingredientes e embalagens e divida pelo número de unidades que você pode vender.",
+    "Planilha de custo",
+    "Registre ingredientes, embalagens, rendimento e perdas para visualizar o custo por porção.",
   ],
   [
     "03",
-    "Cardápio editável",
-    "Escolha seus primeiros sabores, monte combos e atualize os preços quando seus custos mudarem.",
+    "Sugestões de embalagem",
+    "Referências para organizar porções, combos e transporte conforme o produto.",
   ],
   [
     "04",
-    "Método para vender no Carnaval",
-    "Planeje o primeiro lote, calcule o custo por unidade, embale, organize os pedidos e teste quais sabores vale repor.",
+    "Cardápio com três combos",
+    "Uma base de cardápio para apresentar opções e ajustar composição e preço aos seus custos.",
   ],
 ];
 const faq = [
   [
-    "Serve para quem quer fazer só para a família?",
-    "Sim. Você pode usar as fichas para escolher sabores e preparar em casa. A calculadora, o cardápio e o método de venda são para quem quiser oferecer por encomenda ou em eventos.",
+    "Serve para quem já recebe encomendas?",
+    "Sim. A proposta é ajudar quem já produz ou vende a organizar receitas por lote, custos, embalagens e combos.",
   ],
   [
-    "O guia mostra quais sabores mais vendem no Carnaval?",
-    "O guia sugere sabores para montar e testar um cardápio. A melhor saída varia conforme o local, o público e o preço.",
+    "Como funciona o cálculo de custo?",
+    "Informe custos de ingredientes e embalagens, rendimento e perdas. A simulação mostra o custo do lote e por porção. Considere também mão de obra, energia, transporte e taxas.",
   ],
   [
-    "Preciso começar com muitos sabores?",
-    "Não. A proposta é começar com um cardápio pequeno e ampliar conforme a procura e sua capacidade de produção.",
+    "Preciso de equipamentos específicos?",
+    "Isso depende dos salgados escolhidos, do volume de produção e da estrutura que você já utiliza. A prévia não define uma lista universal.",
   ],
   [
-    "A calculadora define o meu preço de venda?",
-    "Não. Ela mostra o custo com os dados informados. Para definir o preço, considere também mão de obra, energia, transporte, taxas e a margem que deseja.",
+    "O material ensina conservação?",
+    "Orientações de conservação devem seguir referências técnicas e sanitárias validadas. Esta prévia não estabelece prazos de validade.",
   ],
   [
-    "Preciso usar as mesmas embalagens do exemplo?",
-    "Não. Use o custo da embalagem e o rendimento do lote que você realmente produz.",
+    "Como organizar a entrega?",
+    "Planeje embalagem, quantidade, identificação do pedido e transporte de acordo com o produto e as condições adequadas de conservação.",
   ],
   [
     "O material é físico ou digital?",
     "O formato previsto é digital: 41 receitas, método de venda, calculadora e cardápio editável.",
   ],
   [
-    "Qual é a validade dos geladinhos?",
-    "O prazo depende da receita, do processo e das condições de conservação. A prévia não estabelece validade ou protocolo de armazenamento.",
+    "Os números apresentados são reais?",
+    "Não. Os valores são exemplos ilustrativos. Substitua-os pelos custos e rendimentos da sua produção.",
   ],
   [
     "Já posso comprar?",
@@ -128,9 +128,9 @@ function Sample() {
     <div className="sample">
       <div className="sample-copy">
         <p className="tag">EXEMPLO ILUSTRATIVO</p>
-        <h3>Quanto custa o seu lote?</h3>
+        <h3>Quanto custa cada porção?</h3>
         <p>
-          Altere os números e veja o custo por unidade vendável. Neste exemplo,
+          Altere os números e veja o custo por porção vendável. Neste exemplo,
           contamos todo o custo do lote, inclusive das unidades que não serão
           vendidas.
         </p>
@@ -139,7 +139,7 @@ function Sample() {
       <div className="calc">
         <div className="fields">
           <label>
-            Unidades produzidas
+            Porções produzidas
             <input
               type="number"
               min={1}
@@ -149,7 +149,7 @@ function Sample() {
             />
           </label>
           <label>
-            Unidades perdidas
+            Perdas (porções)
             <input
               type="number"
               min={0}
@@ -183,10 +183,10 @@ function Sample() {
           {valid ? (
             <>
               <span>
-                {units} unidades vendáveis · lote de {brl(cost)}
+                {units} porções aproveitáveis · lote de {brl(cost)}
               </span>
               <strong>
-                {brl(cost / units)} <small>por unidade</small>
+                {brl(cost / units)} <small>por porção</small>
               </strong>
             </>
           ) : (
@@ -211,38 +211,23 @@ function Index() {
             <strong>GOURMET</strong>
           </a>
           <div className="hero-inner">
-            <p className="tag hero-tag">GUIA DIGITAL · RECEITAS E VENDA</p>
+            <p className="tag hero-tag">PRÉVIA DE PRODUTO DIGITAL · CARNAVAL</p>
             <h1>
-              41 Geladinhos Gourmet{" "}
-              <em>para fazer em casa ou vender no Carnaval.</em>
+              Kit de Salgados para Carnaval{" "}
+              <em>e calcule o custo por porção.</em>
             </h1>
             <p className="lead">
               Escolha os sabores com a família ou use o mesmo guia para fazer
               renda extra: monte seu cardápio, prepare por lote e calcule quanto
               cobrar.
             </p>
-            <picture>
-              <source
-                type="image/avif"
-                srcSet="/geladinhos-hero-520.avif 520w, /geladinhos-hero-1000.avif 1000w"
-                sizes="(max-width: 700px) calc(100vw - 32px), 780px"
-              />
-              <img
-                className="hero-art"
-                src="/geladinhos-hero.webp"
-                alt="Mockup ilustrativo do guia 41 Geladinhos Gourmet, com sabores de morango, chocolate e creme, ficha de lote e calculadora"
-                width={1000}
-                height={590}
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
+            <div className="snack-mockup" role="img" aria-label="Mockup ilustrativo do Kit de Salgados com fichas de lote, custos e combos"><div className="mock-paper mock-back"><small>FICHA DE PRODUÇÃO</small><b>Rendimento por lote</b><span>Ingredientes · preparo · porções</span><i/><i/><i/></div><div className="mock-phone"><div className="mock-phone-top">KIT DE SALGADOS <span>● ● ●</span></div><div className="mock-cover"><small>GUIA DIGITAL</small><strong>Combos de<br/>Carnaval</strong><span>RECEITAS · CUSTOS · PRODUÇÃO</span><div className="snack-shapes"><b>✦</b><b>◒</b><b>✦</b></div></div><div className="mock-phone-bottom"><b>Ficha de lote</b><span>Rendimento e custo por porção</span><i/></div></div><div className="mock-paper mock-front"><small>EXEMPLO ILUSTRATIVO</small><b>Combo Folia</b><strong>25 porções</strong><span>Composição e custo editáveis</span><div className="mock-dots"><i/><i/><i/></div></div></div>
             <div className="actions">
               <a className="btn primary" href="#plano-completo">
                 Ver Plano Completo <span aria-hidden="true">↓</span>
               </a>
               <a className="btn secondary" href="#amostras">
-                Ver sabores e amostra
+                Ver ficha e combos
               </a>
             </div>
           </div>
@@ -251,31 +236,31 @@ function Index() {
       <main>
         <section className="benefits" aria-label="Benefícios">
           <div className="wrap benefits-inner">
-            <span>✓ 41 receitas</span>
-            <span>✓ Preparo e rendimento por lote</span>
-            <span>✓ Cardápio e método de venda</span>
+            <span>✓ Receitas por lote</span>
+            <span>✓ Cálculo de custos</span>
+            <span>✓ Embalagens e três combos</span>
           </div>
         </section>
         <Section
           id="amostras"
-          label="PROVE A IDEIA"
-          heading="Quais sabores entram no seu primeiro lote?"
+          label="AMOSTRAS DO MATERIAL"
+          heading="Veja como organizar um lote e um combo."
         >
           <div className="cards" style={{ marginBottom: 20 }}>
             <article className="card">
-              <p className="tag">CHOCOLATE</p>
-              <h3>Brigadeiro cremoso</h3>
-              <p>Um sabor de sobremesa para abrir o cardápio.</p>
+              <p className="tag">FICHA DE LOTE · EXEMPLO</p>
+              <h3>Produção organizada</h3>
+              <p>Quantidade prevista, ingredientes, rendimento aproveitável e custo de embalagem reunidos em uma ficha.</p>
             </article>
             <article className="card">
-              <p className="tag">MORANGO</p>
-              <h3>Morango com creme</h3>
-              <p>Fruta e cremosidade em um mesmo geladinho.</p>
+              <p className="tag">COMBO · EXEMPLO</p>
+              <h3>Combo Folia</h3>
+              <p>Composição demonstrativa para apresentar variedade, quantidade e preço calculado.</p>
             </article>
             <article className="card">
-              <p className="tag">CREME</p>
-              <h3>Leite em pó cremoso</h3>
-              <p>Um clássico para provar em casa ou oferecer no combo.</p>
+              <p className="tag">EXEMPLO ILUSTRATIVO</p>
+              <h3>Ficha de lote</h3>
+              <p>Valores fictícios, apenas para demonstrar a organização.</p>
             </article>
           </div>
           <Sample />
@@ -283,19 +268,19 @@ function Index() {
         <Section
           id="metodo"
           label="MÉTODO"
-          heading="Um guia, dois jeitos de usar."
+          heading="Organize a produção antes de aceitar o próximo pedido."
           tone="teal"
         >
           <div className="compare">
             <article className="card">
-              <h3>Para fazer em casa</h3>
+              <h3>Quando cada pedido é anotado de um jeito</h3>
               <p>
                 Escolha os sabores com a família, use o rendimento da ficha para
                 ajustar a quantidade e prepare o lote para compartilhar.
               </p>
             </article>
             <article className="card">
-              <h3>Para vender no Carnaval</h3>
+              <h3>Com fichas e planejamento</h3>
               <p>
                 Comece com três a cinco sabores, faça um lote piloto, anote
                 custos e perdas, defina preços e combos e reponha conforme a
@@ -307,7 +292,7 @@ function Index() {
         <Section
           id="conteudo"
           label="POR DENTRO DO KIT"
-          heading="41 receitas e um método do preparo à venda."
+          heading="O que está previsto no Kit de Salgados."
         >
           <div className="cards">
             {contents.map(([no, name, body]) => (
@@ -321,25 +306,25 @@ function Index() {
         </Section>
         <Section
           id="comparacao"
-          label="NA PRÁTICA"
-          heading="Do preço no chute ao custo anotado."
+          label="COMPARAÇÃO DE PROCESSO"
+          heading="Do controle disperso para uma rotina documentada."
           tone="tint"
         >
           <div className="compare">
             <article className="card">
-              <h3>Sem uma ficha de lote</h3>
+              <h3>Processo sem ficha</h3>
               <ul>
-                <li>Embalagem costuma ficar fora da conta.</li>
-                <li>A porção e o rendimento mudam a cada preparo.</li>
-                <li>O preço começa pelo que o vizinho cobra.</li>
+                <li>Custos anotados em lugares diferentes.</li>
+                <li>Rendimento nem sempre registrado.</li>
+                <li>Embalagem pode ficar fora da conta.</li>
               </ul>
             </article>
             <article className="card highlight">
-              <h3>Com a proposta do kit</h3>
+              <h3>Processo com o material</h3>
               <ul>
-                <li>Ingredientes e embalagens na mesma conta.</li>
-                <li>Rendimento vendável registrado.</li>
-                <li>Custo real como ponto de partida do preço.</li>
+                <li>Ingredientes e embalagens na mesma ficha.</li>
+                <li>Rendimento e perdas registrados.</li>
+                <li>Base organizada para avaliar combos.</li>
               </ul>
             </article>
           </div>
@@ -347,7 +332,7 @@ function Index() {
         <Section
           id="material"
           label="MATERIAL DIGITAL"
-          heading="Consulte na cozinha, no celular ou no computador."
+          heading="Consulte as fichas durante o planejamento."
           tone="teal"
         >
           <div className="material">
@@ -362,18 +347,18 @@ function Index() {
           </div>
         </Section>
         {/* Bônus e depoimentos ficam ocultos até haver material aprovado; preservar estes pontos de inserção. */}
-        <div id="bonus" hidden />
+        <Section id="bonus" label="BÔNUS" heading="Materiais extras, se aprovados para esta versão."><div className="pending-note"><strong>Conteúdo pendente de confirmação.</strong><p>Nenhum bônus foi anunciado nesta prévia. O espaço será preenchido somente após aprovação do conteúdo e dos arquivos correspondentes.</p></div></Section>
         <Section
           id="passo-a-passo"
           label="COMO USAR"
-          heading="Da escolha do sabor ao primeiro lote."
+          heading="Da receita ao combo planejado."
         >
           <ol className="cards steps">
             {[
-              "Escolha seus primeiros sabores",
-              "Prepare e confira o rendimento",
-              "Separe para casa ou calcule o preço",
-              "Se for vender, monte seus combos",
+              "Escolha as receitas e defina o lote",
+              "Registre ingredientes, rendimento e perdas",
+              "Some embalagem e calcule o custo por porção",
+              "Monte e revise os três combos do cardápio",
             ].map((step, i) => (
               <li className="card" key={step}>
                 <span className="step-no">{i + 1}</span>
@@ -382,30 +367,30 @@ function Index() {
             ))}
           </ol>
         </Section>
-        <div id="depoimentos" hidden />
+        <Section id="depoimentos" label="DEPOIMENTOS" heading="Relatos de clientes, quando houver autorização."><div className="pending-note"><strong>Depoimentos não inseridos.</strong><p>Esta seção permanece reservada. Só serão publicados relatos reais, verificáveis e autorizados.</p></div></Section>
         <Section
           id="planos"
           label="PLANO COMPLETO"
-          heading="As 41 receitas e o método completo em um só guia."
+          heading="Conheça a proposta do material completo."
           tone="tint"
         >
           <article id="plano-completo" className="plan">
-            <p className="tag">ACESSO DIGITAL</p>
-            <h3>41 Geladinhos Gourmet</h3>
+            <p className="tag">PLANO COMPLETO · PRÉVIA</p>
+            <h3>Kit de Salgados para Carnaval</h3>
             <ul>
               {contents.map(([, name]) => (
                 <li key={name}>✓ {name}</li>
               ))}
             </ul>
             <button type="button" className="btn primary" disabled>
-              Checkout indisponível na prévia
+              Pagamento indisponível nesta prévia
             </button>
           </article>
         </Section>
         <Section
           id="informacoes"
           label="INFORMAÇÕES IMPORTANTES"
-          heading="Planeje com os números do seu próprio negócio."
+          heading="Use os seus próprios dados para planejar."
         >
           <p className="section-text">
             Custos variam conforme região, porção e fornecedor. A simulação é
@@ -431,7 +416,7 @@ function Index() {
         <Section
           id="oferta-final"
           label="41 GELADINHOS GOURMET"
-          heading="Faça seus sabores favoritos em casa ou monte seu cardápio de Carnaval."
+          heading="Organize receitas, custos e combos antes do próximo evento."
           tone="teal"
         >
           <div className="actions">
@@ -443,7 +428,7 @@ function Index() {
       </main>
       <footer className="g-footer">
         <div className="wrap">
-          <strong>41 Geladinhos Gourmet</strong>
+          <strong>Kit de Salgados para Carnaval</strong>
           <a href="#topo">Voltar ao topo ↑</a>
         </div>
       </footer>
