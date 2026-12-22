@@ -64,7 +64,7 @@ const faq = [
   ],
   [
     "O material é físico ou digital?",
-    "O formato previsto é digital: 41 receitas, método de venda, calculadora e cardápio editável.",
+    "A proposta é um material digital para consulta em celular ou computador, com fichas por lote, planilha de custos, sugestões de embalagem e cardápio com três combos.",
   ],
   [
     "Os números apresentados são reais?",
@@ -415,7 +415,7 @@ function Index() {
         </Section>
         <Section
           id="oferta-final"
-          label="41 GELADINHOS GOURMET"
+          label="KIT DE SALGADOS PARA CARNAVAL"
           heading="Organize receitas, custos e combos antes do próximo evento."
           tone="teal"
         >
