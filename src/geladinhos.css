@@ -500,7 +500,7 @@ input:focus-visible {
   width: 100%;
   height: auto;
   aspect-ratio: 1904 / 1328;
-  mix-blend-mode: multiply;
+  mix-blend-mode: screen;
 }
 .g-page .showcase-actions { margin-top: 16px; gap: 14px; }
 .g-page .showcase-actions .btn { min-width: 240px; min-height: 60px; border-radius: 14px; font-size: 1.1rem; }
