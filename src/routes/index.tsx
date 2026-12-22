@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import mainImage from "../assets/salgados-principal-atualizado.jpg.asset.json";
+import mainImage from "../assets/kit-salgados-completo.webp.asset.json";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
@@ -226,23 +226,25 @@ function Index() {
               renda extra: monte seu cardápio, prepare por lote e calcule quanto
               cobrar.
             </p>
-            <div className="showcase-image-frame">
-              <img
-                className="showcase-image"
-                src={mainImage.url}
-                width={1904}
-                height={1328}
-                fetchPriority="high"
-                alt="Salgados variados com ficha de lote e caixa do Combo Folia"
-              />
-            </div>
-            <div className="actions showcase-actions">
-              <a className="btn primary" href="#plano-completo">
-                Ver Plano Completo <span aria-hidden="true">↓</span>
-              </a>
-              <a className="btn secondary" href="#conteudo">
-                Ver Kit <span aria-hidden="true">↓</span>
-              </a>
+            <div className="showcase-layout">
+              <div className="actions showcase-actions">
+                <a className="btn primary" href="#plano-completo">
+                  Ver Plano Completo <span aria-hidden="true">↓</span>
+                </a>
+                <a className="btn secondary" href="#conteudo">
+                  Ver Kit <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+              <div className="showcase-image-frame">
+                <img
+                  className="showcase-image"
+                  src={mainImage.url}
+                  width={1824}
+                  height={1376}
+                  fetchPriority="high"
+                  alt="Kit de Salgados completo com receitas, planilha de custo, embalagens e cardápio de combos"
+                />
+              </div>
             </div>
           </div>
         </div>

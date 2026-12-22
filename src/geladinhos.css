@@ -476,7 +476,7 @@ input:focus-visible {
 }
 
 
-/* Imagem central e ações independentes da arte. */
+/* Imagem inteira à direita e ações ao lado, à esquerda. */
 .g-page .hero.hero-showcase {
   padding: 22px 0 42px;
   background: radial-gradient(ellipse at 50% 60%, var(--snack-hero-glow), transparent 70%), var(--snack-hero-background);
@@ -486,10 +486,16 @@ input:focus-visible {
 .g-page .hero-showcase .showcase-title { display: block; }
 .g-page .hero-showcase h1 em { display: block; margin-top: 10px; font-size: .78em; font-weight: 850; }
 .g-page .hero-showcase .lead { max-width: 700px; margin: 16px auto 24px; font-size: 1rem; }
+.g-page .showcase-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, .65fr) minmax(0, 1.7fr);
+  align-items: center;
+  gap: 32px;
+}
 .g-page .showcase-image-frame {
-  width: min(100%, 780px);
-  margin: 0 auto;
-  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
   border-radius: 24px;
   background: transparent;
   border: 0;
@@ -499,23 +505,23 @@ input:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1904 / 1328;
-  mix-blend-mode: screen;
+  aspect-ratio: 1824 / 1376;
+  object-fit: contain;
 }
-.g-page .showcase-actions { margin-top: 16px; gap: 14px; }
-.g-page .showcase-actions .btn { min-width: 240px; min-height: 60px; border-radius: 14px; font-size: 1.1rem; }
+.g-page .showcase-actions { flex-direction: column; margin: 0; gap: 16px; }
+.g-page .showcase-actions .btn { width: 100%; min-width: 0; min-height: 64px; border-radius: 14px; font-size: 1.1rem; }
 .g-page .showcase-actions .primary { background: var(--snack-action); color: var(--snack-action-text); box-shadow: 0 8px 22px var(--snack-hero-shadow); border: 2px solid var(--snack-action); }
 .g-page .showcase-actions .primary:hover { background: var(--snack-action-hover); }
 .g-page .showcase-actions .secondary { background: var(--snack-hero-background); color: var(--snack-action); border-color: var(--snack-action); }
 .g-page:has(.hero-showcase) .g-fixed { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 10; min-height: 54px; font-weight: 850; }
-.g-page:has(.hero-showcase) .showcase-actions { padding-bottom: 72px; }
 @media (max-width: 700px) {
   .g-page .hero.hero-showcase { padding: 16px 0 28px; }
   .g-page .hero-showcase .hero-inner { padding-top: 16px; }
   .g-page .hero-showcase .lead { font-size: .9rem; line-height: 1.5; margin: 12px auto 18px; }
   .g-page .showcase-image-frame { border-radius: 16px; }
-  .g-page .showcase-actions { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; margin-top: 14px; }
-  .g-page .showcase-actions .btn { width: 100%; min-width: 0; min-height: 64px; padding-inline: 10px; font-size: 1rem; }
+  .g-page .showcase-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr); gap: 12px; }
+  .g-page .showcase-actions { gap: 12px; }
+  .g-page .showcase-actions .btn { min-height: 58px; padding: 10px 8px; font-size: .85rem; line-height: 1.3; gap: 4px; }
 }
 
 /* Identidade visual da prévia de salgados: laranja, roxo e creme. */
