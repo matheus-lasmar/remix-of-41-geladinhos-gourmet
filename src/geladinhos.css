@@ -573,25 +573,3 @@ input:focus-visible {
  .g-page .mock-paper b { font-size:13px; }
  .g-page .mock-paper span { font-size:8px; }
 }
-
-
-/* Hero principal com a arte enviada para o Kit de Salgados. */
-.g-page .hero-art {
-  display: block;
-  width: min(100%, 1120px);
-  max-width: 100%;
-  height: auto;
-  margin: 24px auto 18px;
-  border-radius: 18px;
-  box-shadow: 0 18px 44px #4b2b4520;
-}
-.g-page .hero-inner .lead { max-width: 700px; }
-.g-page .wordmark {
-  letter-spacing: .035em;
-  font-size: 1rem;
-  color: #4a2b53;
-}
-.g-page .wordmark span { font-size: 1.4rem; }
-@media (max-width:700px) {
-  .g-page .hero-art { width: 100%; border-radius: 12px; margin: 18px auto; }
-}
