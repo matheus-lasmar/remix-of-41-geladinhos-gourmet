@@ -79,7 +79,7 @@ const faq = [
   ],
   [
     "Já posso comprar?",
-    "Ainda não. Esta página é uma prévia demonstrativa e não possui checkout ou pagamento ativo.",
+    "Sim! O Kit de Salgados para Carnaval está disponível para compra. Você pode garantir seu acesso ao material completo.",
   ],
 ];
 const brl = (value: number) =>
