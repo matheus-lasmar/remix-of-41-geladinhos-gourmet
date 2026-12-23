@@ -233,7 +233,7 @@ function Index() {
           <div className="hero-inner">
             <h1>
               <span className="showcase-title">Kit de Salgados para Carnaval</span>
-              <em>E calcule o custo por porção.</em>
+              <em>Calcule o custo por porção.</em>
             </h1>
             <p className="lead">
               Escolha os sabores com a família ou organize sua produção para vender:
@@ -435,7 +435,7 @@ function Index() {
               <details key={q}>
                 <summary>{q}</summary>
                 <p>{a}</p>
-                {q === "Já posso comprar?" && null}
+                
               </details>
             ))}
           </div>
