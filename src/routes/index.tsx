@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import mainImage from "../assets/kit-salgados-completo.webp.asset.json";
+import mainImage from "../assets/kit-salgados-variedade.webp.asset.json";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
@@ -216,7 +216,7 @@ function Index() {
     const target = showcaseActionsRef.current;
     if (!target) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setShowFloatingCta(!entry.isIntersecting),
+      ([entry]) => setShowFloatingCta(!(entry?.isIntersecting ?? true)),
       { threshold: 0.01 },
     );
     observer.observe(target);
