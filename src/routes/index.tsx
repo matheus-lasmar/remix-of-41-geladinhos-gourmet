@@ -5,9 +5,9 @@ import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
 const title =
-  "Kit de Salgados de Carnaval | Receitas, custos e combos";
+  "Kit de Salgados para Carnaval | Receitas, custos e combos";
 const description =
-  "Receitas organizadas por lote para fazer em família ou montar um cardápio para vender no Carnaval, com método de produção por lote e precificação.";
+  "Organize receitas por lote, planeje embalagens e combos e calcule o custo dos salgados para produzir em família ou vender no Carnaval.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -79,7 +79,7 @@ const faq = [
   ],
   [
     "Já posso comprar?",
-    "Sim, já pode comprar, é só ir até o checkout.",
+    "Ainda não. Esta página é uma prévia demonstrativa e não possui checkout ou pagamento ativo.",
   ],
 ];
 const brl = (value: number) =>
@@ -236,9 +236,8 @@ function Index() {
               <em>E calcule o custo por porção.</em>
             </h1>
             <p className="lead">
-              Escolha os sabores com a família ou use o mesmo guia para fazer
-              renda extra: monte seu cardápio, prepare por lote e calcule quanto
-              cobrar.
+              Escolha os sabores com a família ou organize sua produção para vender:
+              monte o cardápio, prepare por lote e calcule quanto cobrar.
             </p>
             <div className="showcase-layout">
               <div className="showcase-image-frame">
@@ -255,8 +254,8 @@ function Index() {
                 <a className="btn primary" href="#plano-completo">
                   Ver Plano Completo <span aria-hidden="true">↓</span>
                 </a>
-                <a className="btn secondary" href="#plano-completo">
-                  Ver Kit <span aria-hidden="true">↓</span>
+                <a className="btn secondary" href="#conteudo">
+                  Ver conteúdo do kit <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
@@ -436,11 +435,7 @@ function Index() {
               <details key={q}>
                 <summary>{q}</summary>
                 <p>{a}</p>
-                {q === "Já posso comprar?" && (
-                  <a className="faq-payment-link" href="#plano-completo">
-                    Ver formas de pagamento
-                  </a>
-                )}
+                {q === "Já posso comprar?" && null}
               </details>
             ))}
           </div>
