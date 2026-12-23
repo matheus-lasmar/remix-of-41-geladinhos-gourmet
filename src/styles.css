@@ -87,7 +87,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.302 0.054 229.7);
@@ -149,9 +149,15 @@
     border-color: var(--color-border);
   }
 
+  html,
   body {
     background-color: #fffaf1;
     color: #35233f;
-    color-scheme: light;
+    color-scheme: only light;
+  }
+
+  .g-page {
+    color-scheme: only light;
+    background-color: #fffaf1;
   }
 }
