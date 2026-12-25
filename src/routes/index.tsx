@@ -450,9 +450,6 @@ function Index() {
             <a className="btn primary" href="#plano-completo">
               Ver Plano Completo <span aria-hidden="true">↓</span>
             </a>
-            <a className="btn secondary" href="#topo">
-              Voltar ao topo ↑
-            </a>
           </div>
         </Section>
       </main>
