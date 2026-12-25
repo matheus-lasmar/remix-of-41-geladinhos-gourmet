@@ -58,9 +58,9 @@ const previews: Preview[] = [
 ];
 
 const modules = [
-  { name: "Fritos" as const, description: "Clássicos crocantes para porções, festas e encomendas.", count: "30 receitas" },
-  { name: "Assados" as const, description: "Opções de forno para variar o cardápio da folia.", count: "12 receitas" },
-  { name: "Especiais" as const, description: "Combinações diferentes para ampliar as escolhas.", count: "8 receitas" },
+  { name: "Fritos" as const, description: "Clássicos crocantes para porções, festas e encomendas.", count: "12 amostras" },
+  { name: "Assados" as const, description: "Opções de forno para variar o cardápio da folia.", count: "5 amostras" },
+  { name: "Especiais" as const, description: "Combinações diferentes para ampliar as escolhas.", count: "3 amostras" },
 ];
 
 function Section({
@@ -209,7 +209,7 @@ function Index() {
 
         <Section id="amostras" label="AMOSTRAS DO MATERIAL" heading="Veja o que você vai preparar.">
           <p className="section-intro">
-            Uma prévia visual das fichas da coleção. As receitas exibidas são amostras piloto, com rendimento estimado, e devem passar por validação antes de serem comercializadas.
+            20 amostras ilustradas no total: 12 de fritos, 5 de assados e 3 especiais. As fichas são amostras piloto, com rendimento estimado, e devem passar por validação antes de serem comercializadas.
           </p>
           <div className="preview-modules">
             {modules.map((module) => (
