@@ -1214,3 +1214,33 @@ body:has(.g-page) {
   background: linear-gradient(135deg, #fff0d5 0%, #f9dfc3 100%) !important;
   border-color: #edc49f !important;
 }
+
+/* Calculadora: laranja, creme e pêssego em primeiro plano; roxo só como detalhe. */
+.g-page .sample {
+  background:
+    radial-gradient(ellipse at 8% 92%, #f3b17f 0%, transparent 34%),
+    linear-gradient(125deg, #fff0d8 0%, #f9dfc8 58%, #fff4e4 100%) !important;
+  border: 1px solid #edc49f !important;
+  box-shadow: 0 16px 36px #a9572920;
+}
+.g-page .sample-copy .tag {
+  color: #704080 !important;
+}
+.g-page .calc {
+  background: #fff8ec !important;
+  border: 1px solid #edc9a9 !important;
+  border-top: 4px solid #704080 !important;
+  box-shadow: 0 10px 25px #a9572914 !important;
+}
+.g-page .calc input {
+  background: #fffdf7 !important;
+  border-color: #e5b88f !important;
+}
+.g-page .calc output {
+  background: linear-gradient(110deg, #f8d2ae 0%, #ffedcf 100%) !important;
+  border: 1px solid #edc49f !important;
+  color: #4b304b !important;
+}
+.g-page .calc output strong {
+  color: #c95720 !important;
+}
