@@ -1200,3 +1200,11 @@ body:has(.g-page) {
 .g-page .calc output strong {
   color: #bd5424;
 }
+
+/* Uniformiza as seções que estavam frias/azuladas com a paleta quente do site. */
+.g-page #metodo.block,
+.g-page #material.block {
+  background:
+    radial-gradient(ellipse at 10% 85%, #f6c49f 0%, transparent 42%),
+    linear-gradient(120deg, #fff0d8 0%, #fff5e8 100%) !important;
+}
