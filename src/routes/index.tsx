@@ -1,6 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import mainImage from "../assets/salgados-da-folia-principal.webp.asset.json";
+import preview02 from "../assets/preview-02-coxinha-de-frango-com-requeijao.webp.asset.json";
+import preview05 from "../assets/preview-05-bolinha-de-queijo.webp.asset.json";
+import preview08 from "../assets/preview-08-risole-de-carne.webp.asset.json";
+import preview11 from "../assets/preview-11-quibe-tradicional.webp.asset.json";
+import preview13 from "../assets/preview-13-croquete-de-carne.webp.asset.json";
+import preview16 from "../assets/preview-16-bolinho-de-mandioca-com-carne-seca.webp.asset.json";
+import preview22 from "../assets/preview-22-mini-pastel-de-queijo.webp.asset.json";
+import preview24 from "../assets/preview-24-mini-pastel-de-frango.webp.asset.json";
+import preview26 from "../assets/preview-26-enroladinho-de-salsicha-frito.webp.asset.json";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
@@ -32,20 +41,21 @@ type Preview = {
   module: "Fritos" | "Assados" | "Especiais";
   file: string;
   supplied?: boolean;
+  src?: string;
 };
 
 const previews: Preview[] = [
   { number: "01", name: "Coxinha de frango", module: "Fritos", file: "preview-01-coxinha-de-frango.webp", supplied: true },
-  { number: "02", name: "Coxinha de frango com requeijão", module: "Fritos", file: "preview-02-coxinha-de-frango-com-requeijao.webp" },
-  { number: "05", name: "Bolinha de queijo", module: "Fritos", file: "preview-05-bolinha-de-queijo.webp" },
-  { number: "08", name: "Risole de carne", module: "Fritos", file: "preview-08-risole-de-carne.webp" },
-  { number: "11", name: "Quibe tradicional", module: "Fritos", file: "preview-11-quibe-tradicional.webp" },
-  { number: "13", name: "Croquete de carne", module: "Fritos", file: "preview-13-croquete-de-carne.webp" },
-  { number: "16", name: "Bolinho de mandioca com carne-seca", module: "Fritos", file: "preview-16-bolinho-de-mandioca-com-carne-seca.webp" },
+  { number: "02", name: "Coxinha de frango com requeijão", module: "Fritos", file: "preview-02-coxinha-de-frango-com-requeijao.webp", src: preview02.url, supplied: true },
+  { number: "05", name: "Bolinha de queijo", module: "Fritos", file: "preview-05-bolinha-de-queijo.webp", src: preview05.url, supplied: true },
+  { number: "08", name: "Risole de carne", module: "Fritos", file: "preview-08-risole-de-carne.webp", src: preview08.url, supplied: true },
+  { number: "11", name: "Quibe tradicional", module: "Fritos", file: "preview-11-quibe-tradicional.webp", src: preview11.url, supplied: true },
+  { number: "13", name: "Croquete de carne", module: "Fritos", file: "preview-13-croquete-de-carne.webp", src: preview13.url, supplied: true },
+  { number: "16", name: "Bolinho de mandioca com carne-seca", module: "Fritos", file: "preview-16-bolinho-de-mandioca-com-carne-seca.webp", src: preview16.url, supplied: true },
   { number: "21", name: "Mini pastel de carne", module: "Fritos", file: "preview-21-mini-pastel-de-carne.webp", supplied: true },
-  { number: "22", name: "Mini pastel de queijo", module: "Fritos", file: "preview-22-mini-pastel-de-queijo.webp" },
-  { number: "24", name: "Mini pastel de frango", module: "Fritos", file: "preview-24-mini-pastel-de-frango.webp" },
-  { number: "26", name: "Enroladinho de salsicha frito", module: "Fritos", file: "preview-26-enroladinho-de-salsicha-frito.webp" },
+  { number: "22", name: "Mini pastel de queijo", module: "Fritos", file: "preview-22-mini-pastel-de-queijo.webp", src: preview22.url, supplied: true },
+  { number: "24", name: "Mini pastel de frango", module: "Fritos", file: "preview-24-mini-pastel-de-frango.webp", src: preview24.url, supplied: true },
+  { number: "26", name: "Enroladinho de salsicha frito", module: "Fritos", file: "preview-26-enroladinho-de-salsicha-frito.webp", src: preview26.url, supplied: true },
   { number: "28", name: "Dadinho de tapioca", module: "Fritos", file: "preview-28-dadinho-de-tapioca.webp" },
   { number: "31", name: "Mini esfiha de carne", module: "Assados", file: "preview-31-mini-esfiha-de-carne.webp" },
   { number: "33", name: "Mini esfiha de queijo", module: "Assados", file: "preview-33-mini-esfiha-de-queijo.webp", supplied: true },
@@ -97,7 +107,7 @@ function PreviewCard({
   onOpen: (src: string, alt: string) => void;
 }) {
   const [failed, setFailed] = useState(false);
-  const src = "/images/previews/" + preview.file;
+  const src = preview.src ?? "/images/previews/" + preview.file;
   return (
     <article className="preview-card">
       <button
