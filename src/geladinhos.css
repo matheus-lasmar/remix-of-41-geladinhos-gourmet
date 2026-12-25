@@ -126,6 +126,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .g-page .g-footer a { color: #ffdce1; font-weight: 750; text-decoration: none; }
 .g-page .g-fixed { position: fixed; z-index: 30; right: 13px; bottom: calc(46px + env(safe-area-inset-bottom)); display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid #fff; border-radius: 12px; background: var(--red); color: #fff; box-shadow: 0 8px 24px #78182f35; font-size: .88rem; font-weight: 900; text-decoration: none; transition: opacity .18s ease, transform .18s ease; }
 .g-page .g-fixed.is-hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
+.g-page .bonus-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.g-page .bonus-card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.g-page .bonus-image-slot { width: 100%; aspect-ratio: 4 / 3; margin-bottom: 14px; border-radius: 10px; background: var(--cream); }
+.g-page .bonus-card h3 { margin-top: 8px; }
+.g-page .g-fixed:not(.is-hidden) { animation: gentle-cta 3.6s ease-in-out infinite; }
+@keyframes gentle-cta { 0%, 100% { box-shadow: 0 8px 24px #78182f35; } 50% { box-shadow: 0 10px 28px #78182f55; } }
 .g-page .preview-lightbox { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 24px; background: #171316eF; cursor: zoom-out; }
 .g-page .preview-lightbox img { display: block; max-width: min(92vw, 760px); max-height: 88vh; width: auto; height: auto; object-fit: contain; background: #fff; }
 .g-page .lightbox-close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 18px; width: 44px; height: 44px; border: 1px solid #ffffff66; border-radius: 50%; background: #fff; color: var(--wine); font-size: 2rem; line-height: 1; cursor: pointer; }
@@ -141,7 +147,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .g-page .block { padding: 56px 0; }
   .g-page .preview-module-head { align-items: start; }
   .g-page .preview-rail { grid-auto-columns: minmax(168px, 48%); gap: 11px; }
-  .g-page .audience-grid, .g-page .module-summary, .g-page .compare, .g-page .recipe-anatomy, .g-page .plans, .g-page .info-grid { grid-template-columns: 1fr; }
+  .g-page .audience-grid, .g-page .module-summary, .g-page .compare, .g-page .recipe-anatomy, .g-page .plans, .g-page .info-grid, .g-page .bonus-grid { grid-template-columns: 1fr; }
   .g-page .recipe-anatomy { gap: 15px; padding: 22px; }
   .g-page .steps { grid-template-columns: 1fr 1fr; }
   .g-page .material-panel { align-items: flex-start; padding: 22px; }
