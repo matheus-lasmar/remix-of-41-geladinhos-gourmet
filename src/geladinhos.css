@@ -1208,3 +1208,9 @@ body:has(.g-page) {
     radial-gradient(ellipse at 10% 85%, #f6c49f 0%, transparent 42%),
     linear-gradient(120deg, #fff0d8 0%, #fff5e8 100%) !important;
 }
+
+/* Destaque do card "Processo com o material": pêssego suave, sem azul/lilás. */
+.g-page #comparacao .card.highlight {
+  background: linear-gradient(135deg, #fff0d5 0%, #f9dfc3 100%) !important;
+  border-color: #edc49f !important;
+}
