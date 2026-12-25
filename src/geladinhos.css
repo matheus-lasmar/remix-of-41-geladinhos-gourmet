@@ -509,7 +509,7 @@ input:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1824 / 1376;
+  aspect-ratio: 1122 / 1402;
   object-fit: contain;
 }
 .g-page .showcase-actions { flex-direction: column; margin: 0; gap: 16px; }

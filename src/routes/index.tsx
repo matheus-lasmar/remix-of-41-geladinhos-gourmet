@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import mainImage from "../assets/kit-salgados-variedade.webp.asset.json";
+import mainImage from "../assets/salgados-da-folia-principal.webp.asset.json";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
@@ -244,10 +244,10 @@ function Index() {
                 <img
                   className="showcase-image"
                   src={mainImage.url}
-                  width={1824}
-                  height={1376}
+                  width={1122}
+                  height={1402}
                   fetchPriority="high"
-                  alt="Kit de Salgados completo com receitas, planilha de custo, embalagens e cardápio de combos"
+                  alt="50 Salgados da Folia para Carnaval 2027, com fichas de receitas, cardápio de combos e variedade de salgados"
                 />
               </div>
               <div className="actions showcase-actions" ref={showcaseActionsRef}>
