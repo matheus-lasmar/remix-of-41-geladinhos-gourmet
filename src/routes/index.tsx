@@ -236,7 +236,7 @@ function Index() {
               <em>Calcule o custo por porção.</em>
             </h1>
             <p className="lead">
-              Escolha os sabores com a família ou organize sua produção para vender:
+              Defina quais salgados vai preparar ou organize sua produção para vender:
               monte o cardápio, prepare por lote e calcule quanto cobrar.
             </p>
             <div className="showcase-layout">
@@ -304,14 +304,14 @@ function Index() {
             <article className="card">
               <h3>Quando cada pedido é anotado de um jeito</h3>
               <p>
-                Escolha os sabores com a família, use o rendimento da ficha para
+                Escolha os salgados que vai produzir e use o rendimento da ficha para
                 ajustar a quantidade e prepare o lote para compartilhar.
               </p>
             </article>
             <article className="card">
               <h3>Com fichas e planejamento</h3>
               <p>
-                Comece com três a cinco sabores, faça um lote piloto, anote
+                Comece com três a cinco opções de salgados, faça um lote piloto, anote
                 custos e perdas, defina preços e combos e reponha conforme a
                 procura.
               </p>
@@ -370,19 +370,9 @@ function Index() {
             </div>
             <p>
               Ficha para consultar durante o preparo, calculadora para atualizar
-              os custos e um cardápio para mostrar os sabores. Tudo pensado para
+              os custos e um cardápio para apresentar os salgados. Tudo pensado para
               trabalhar com seus próprios números.
             </p>
-          </div>
-        </Section>
-        <Section
-          id="bonus"
-          label="BÔNUS DO PLANO COMPLETO"
-          heading="Seis bônus extras para complementar sua organização."
-        >
-          <div className="pending-note">
-            <strong>6 bônus extras incluídos no Plano Completo.</strong>
-            <p>O Plano Completo reúne os materiais extras anunciados junto ao kit. Os detalhes de cada bônus devem ser apresentados conforme os arquivos e conteúdos finais da oferta.</p>
           </div>
         </Section>
         <Section
