@@ -376,6 +376,16 @@ function Index() {
           </div>
         </Section>
         <Section
+          id="bonus"
+          label="BÔNUS DO PLANO COMPLETO"
+          heading="Seis bônus extras para complementar sua organização."
+        >
+          <div className="pending-note">
+            <strong>6 bônus extras incluídos no Plano Completo.</strong>
+            <p>O Plano Completo reúne os materiais extras anunciados junto ao kit. Os detalhes de cada bônus devem ser apresentados conforme os arquivos e conteúdos finais da oferta.</p>
+          </div>
+        </Section>
+        <Section
           id="passo-a-passo"
           label="COMO USAR"
           heading="Da receita ao combo planejado."
@@ -393,6 +403,16 @@ function Index() {
               </li>
             ))}
           </ol>
+        </Section>
+        <Section
+          id="depoimentos"
+          label="DEPOIMENTOS"
+          heading="Experiências de quem usa o Kit de Salgados."
+        >
+          <div className="pending-note">
+            <strong>Depoimentos reais serão adicionados quando estiverem disponíveis.</strong>
+            <p>Esta área fica reservada para avaliações autênticas e autorizadas. Nenhum relato fictício será publicado.</p>
+          </div>
         </Section>
         <Section
           id="planos"
