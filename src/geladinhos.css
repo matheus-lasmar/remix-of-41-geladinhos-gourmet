@@ -1123,3 +1123,9 @@ body:has(.g-page) {
     padding-block: 54px;
   }
 }
+
+
+/* Oferta final após o FAQ: fundo roxo sólido, sem degradê. */
+.g-page #oferta-final.block {
+  background: #63366f !important;
+}
