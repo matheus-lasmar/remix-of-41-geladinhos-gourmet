@@ -252,10 +252,10 @@ function Index() {
               </div>
               <div className="actions showcase-actions" ref={showcaseActionsRef}>
                 <a className="btn primary" href="#plano-completo">
-                  Ver Plano Completo <span aria-hidden="true">↓</span>
+                  Ver Plano Completo
                 </a>
                 <a className="btn secondary" href="#conteudo">
-                  Ver conteúdo do kit <span aria-hidden="true">↓</span>
+                  Ver conteúdo do kit
                 </a>
               </div>
             </div>
@@ -267,7 +267,8 @@ function Index() {
           <div className="wrap benefits-inner">
             <span>✓ Receitas por lote</span>
             <span>✓ Cálculo de custos</span>
-            <span>✓ Embalagens e três combos</span>
+            <span>✓ Embalagens</span>
+            <span>✓ Três combos</span>
           </div>
         </section>
         <Section
@@ -448,7 +449,7 @@ function Index() {
         >
           <div className="actions">
             <a className="btn primary" href="#plano-completo">
-              Ver Plano Completo <span aria-hidden="true">↓</span>
+              Ver Plano Completo
             </a>
           </div>
         </Section>
@@ -460,7 +461,7 @@ function Index() {
         </div>
       </footer>
       <a href="#plano-completo" className={`g-fixed${showFloatingCta ? "" : " is-hidden"}`} aria-hidden={!showFloatingCta} tabIndex={showFloatingCta ? 0 : -1}>
-        Ver Plano Completo <span aria-hidden="true">↓</span>
+        Ver Plano Completo
       </a>
     </div>
   );
