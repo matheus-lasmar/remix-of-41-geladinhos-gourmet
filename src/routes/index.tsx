@@ -1,13 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import mainImage from "../assets/salgados-da-folia-principal.webp.asset.json";
+import { useEffect, useRef, useState } from "react";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
-const title =
-  "Kit de Salgados para Carnaval | Receitas, custos e combos";
+const title = "50 Salgados da Folia para fazer em casa ou vender no Carnaval 2027";
 const description =
-  "Organize receitas por lote, planeje embalagens e combos e calcule o custo dos salgados para produzir em família ou vender no Carnaval.";
+  "50 receitas ilustradas de salgados para preparar em casa ou organizar porções, combos e encomendas no Carnaval 2027.";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -26,66 +25,42 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const contents = [
-  [
-    "01",
-    "Receitas organizadas por lote",
-    "Fichas com ingredientes, preparo e rendimento para adaptar à sua produção.",
-  ],
-  [
-    "02",
-    "Planilha de custo",
-    "Registre ingredientes, embalagens, rendimento e perdas para visualizar o custo por porção.",
-  ],
-  [
-    "03",
-    "Sugestões de embalagem",
-    "Referências para organizar porções, combos e transporte conforme o produto.",
-  ],
-  [
-    "04",
-    "Cardápio com três combos",
-    "Uma base de cardápio para apresentar opções e ajustar composição e preço aos seus custos.",
-  ],
+type Preview = {
+  number: string;
+  name: string;
+  module: "Fritos" | "Assados" | "Especiais";
+  file: string;
+  supplied?: boolean;
+};
+
+const previews: Preview[] = [
+  { number: "01", name: "Coxinha de frango", module: "Fritos", file: "preview-01-coxinha-de-frango.webp", supplied: true },
+  { number: "02", name: "Coxinha de frango com requeijão", module: "Fritos", file: "preview-02-coxinha-de-frango-com-requeijao.webp" },
+  { number: "05", name: "Bolinha de queijo", module: "Fritos", file: "preview-05-bolinha-de-queijo.webp" },
+  { number: "08", name: "Risole de carne", module: "Fritos", file: "preview-08-risole-de-carne.webp" },
+  { number: "11", name: "Quibe tradicional", module: "Fritos", file: "preview-11-quibe-tradicional.webp" },
+  { number: "13", name: "Croquete de carne", module: "Fritos", file: "preview-13-croquete-de-carne.webp" },
+  { number: "16", name: "Bolinho de mandioca com carne-seca", module: "Fritos", file: "preview-16-bolinho-de-mandioca-com-carne-seca.webp" },
+  { number: "21", name: "Mini pastel de carne", module: "Fritos", file: "preview-21-mini-pastel-de-carne.webp", supplied: true },
+  { number: "22", name: "Mini pastel de queijo", module: "Fritos", file: "preview-22-mini-pastel-de-queijo.webp" },
+  { number: "24", name: "Mini pastel de frango", module: "Fritos", file: "preview-24-mini-pastel-de-frango.webp" },
+  { number: "26", name: "Enroladinho de salsicha frito", module: "Fritos", file: "preview-26-enroladinho-de-salsicha-frito.webp" },
+  { number: "28", name: "Dadinho de tapioca", module: "Fritos", file: "preview-28-dadinho-de-tapioca.webp" },
+  { number: "31", name: "Mini esfiha de carne", module: "Assados", file: "preview-31-mini-esfiha-de-carne.webp" },
+  { number: "33", name: "Mini esfiha de queijo", module: "Assados", file: "preview-33-mini-esfiha-de-queijo.webp", supplied: true },
+  { number: "34", name: "Mini empada de frango", module: "Assados", file: "preview-34-mini-empada-de-frango.webp" },
+  { number: "39", name: "Mini pizza de calabresa", module: "Assados", file: "preview-39-mini-pizza-de-calabresa.webp" },
+  { number: "41", name: "Pão", module: "Assados", file: "preview-41-pao.webp" },
+  { number: "43", name: "Coxinha de cogumelos", module: "Especiais", file: "preview-43-coxinha-de-cogumelos.webp" },
+  { number: "45", name: "Bolinho de abóbora com carne-seca", module: "Especiais", file: "preview-45-bolinho-de-abobora-com-carne-seca.webp" },
+  { number: "46", name: "Croquete de lentilha", module: "Especiais", file: "preview-46-croquete-de-lentilha.webp", supplied: true },
 ];
-const faq = [
-  [
-    "Serve para quem já recebe encomendas?",
-    "Sim. A proposta é ajudar quem já produz ou vende a organizar receitas por lote, custos, embalagens e combos.",
-  ],
-  [
-    "Como funciona o cálculo de custo?",
-    "Informe custos de ingredientes e embalagens, rendimento e perdas. A simulação mostra o custo do lote e por porção. Considere também mão de obra, energia, transporte e taxas.",
-  ],
-  [
-    "Preciso de equipamentos específicos?",
-    "Isso depende dos salgados escolhidos, do volume de produção e da estrutura que você já utiliza. A prévia não define uma lista universal.",
-  ],
-  [
-    "O material ensina conservação?",
-    "Orientações de conservação devem seguir referências técnicas e sanitárias validadas. Esta prévia não estabelece prazos de validade.",
-  ],
-  [
-    "Como organizar a entrega?",
-    "Planeje embalagem, quantidade, identificação do pedido e transporte de acordo com o produto e as condições adequadas de conservação.",
-  ],
-  [
-    "O material é físico ou digital?",
-    "A proposta é um material digital para consulta em celular ou computador, com fichas por lote, planilha de custos, sugestões de embalagem e cardápio com três combos.",
-  ],
-  [
-    "Os números apresentados são reais?",
-    "Não. Os valores são exemplos ilustrativos. Substitua-os pelos custos e rendimentos da sua produção.",
-  ],
-  [
-    "Já posso comprar?",
-    "Sim! O Kit de Salgados para Carnaval está disponível para compra. Você pode garantir seu acesso ao material completo.",
-  ],
+
+const modules = [
+  { name: "Fritos" as const, description: "Clássicos crocantes para porções, festas e encomendas.", count: "30 receitas" },
+  { name: "Assados" as const, description: "Opções de forno para variar o cardápio da folia.", count: "12 receitas" },
+  { name: "Especiais" as const, description: "Combinações diferentes para ampliar as escolhas.", count: "8 receitas" },
 ];
-const brl = (value: number) =>
-  new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
-    value,
-  );
 
 function Section({
   id,
@@ -97,19 +72,15 @@ function Section({
   id: string;
   label: string;
   heading: string;
-  children: ReactNode;
+  children: React.ReactNode;
   tone?: string;
 }) {
   return (
-    <section
-      className={`block ${tone}`}
-      id={id}
-      aria-labelledby={`${id}-title`}
-    >
+    <section className={"block " + tone} id={id} aria-labelledby={id + "-title"}>
       <div className="wrap">
         <div className="section-head">
           <p className="tag">{label}</p>
-          <h2 id={`${id}-title`}>{heading}</h2>
+          <h2 id={id + "-title"}>{heading}</h2>
         </div>
         {children}
       </div>
@@ -117,103 +88,58 @@ function Section({
   );
 }
 
-function Sample() {
-  const [produced, setProduced] = useState("30");
-  const [loss, setLoss] = useState("2");
-  const [ingredients, setIngredients] = useState("31.5");
-  const [packing, setPacking] = useState("7");
-  const valid =
-    [produced, loss, ingredients, packing].every(
-      (v) => v.trim() !== "" && Number.isFinite(Number(v)) && Number(v) >= 0,
-    ) &&
-    Number.isInteger(Number(produced)) &&
-    Number.isInteger(Number(loss)) &&
-    Number(produced) > Number(loss);
-  const units = Number(produced) - Number(loss);
-  const cost = Number(ingredients) + Number(packing);
+function PreviewCard({
+  preview,
+  onOpen,
+}: {
+  preview: Preview;
+  onOpen: (src: string, alt: string) => void;
+}) {
+  const [failed, setFailed] = useState(false);
+  const src = "/images/previews/" + preview.file;
   return (
-    <div className="sample">
-      <div className="sample-copy">
-        <p className="tag">EXEMPLO ILUSTRATIVO</p>
-        <h3>Quanto custa cada porção?</h3>
-        <p>
-          Altere os números e veja o custo por porção vendável. Neste exemplo,
-          contamos todo o custo do lote, inclusive das unidades que não serão
-          vendidas.
-        </p>
-        <small>Não inclui energia, mão de obra, taxas ou transporte.</small>
+    <article className="preview-card">
+      <button
+        className="preview-image-button"
+        type="button"
+        onClick={() => !failed && onOpen(src, "Ficha " + preview.number + ": " + preview.name)}
+        aria-label={failed ? "Imagem da ficha " + preview.number + " ainda não adicionada" : "Ampliar ficha " + preview.number + ": " + preview.name}
+        disabled={failed}
+      >
+        {failed ? (
+          <span className="preview-missing">
+            <span>FICHA {preview.number}</span>
+            <strong>{preview.name}</strong>
+            <small>Imagem a inserir manualmente</small>
+          </span>
+        ) : (
+          <img
+            src={src}
+            alt={"Ficha " + preview.number + ": " + preview.name}
+            width="600"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+          />
+        )}
+      </button>
+      <div className="preview-card-meta">
+        <span>FICHA {preview.number}</span>
+        <strong>{preview.name}</strong>
+        {preview.supplied ? <small>Arquivo original preservado</small> : <small>Prévia piloto · rendimento estimado</small>}
       </div>
-      <div className="calc">
-        <div className="fields">
-          <label>
-            Porções produzidas
-            <input
-              type="number"
-              min={1}
-              step={1}
-              value={produced}
-              onChange={(e) => setProduced(e.target.value)}
-            />
-          </label>
-          <label>
-            Perdas (porções)
-            <input
-              type="number"
-              min={0}
-              step={1}
-              value={loss}
-              onChange={(e) => setLoss(e.target.value)}
-            />
-          </label>
-          <label>
-            Ingredientes (R$)
-            <input
-              type="number"
-              min={0}
-              step="0.01"
-              value={ingredients}
-              onChange={(e) => setIngredients(e.target.value)}
-            />
-          </label>
-          <label>
-            Embalagens (R$)
-            <input
-              type="number"
-              min={0}
-              step="0.01"
-              value={packing}
-              onChange={(e) => setPacking(e.target.value)}
-            />
-          </label>
-        </div>
-        <output aria-live="polite">
-          {valid ? (
-            <>
-              <span>
-                {units} porções aproveitáveis · lote de {brl(cost)}
-              </span>
-              <strong>
-                {brl(cost / units)} <small>por porção</small>
-              </strong>
-            </>
-          ) : (
-            <span>
-              Informe custos não negativos e uma quantidade produzida maior que
-              as perdas, em unidades inteiras.
-            </span>
-          )}
-        </output>
-      </div>
-    </div>
+    </article>
   );
 }
 
 function Index() {
-  const showcaseActionsRef = useRef<HTMLDivElement>(null);
+  const heroActionsRef = useRef<HTMLDivElement>(null);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
+  const [zoomed, setZoomed] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
-    const target = showcaseActionsRef.current;
+    const target = heroActionsRef.current;
     if (!target) return;
     const observer = new IntersectionObserver(
       ([entry]) => setShowFloatingCta(!(entry?.isIntersecting ?? true)),
@@ -223,246 +149,271 @@ function Index() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setZoomed(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [zoomed]);
+
   return (
     <div className="g-page" id="topo">
       <header className="hero hero-showcase">
         <div className="wrap">
-          <a href="#topo" className="wordmark" aria-label="Kit de Salgados">
-            <span aria-hidden="true">✦</span> KIT DE SALGADOS
+          <a href="#topo" className="wordmark" aria-label="Salgados da Folia, início">
+            <span aria-hidden="true">✦</span> SALGADOS DA FOLIA
           </a>
           <div className="hero-inner">
-            <h1>
-              <span className="showcase-title">Kit de Salgados para Carnaval</span>
-              <em>Calcule o custo por porção.</em>
-            </h1>
-            <p className="lead">
-              Defina quais salgados vai preparar ou organize sua produção para vender:
-              monte o cardápio, prepare por lote e calcule quanto cobrar.
-            </p>
+            <div className="hero-copy">
+              <span className="hero-tag">RECEITAS PARA A FOLIA 2027</span>
+              <h1>
+                50 Salgados da Folia para fazer em casa ou vender no <em>Carnaval 2027</em>
+              </h1>
+              <p className="lead">
+                Prepare coxinhas crocantes, esfihas, empadas e muito mais com receitas ilustradas, e monte seu cardápio para a folia.
+              </p>
+            </div>
             <div className="showcase-layout">
               <div className="showcase-image-frame">
                 <img
                   className="showcase-image"
-                  src={mainImage.url}
-                  width={1122}
-                  height={1402}
+                  src="/images/HEAD-50-Salgados-da-Folia.webp"
+                  width="1122"
+                  height="1402"
                   fetchPriority="high"
-                  alt="50 Salgados da Folia para Carnaval 2027, com fichas de receitas, cardápio de combos e variedade de salgados"
+                  decoding="async"
+                  alt="Material visual 50 Salgados da Folia, Carnaval 2027"
                 />
               </div>
-              <div className="actions showcase-actions" ref={showcaseActionsRef}>
-                <a className="btn primary" href="#plano-completo">
-                  Ver Plano Completo
-                </a>
-                <a className="btn secondary" href="#conteudo">
-                  Ver conteúdo do kit
-                </a>
+              <div className="actions showcase-actions" ref={heroActionsRef}>
+                <a className="btn primary" href="#plano-completo">Ver Plano Completo</a>
+                <a className="btn secondary" href="#amostras">Conhecer as receitas</a>
               </div>
             </div>
           </div>
         </div>
       </header>
+
       <main>
-        <section className="benefits" aria-label="Benefícios">
+        <section className="benefits" aria-label="Benefícios do material">
           <div className="wrap benefits-inner">
-            <span>✓ Receitas por lote</span>
-            <span>✓ Cálculo de custos</span>
-            <span>✓ Embalagens</span>
-            <span>✓ Três combos</span>
+            <span><b aria-hidden="true">✓</b> 50 receitas ilustradas</span>
+            <span><b aria-hidden="true">✓</b> Preparo em etapas</span>
+            <span><b aria-hidden="true">✓</b> 6 bônus no Completo</span>
+            <span><b aria-hidden="true">✓</b> Material digital</span>
           </div>
         </section>
-        <Section
-          id="amostras"
-          label="AMOSTRAS DO MATERIAL"
-          heading="Veja como organizar um lote e um combo."
-        >
-          <div className="cards" style={{ marginBottom: 20 }}>
-            <article className="card">
-              <p className="tag">FICHA DE LOTE · EXEMPLO</p>
-              <h3>Produção organizada</h3>
-              <p>Quantidade prevista, ingredientes, rendimento aproveitável e custo de embalagem reunidos em uma ficha.</p>
-            </article>
-            <article className="card">
-              <p className="tag">COMBO · EXEMPLO</p>
-              <h3>Combo Folia</h3>
-              <p>Composição demonstrativa para apresentar variedade, quantidade e preço calculado.</p>
-            </article>
-            <article className="card">
-              <p className="tag">EXEMPLO ILUSTRATIVO</p>
-              <h3>Ficha de lote</h3>
-              <p>Valores fictícios, apenas para demonstrar a organização.</p>
-            </article>
-          </div>
-          <Sample />
-        </Section>
-        <Section
-          id="metodo"
-          label="MÉTODO"
-          heading="Organize a produção antes de aceitar o próximo pedido."
-          tone="teal"
-        >
-          <div className="compare">
-            <article className="card">
-              <h3>Quando cada pedido é anotado de um jeito</h3>
-              <p>
-                Escolha os salgados que vai produzir e use o rendimento da ficha para
-                ajustar a quantidade e prepare o lote para compartilhar.
-              </p>
-            </article>
-            <article className="card">
-              <h3>Com fichas e planejamento</h3>
-              <p>
-                Comece com três a cinco opções de salgados, faça um lote piloto, anote
-                custos e perdas, defina preços e combos e reponha conforme a
-                procura.
-              </p>
-            </article>
-          </div>
-        </Section>
-        <Section
-          id="conteudo"
-          label="POR DENTRO DO KIT"
-          heading="O que está previsto no Kit de Salgados."
-        >
-          <div className="cards">
-            {contents.map(([no, name, body]) => (
-              <article className="card" key={no}>
-                <p className="tag">{no}</p>
-                <h3>{name}</h3>
-                <p>{body}</p>
-              </article>
+
+        <Section id="amostras" label="AMOSTRAS DO MATERIAL" heading="Veja o que você vai preparar.">
+          <p className="section-intro">
+            Uma prévia visual das fichas da coleção. As receitas exibidas são amostras piloto, com rendimento estimado, e devem passar por validação antes de serem comercializadas.
+          </p>
+          <div className="preview-modules">
+            {modules.map((module) => (
+              <section className="preview-module" key={module.name} aria-label={"Módulo " + module.name}>
+                <div className="preview-module-head">
+                  <div>
+                    <p className="tag">MÓDULO · {module.name.toUpperCase()}</p>
+                    <h3>{module.name}</h3>
+                    <p>{module.description}</p>
+                  </div>
+                  <span className="module-count">{module.count}</span>
+                </div>
+                <div className="preview-rail">
+                  {previews.filter((preview) => preview.module === module.name).map((preview) => (
+                    <PreviewCard key={preview.number} preview={preview} onOpen={(src, alt) => setZoomed({ src, alt })} />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
+          <p className="sample-note">
+            As fichas são amostras de apresentação. Não representam um download das 20 receitas completas nem substituem conferência técnica de ingredientes, medidas, alergênicos, preparo e conservação.
+          </p>
         </Section>
-        <Section
-          id="comparacao"
-          label="COMPARAÇÃO DE PROCESSO"
-          heading="Do controle disperso para uma rotina documentada."
-          tone="tint"
-        >
+
+        <Section id="metodo" label="MÉTODO E APLICAÇÃO" heading="Um cardápio, dois jeitos de usar." tone="tint">
+          <div className="audience-grid">
+            <article className="audience-card">
+              <span className="audience-icon" aria-hidden="true">⌂</span>
+              <p className="tag">PARA CASA</p>
+              <h3>Prepare para compartilhar</h3>
+              <p>Escolha uma receita, confira os ingredientes e acompanhe o preparo ilustrado para organizar uma produção em casa.</p>
+            </article>
+            <article className="audience-card">
+              <span className="audience-icon" aria-hidden="true">▤</span>
+              <p className="tag">PARA VENDER</p>
+              <h3>Organize seu cardápio</h3>
+              <p>Selecione opções, planeje lotes e monte porções ou combos para encomendas, lanchonetes e eventos.</p>
+            </article>
+          </div>
+          <div className="flow-strip" aria-label="Etapas de uso">
+            <span>Escolha o salgado</span><b>→</b><span>Prepare</span><b>→</b><span>Organize porções ou combos</span>
+          </div>
+        </Section>
+
+        <Section id="conteudo" label="CONTEÚDO DA COLEÇÃO" heading="50 receitas divididas em três módulos.">
+          <div className="module-summary">
+            <article className="module-summary-card">
+              <span className="module-number">01</span><p className="tag">MÓDULO 01</p><h3>30 fritos</h3><p>Opções clássicas e variadas para montar porções e mesas de festa.</p>
+            </article>
+            <article className="module-summary-card">
+              <span className="module-number">02</span><p className="tag">MÓDULO 02</p><h3>12 assados</h3><p>Receitas de forno para diversificar o cardápio e o formato de serviço.</p>
+            </article>
+            <article className="module-summary-card">
+              <span className="module-number">03</span><p className="tag">MÓDULO 03</p><h3>8 especiais</h3><p>Alternativas para quem deseja oferecer combinações diferentes.</p>
+            </article>
+          </div>
+          <div className="recipe-anatomy">
+            <div><p className="tag">COMO A FICHA FUNCIONA</p><h3>Informação organizada para acompanhar cada preparo.</h3></div>
+            <ul>
+              <li>Ingredientes separados por massa, recheio e finalização.</li>
+              <li>Medidas e rendimento estimado.</li>
+              <li>Modo de preparo numerado e ilustrado.</li>
+              <li>Fotos auxiliares das etapas e dica de produção.</li>
+            </ul>
+          </div>
+        </Section>
+
+        <Section id="comparacao" label="ORGANIZAÇÃO NA PRÁTICA" heading="Menos improviso. Mais clareza em cada etapa." tone="tint">
           <div className="compare">
             <article className="card">
-              <h3>Processo sem ficha</h3>
+              <p className="tag">SEM UM MATERIAL ORGANIZADO</p>
+              <h3>Informações espalhadas</h3>
               <ul>
-                <li>Custos anotados em lugares diferentes.</li>
-                <li>Rendimento nem sempre registrado.</li>
-                <li>Embalagem pode ficar fora da conta.</li>
+                <li>Receitas salvas em lugares diferentes.</li>
+                <li>Medidas e etapas difíceis de consultar em conjunto.</li>
+                <li>Mais trabalho para padronizar a produção.</li>
               </ul>
             </article>
             <article className="card highlight">
-              <h3>Processo com o material</h3>
+              <p className="tag">COM AS FICHAS</p>
+              <h3>Um roteiro de consulta</h3>
               <ul>
-                <li>Ingredientes e embalagens na mesma ficha.</li>
-                <li>Rendimento e perdas registrados.</li>
-                <li>Base organizada para avaliar combos.</li>
+                <li>Ingredientes e preparo reunidos.</li>
+                <li>Etapas ilustradas para acompanhar.</li>
+                <li>Uma base para organizar lotes e porções.</li>
               </ul>
             </article>
           </div>
+          <p className="disclaimer">O material ajuda na organização, mas não garante vendas, faturamento ou margem de lucro.</p>
         </Section>
-        <Section
-          id="material"
-          label="MATERIAL DIGITAL"
-          heading="Consulte as fichas durante o planejamento."
-          tone="teal"
-        >
-          <div className="material">
-            <div className="material-icon" aria-hidden="true">
-              ▤
+
+        <Section id="material" label="MATERIAL DIGITAL" heading="Consulte no celular ou no computador.">
+          <div className="material-panel">
+            <div className="material-mark" aria-hidden="true">▧</div>
+            <div>
+              <h3>Seu guia de receitas para a folia</h3>
+              <p>As fichas foram pensadas para facilitar a leitura durante o planejamento e a consulta ao preparo. Confira o formato final dos arquivos e os requisitos do dispositivo antes da compra.</p>
             </div>
-            <p>
-              Ficha para consultar durante o preparo, calculadora para atualizar
-              os custos e um cardápio para apresentar os salgados. Tudo pensado para
-              trabalhar com seus próprios números.
-            </p>
           </div>
         </Section>
-        <Section
-          id="passo-a-passo"
-          label="COMO USAR"
-          heading="Da receita ao combo planejado."
-        >
-          <ol className="cards steps">
-            {[
-              "Escolha as receitas e defina o lote",
-              "Registre ingredientes, rendimento e perdas",
-              "Some embalagem e calcule o custo por porção",
-              "Monte e revise os três combos do cardápio",
-            ].map((step, i) => (
-              <li className="card" key={step}>
-                <span className="step-no">{i + 1}</span>
-                <h3>{step}</h3>
-              </li>
-            ))}
+
+        <Section id="passo-a-passo" label="COMO USAR" heading="Da escolha da receita à hora de servir." tone="tint">
+          <ol className="steps">
+            <li className="step-card"><span>01</span><h3>Escolha as receitas</h3><p>Selecione os salgados de acordo com a ocasião e o cardápio desejado.</p></li>
+            <li className="step-card"><span>02</span><h3>Separe os ingredientes</h3><p>Confira as quantidades indicadas e organize o que será utilizado.</p></li>
+            <li className="step-card"><span>03</span><h3>Prepare as porções</h3><p>Acompanhe as etapas e organize a produção em lotes quando necessário.</p></li>
+            <li className="step-card"><span>04</span><h3>Sirva ou organize encomendas</h3><p>Planeje apresentação, embalagem e entrega conforme o tipo de salgado.</p></li>
           </ol>
+          <p className="sample-note">A entrega é digital. O formato e o fluxo de acesso devem corresponder à operação efetiva da plataforma.</p>
         </Section>
-        <Section
-          id="planos"
-          label="PLANO COMPLETO"
-          heading="Conheça a proposta do material completo."
-          tone="tint"
-        >
-          <article id="plano-completo" className="plan">
-            <p className="tag">PLANO COMPLETO · PRÉVIA</p>
-            <h3>Kit de Salgados para Carnaval</h3>
-            <ul>
-              {contents.map(([, name]) => (
-                <li key={name}>✓ {name}</li>
-              ))}
-            </ul>
-            <button type="button" className="btn primary" disabled>
-              Pagamento indisponível nesta prévia
-            </button>
-          </article>
+
+        <Section id="planos" label="ESCOLHA SEU PLANO" heading="Escolha a versão que combina com seu objetivo.">
+          <div className="plans">
+            <article className="plan plan-featured" id="plano-completo">
+              <span className="plan-ribbon">MAIS COMPLETO</span>
+              <p className="tag">PLANO COMPLETO</p>
+              <h3>50 Salgados da Folia</h3>
+              <p className="plan-description">A coleção completa para preparar em casa ou organizar um cardápio para vender.</p>
+              <div className="price">R$ 19,90 <small>pagamento único</small></div>
+              <ul>
+                <li>50 receitas ilustradas</li>
+                <li>30 fritos, 12 assados e 8 especiais</li>
+                <li>6 bônus exclusivos do plano Completo</li>
+                <li>Material digital para consulta</li>
+              </ul>
+              <button type="button" className="btn primary" disabled>Pagamento indisponível nesta prévia</button>
+            </article>
+            <article className="plan">
+              <p className="tag">PLANO BÁSICO</p>
+              <h3>15 receitas clássicas</h3>
+              <p className="plan-description">Uma seleção enxuta para começar com receitas tradicionais.</p>
+              <div className="price">R$ 9,90 <small>pagamento único</small></div>
+              <ul>
+                <li>15 receitas clássicas</li>
+                <li>Fichas com ingredientes e preparo</li>
+                <li>Sem os bônus do plano Completo</li>
+                <li>Material digital para consulta</li>
+              </ul>
+              <button type="button" className="btn secondary" disabled>Pagamento indisponível nesta prévia</button>
+            </article>
+          </div>
+          <p className="sample-note">Esta é uma prévia de apresentação. Nenhum pagamento ou checkout está ativo nesta página.</p>
         </Section>
-        <Section
-          id="informacoes"
-          label="INFORMAÇÕES IMPORTANTES"
-          heading="Use os seus próprios dados para planejar."
-        >
-          <p className="section-text">
-            Custos variam conforme região, porção e fornecedor. A simulação é
-            ilustrativa, sem garantia de renda ou margem. Esta página não recebe
-            pagamentos.
-          </p>
+
+        <Section id="informacoes" label="INFORMAÇÕES IMPORTANTES" heading="Confira o que está incluído antes de escolher." tone="tint">
+          <div className="info-grid">
+            <article><h3>Material digital</h3><p>Não há envio de produto físico. A forma de acesso deve seguir as instruções apresentadas após a compra.</p></article>
+            <article><h3>Planos distintos</h3><p>O Básico inclui 15 receitas clássicas. O Completo inclui 50 receitas e seis bônus exclusivos.</p></article>
+            <article><h3>Uso e conservação</h3><p>As fichas piloto precisam de validação. Siga boas práticas de higiene e orientações sanitárias adequadas para preparo, armazenamento e transporte.</p></article>
+            <article><h3>Resultados</h3><p>O material é um apoio de consulta e organização. Não existe promessa de vendas, faturamento ou lucro.</p></article>
+          </div>
         </Section>
-        <Section
-          id="faq"
-          label="PERGUNTAS FREQUENTES"
-          heading="Tire suas dúvidas."
-          tone="tint"
-        >
+
+        <Section id="faq" label="DÚVIDAS FREQUENTES" heading="Perguntas frequentes.">
           <div className="faq">
-            {faq.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-                
+            {[
+              ["Que tipos de salgados aparecem na coleção?", "A coleção está organizada em 30 fritos, 12 assados e 8 especiais."],
+              ["As fichas têm medidas e modo de preparo?", "A proposta das fichas é reunir ingredientes, medidas, rendimento estimado, etapas ilustradas e dicas de produção."],
+              ["É adequado para quem está começando?", "O material foi estruturado para consulta por iniciantes, mas cada receita exige atenção às etapas, aos equipamentos e aos cuidados de segurança alimentar."],
+              ["Posso usar para preparar em casa ou vender?", "Sim. A proposta contempla preparo em casa e organização de lotes, porções, combos e encomendas. Não há garantia de resultados comerciais."],
+              ["Qual é a diferença entre os planos?", "O Básico inclui 15 receitas clássicas e não inclui bônus. O Completo inclui 50 receitas e seis bônus exclusivos."],
+              ["Como recebo o material?", "O produto é digital. O formato, o prazo e o fluxo de acesso devem ser os efetivamente informados pela plataforma no momento da compra."],
+              ["Preciso de equipamentos específicos?", "Isso varia conforme a receita. Consulte os ingredientes e as etapas de cada ficha e utilize equipamentos adequados ao preparo."],
+              ["As receitas já foram testadas e têm validade definida?", "As prévias visuais são materiais piloto e não devem ser tratadas como receitas validadas. Ingredientes, medidas, temperaturas, alergênicos, conservação e validade precisam ser conferidos antes da comercialização."]
+            ].map(([question, answer]) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
               </details>
             ))}
           </div>
         </Section>
-        <Section
-          id="oferta-final"
-          label="KIT DE SALGADOS PARA CARNAVAL"
-          heading="Organize receitas, custos e combos antes do próximo evento."
-          tone="teal"
-        >
-          <div className="actions">
-            <a className="btn primary" href="#plano-completo">
-              Ver Plano Completo
-            </a>
+
+        <Section id="oferta-final" label="SALGADOS DA FOLIA · CARNAVAL 2027" heading="Prepare suas receitas e organize o cardápio da folia." tone="tint">
+          <div className="final-offer">
+            <p>Conheça a coleção completa com 50 receitas ilustradas e seis bônus exclusivos.</p>
+            <a className="btn primary" href="#plano-completo">Ver Plano Completo</a>
           </div>
         </Section>
       </main>
+
       <footer className="g-footer">
         <div className="wrap">
-          <strong>Kit de Salgados para Carnaval</strong>
+          <strong>50 Salgados da Folia · Carnaval 2027</strong>
+          <span>Material digital de apoio. Receitas piloto sujeitas à validação.</span>
           <a href="#topo">Voltar ao topo ↑</a>
         </div>
       </footer>
-      <a href="#plano-completo" className={`g-fixed${showFloatingCta ? "" : " is-hidden"}`} aria-hidden={!showFloatingCta} tabIndex={showFloatingCta ? 0 : -1}>
+
+      <a
+        href="#plano-completo"
+        className={"g-fixed" + (showFloatingCta ? "" : " is-hidden")}
+        aria-hidden={!showFloatingCta}
+        tabIndex={showFloatingCta ? 0 : -1}
+      >
         Ver Plano Completo
       </a>
+
+      {zoomed && (
+        <div className="preview-lightbox" role="dialog" aria-modal="true" aria-label={zoomed.alt} onClick={() => setZoomed(null)}>
+          <button className="lightbox-close" type="button" onClick={() => setZoomed(null)} aria-label="Fechar imagem">×</button>
+          <img src={zoomed.src} alt={zoomed.alt} onClick={(event) => event.stopPropagation()} />
+        </div>
+      )}
     </div>
   );
 }
