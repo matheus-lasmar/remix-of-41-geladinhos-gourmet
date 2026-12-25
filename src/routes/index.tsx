@@ -395,16 +395,6 @@ function Index() {
           </ol>
         </Section>
         <Section
-          id="depoimentos"
-          label="DEPOIMENTOS"
-          heading="Experiências de quem usa o Kit de Salgados."
-        >
-          <div className="pending-note">
-            <strong>Depoimentos reais serão adicionados quando estiverem disponíveis.</strong>
-            <p>Esta área fica reservada para avaliações autênticas e autorizadas. Nenhum relato fictício será publicado.</p>
-          </div>
-        </Section>
-        <Section
           id="planos"
           label="PLANO COMPLETO"
           heading="Conheça a proposta do material completo."
