@@ -312,7 +312,24 @@ function Index() {
           </div>
         </Section>
 
-        <section id="bonus" hidden aria-hidden="true" />
+        <section id="bonus" hidden aria-hidden="true" aria-label="Seis bônus do Plano Completo">
+          <div className="wrap">
+            <div className="section-head">
+              <p className="tag">EXCLUSIVO DO COMPLETO</p>
+              <h2>Seis bônus para complementar sua coleção.</h2>
+            </div>
+            <div className="bonus-grid">
+              {Array.from({ length: 6 }, (_, index) => (
+                <article className="bonus-card" key={index}>
+                  <div className="bonus-image-slot" aria-hidden="true" />
+                  <p className="tag">BÔNUS {String(index + 1).padStart(2, "0")}</p>
+                  <h3 />
+                  <p />
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <Section id="passo-a-passo" label="COMO USAR" heading="Da escolha da receita à hora de servir." tone="tint">
           <ol className="steps">
