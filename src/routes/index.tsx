@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
@@ -72,7 +72,7 @@ function Section({
   id: string;
   label: string;
   heading: string;
-  children: React.ReactNode;
+  children: ReactNode;
   tone?: string;
 }) {
   return (
@@ -311,6 +311,8 @@ function Index() {
           </div>
         </Section>
 
+        <section id="bonus" hidden aria-hidden="true" />
+
         <Section id="passo-a-passo" label="COMO USAR" heading="Da escolha da receita à hora de servir." tone="tint">
           <ol className="steps">
             <li className="step-card"><span>01</span><h3>Escolha as receitas</h3><p>Selecione os salgados de acordo com a ocasião e o cardápio desejado.</p></li>
@@ -320,6 +322,8 @@ function Index() {
           </ol>
           <p className="sample-note">A entrega é digital. O formato e o fluxo de acesso devem corresponder à operação efetiva da plataforma.</p>
         </Section>
+
+        <section id="depoimentos" hidden aria-hidden="true" />
 
         <Section id="planos" label="ESCOLHA SEU PLANO" heading="Escolha a versão que combina com seu objetivo.">
           <div className="plans">
