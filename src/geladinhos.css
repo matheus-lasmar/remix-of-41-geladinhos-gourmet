@@ -951,3 +951,175 @@ body:has(.g-page) {
     transform: none;
   }
 }
+
+
+/* PALETA COM MAIS PRESENÇA: laranja, roxo e creme. */
+.g-page {
+  --orange-strong: #e87532;
+  --orange-deep: #c95720;
+  --purple-strong: #63366f;
+  --purple-mid: #80518b;
+  --purple-soft: #eadcf0;
+  --cream-strong: #fff0d8;
+  --cream-light: #fff9ee;
+  background: #fff6e9 !important;
+}
+
+/* Hero com contraste quente e roxo mais evidente. */
+.g-page .hero.hero-showcase {
+  background:
+    radial-gradient(ellipse at 82% 24%, #e8c9ef 0%, transparent 42%),
+    radial-gradient(ellipse at 12% 82%, #f5bd91 0%, transparent 45%),
+    linear-gradient(118deg, #fff0d8 0%, #fff7e9 48%, #eee0f2 100%) !important;
+}
+.g-page .hero-tag {
+  border-color: #d7b8df;
+  background: #fffaf1;
+  box-shadow: 0 5px 18px #63366f14;
+}
+
+/* Faixa de benefícios em laranja, para dar impacto logo no início. */
+.g-page .benefits {
+  background: linear-gradient(100deg, #d95f27 0%, #ef813c 52%, #d95f27 100%) !important;
+  color: #fffaf1 !important;
+}
+.g-page .benefits-inner {
+  text-shadow: 0 1px 1px #87371322;
+}
+
+/* Alternância de fundos por seção: creme, roxo e laranja. */
+.g-page #amostras.block {
+  background: linear-gradient(135deg, #fff0d8 0%, #fff8ec 100%) !important;
+}
+.g-page #metodo.block {
+  background:
+    radial-gradient(ellipse at 90% 15%, #d8bce2 0%, transparent 48%),
+    linear-gradient(130deg, #eee2f2 0%, #e4d2eb 100%) !important;
+}
+.g-page #conteudo.block {
+  background:
+    radial-gradient(ellipse at 8% 90%, #f6c49f 0%, transparent 42%),
+    linear-gradient(120deg, #ffe8d0 0%, #fff4e4 100%) !important;
+}
+.g-page #comparacao.block {
+  background: linear-gradient(135deg, #fff3df 0%, #f8e4d2 100%) !important;
+}
+.g-page #material.block {
+  background:
+    radial-gradient(ellipse at 85% 20%, #d8bce2 0%, transparent 44%),
+    linear-gradient(125deg, #eee4f2 0%, #f5eaf5 100%) !important;
+}
+.g-page #bonus.block {
+  background: linear-gradient(125deg, #5b3268 0%, #75447f 55%, #4e2d5b 100%) !important;
+  color: #fffaf1 !important;
+}
+.g-page #bonus.block h2,
+.g-page #bonus.block h3,
+.g-page #bonus.block .tag {
+  color: #fff4df !important;
+}
+.g-page #bonus .pending-note {
+  background: #fff8ed;
+  border-color: #f1b17f;
+  color: #3f2850;
+}
+.g-page #bonus .pending-note strong {
+  color: #c95720;
+}
+.g-page #passo-a-passo.block {
+  background: linear-gradient(125deg, #fbe0c8 0%, #fff1df 100%) !important;
+}
+.g-page #depoimentos.block {
+  background: linear-gradient(125deg, #e8d9ed 0%, #f2e8f3 100%) !important;
+}
+.g-page #planos.block {
+  background:
+    radial-gradient(ellipse at 50% 0%, #8c6196 0%, transparent 55%),
+    linear-gradient(135deg, #563060 0%, #70417a 100%) !important;
+  color: #fffaf1 !important;
+}
+.g-page #planos.block h2,
+.g-page #planos.block .tag {
+  color: #fff0d8 !important;
+}
+.g-page #planos .plan {
+  background: linear-gradient(150deg, #fff8ed 0%, #f8e9d8 100%) !important;
+  border: 2px solid #f0a16c;
+  color: #3f2850 !important;
+  box-shadow: 0 18px 42px #28133035;
+}
+.g-page #planos .plan .tag {
+  color: #704080 !important;
+}
+.g-page #planos .plan h3 {
+  color: #4e2d5b !important;
+}
+.g-page #informacoes.block {
+  background: #fff8eb !important;
+}
+.g-page #faq.block {
+  background: linear-gradient(130deg, #fff0d8 0%, #fff8ec 100%) !important;
+}
+.g-page #oferta-final.block {
+  background:
+    radial-gradient(ellipse at 15% 85%, #f39a5f 0%, transparent 43%),
+    linear-gradient(120deg, #5b3268 0%, #75447f 52%, #e87532 100%) !important;
+  color: #fffaf1 !important;
+}
+.g-page #oferta-final.block h2,
+.g-page #oferta-final.block .tag {
+  color: #fff4df !important;
+}
+.g-page #oferta-final .secondary {
+  background: #fff4df !important;
+  color: #563665 !important;
+  border-color: #fff4df !important;
+}
+
+/* Cards claros para manter leitura e separar o conteúdo dos fundos fortes. */
+.g-page .card,
+.g-page .calc,
+.g-page .faq details {
+  background: #fffaf1 !important;
+  border-color: #e5cdbb !important;
+  box-shadow: 0 8px 22px #5636650b;
+}
+.g-page .card.highlight {
+  background: #f0e4f2 !important;
+  border-color: #d4b8dc !important;
+}
+.g-page .sample {
+  background: linear-gradient(135deg, #fff0df 0%, #ffe5cf 100%) !important;
+  border-color: #edc29f !important;
+}
+.g-page .step-no {
+  background: #e87532 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 10px #c9572030;
+}
+.g-page .material-icon {
+  background: #63366f !important;
+  color: #fff4df !important;
+}
+.g-page .g-footer {
+  background: linear-gradient(100deg, #563060 0%, #70417a 60%, #63366f 100%) !important;
+  color: #fffaf1 !important;
+}
+.g-page .g-footer a {
+  color: #ffe0c4 !important;
+}
+.g-page .g-fixed {
+  background: linear-gradient(110deg, #e87532, #d85e27) !important;
+  border-color: #fff0d8 !important;
+  box-shadow: 0 9px 26px #4e2d5b45 !important;
+}
+@media (max-width: 700px) {
+  .g-page .benefits-inner {
+    gap: 10px 14px;
+    font-size: .82rem;
+  }
+  .g-page #planos.block,
+  .g-page #oferta-final.block {
+    padding-block: 54px;
+  }
+}
