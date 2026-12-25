@@ -1169,3 +1169,34 @@ body:has(.g-page) {
     white-space: normal;
   }
 }
+
+
+/* Calculadora interativa: mistura de laranja e lilás, com creme discreto. */
+.g-page .sample {
+  background:
+    radial-gradient(ellipse at 92% 8%, #d9b8e5 0%, transparent 43%),
+    radial-gradient(ellipse at 5% 100%, #f4a36e 0%, transparent 48%),
+    linear-gradient(125deg, #fbe0ca 0%, #ead8ef 52%, #f7e8d8 100%) !important;
+  border: 1px solid #d3b4dc !important;
+  box-shadow: 0 16px 38px #63366f20;
+}
+.g-page .sample-copy .tag {
+  color: #63366f;
+}
+.g-page .calc {
+  background: linear-gradient(145deg, #fff8ef 0%, #f1e4f4 100%) !important;
+  border: 1px solid #d8c0df !important;
+  box-shadow: 0 10px 25px #63366f14;
+}
+.g-page .calc input {
+  background: #fffaf4;
+  border-color: #d1b4d9;
+}
+.g-page .calc output {
+  background: linear-gradient(110deg, #f7d1b4 0%, #ead8ef 100%) !important;
+  border: 1px solid #d8b6dc;
+  color: #482b55;
+}
+.g-page .calc output strong {
+  color: #bd5424;
+}
