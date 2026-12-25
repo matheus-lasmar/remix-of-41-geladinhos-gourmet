@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import mainImage from "../assets/salgados-da-folia-principal.webp.asset.json";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
@@ -179,12 +180,12 @@ function Index() {
               <div className="showcase-image-frame">
                 <img
                   className="showcase-image"
-                  src="/images/HEAD-50-Salgados-da-Folia.webp"
+                  src={mainImage.url}
                   width="1122"
                   height="1402"
                   fetchPriority="high"
                   decoding="async"
-                  alt="Material visual 50 Salgados da Folia, Carnaval 2027"
+                  alt="Imagem principal original do produto 50 Salgados da Folia"
                 />
               </div>
               <div className="actions showcase-actions" ref={heroActionsRef}>
