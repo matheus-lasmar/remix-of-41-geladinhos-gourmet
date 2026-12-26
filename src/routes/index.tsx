@@ -153,7 +153,6 @@ function PreviewCard({
         )}
       </button>
       <div className="preview-card-meta">
-        <span>FICHA {preview.number}</span>
         <strong>{preview.name}</strong>
         {preview.supplied ? <small>Arquivo original preservado</small> : <small>Prévia piloto · rendimento estimado</small>}
       </div>

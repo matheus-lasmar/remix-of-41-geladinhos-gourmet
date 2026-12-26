@@ -99,8 +99,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .g-page .preview-rail { display: grid; grid-auto-flow: column; grid-auto-columns: max(190px, 24%); gap: 14px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: 3px 2px 14px; scrollbar-width: thin; }
 .g-page .preview-rail-loop { scroll-snap-type: none; scroll-behavior: auto; overflow-anchor: none; scrollbar-width: none; user-select: none; -webkit-touch-callout: none; }
 .g-page .preview-rail-loop::-webkit-scrollbar { display: none; }
-.g-page .preview-module[data-module="Especiais"] .preview-rail { width: 100%; max-width: 580px; margin-inline: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); scrollbar-width: none; overflow: visible; padding-block: 9px 18px; }
-.g-page .preview-module[data-module="Especiais"] .preview-card { border: 2px solid #d92335; box-shadow: 0 8px 22px #761b3020; transition: transform .22s ease, box-shadow .22s ease; position: relative; }
+.g-page .preview-module[data-module="Especiais"] {
+  padding: 30px 12px 16px;
+  border: 2px solid #e69a4d;
+  border-radius: 23px;
+  background: radial-gradient(ellipse at center top, #b42b31, transparent 72%), linear-gradient(145deg, #861b2f, #5e1225);
+  box-shadow: 0 10px 30px #761b303a, inset 0 1px 0 #ffda9055;
+}
+.g-page .preview-module[data-module="Especiais"] .preview-module-head h3 { color: #ffdd9b; }
+.g-page .preview-module[data-module="Especiais"] .preview-module-head h3::before,
+.g-page .preview-module[data-module="Especiais"] .preview-module-head h3::after { content: "✦"; display: inline-block; margin-inline: 12px; color: #f3b75c; font-size: .65em; vertical-align: 12%; }
+.g-page .preview-module[data-module="Especiais"] .preview-rail { width: 100%; max-width: 610px; margin-inline: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); scrollbar-width: none; overflow: visible; padding-block: 9px 18px; }
+.g-page .preview-module[data-module="Especiais"] .preview-card { border: 3px solid #f04439; box-shadow: 0 0 0 1px #ffda90, 0 8px 24px #2e071c66; transition: transform .22s ease, box-shadow .22s ease; position: relative; }
 @media (hover: hover) and (pointer: fine) {
   .g-page .preview-module[data-module="Especiais"] .preview-card:hover { transform: scale(1.035); box-shadow: 0 14px 28px #761b3045; z-index: 2; }
 }
@@ -115,7 +125,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .g-page .preview-missing strong { font-size: 1.08rem; line-height: 1.2; }
 .g-page .preview-missing small { color: var(--muted); font-size: .72rem; }
 .g-page .preview-card-meta { display: grid; gap: 4px; padding: 12px 13px 14px; }
-.g-page .preview-card-meta span { color: var(--red-text); font-size: .68rem; font-weight: 900; letter-spacing: .08em; }
 .g-page .preview-card-meta strong { color: var(--wine); font-size: .94rem; line-height: 1.25; }
 .g-page .preview-card-meta small { color: var(--muted); font-size: .72rem; }
 .g-page .sample-note, .g-page .disclaimer { margin-top: 22px; color: var(--muted); font-size: .84rem; }
