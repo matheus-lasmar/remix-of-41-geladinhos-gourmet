@@ -78,7 +78,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .g-page .preview-module-actions { flex-direction: column; align-items: flex-end; gap: 5px; }
 }
 .g-page .preview-rail { display: grid; grid-auto-flow: column; grid-auto-columns: max(190px, 24%); gap: 14px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: 3px 2px 14px; scrollbar-width: thin; }
-.g-page .preview-rail-loop { scroll-snap-type: none; scroll-behavior: auto; overflow-anchor: none; scrollbar-width: none; }
+.g-page .preview-rail-loop { scroll-snap-type: none; scroll-behavior: auto; overflow-anchor: none; scrollbar-width: none; user-select: none; -webkit-touch-callout: none; }
 .g-page .preview-rail-loop::-webkit-scrollbar { display: none; }
 .g-page .preview-module[data-module="Especiais"] .preview-rail { grid-auto-columns: minmax(190px, 22%); }
 .g-page .preview-card { min-width: 0; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px #78182f0b; }

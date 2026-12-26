@@ -134,6 +134,7 @@ function PreviewCard({
             height="800"
             loading="lazy"
             decoding="async"
+            draggable={false}
             onError={() => setFailed(true)}
           />
         )}
@@ -160,6 +161,8 @@ function PreviewRail({
   const railRef = useRef<HTMLDivElement>(null);
   const periodRef = useRef(0);
   const interactionUntil = useRef(0);
+  const heldPointer = useRef<{ id: number; started: number; x: number; y: number; moved: boolean } | null>(null);
+  const suppressClickUntil = useRef(0);
   const [paused, setPaused] = useState(false);
   const [overflowing, setOverflowing] = useState(false);
 
@@ -169,23 +172,41 @@ function PreviewRail({
     return period + (((left - period) % period + period) % period);
   }
 
-  function advance(step: 1 | -1) {
-    const rail = railRef.current;
-    const period = periodRef.current;
-    if (!rail || period <= rail.clientWidth) return;
-    const left = centerPosition(rail.scrollLeft, period);
-    if (Math.abs(left - rail.scrollLeft) > 1) rail.scrollLeft = left;
-    const first = rail.firstElementChild;
-    if (!first) return;
-    const origin = first.getBoundingClientRect().left;
-    const offsets = Array.from(rail.children, (card) => card.getBoundingClientRect().left - origin);
-    const target = step === 1
-      ? offsets.find((offset) => offset > left + 3)
-      : offsets.filter((offset) => offset < left - 3).at(-1);
-    if (target !== undefined) {
-      rail.scrollTo({ left: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  useEffect(() => {
+    // Window listeners also handle releasing outside the carousel. Do not take
+    // pointer capture: normal taps and native mobile scrolling must still work.
+    function move(event: PointerEvent) {
+      const held = heldPointer.current;
+      if (held?.id === event.pointerId &&
+        Math.hypot(event.clientX - held.x, event.clientY - held.y) > 8) held.moved = true;
     }
-  }
+    function release(event: PointerEvent) {
+      const held = heldPointer.current;
+      if (!held || held.id !== event.pointerId) return;
+      const cancelled = event.type === "pointercancel";
+      if (cancelled || held.moved || Date.now() - held.started >= 250) {
+        suppressClickUntil.current = Date.now() + 500;
+      }
+      heldPointer.current = null;
+      // A native touch swipe may have momentum after pointercancel. A stationary
+      // hold resumes immediately on pointerup.
+      if (cancelled) interactionUntil.current = Date.now() + 250;
+    }
+    function clearHold() {
+      heldPointer.current = null;
+      suppressClickUntil.current = 0;
+    }
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerup", release, { passive: true });
+    window.addEventListener("pointercancel", release, { passive: true });
+    window.addEventListener("blur", clearHold);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+      window.removeEventListener("blur", clearHold);
+    };
+  }, []);
 
   useEffect(() => {
     const rail = railRef.current;
@@ -231,6 +252,7 @@ function PreviewRail({
       lastTime = now;
       const focus = document.activeElement;
       const interacting =
+        heldPointer.current !== null ||
         Date.now() < interactionUntil.current ||
         (focus && rail.contains(focus) && focus.matches(":focus-visible"));
       if (interacting || reducedMotion.matches || document.hidden) {
@@ -253,11 +275,6 @@ function PreviewRail({
     return () => window.cancelAnimationFrame(frame);
   }, [autoPlay, direction, paused, overflowing]);
 
-  function manual(step: 1 | -1) {
-    interactionUntil.current = Date.now() + 3200;
-    advance(step);
-  }
-
   return (
     <section className="preview-module" data-module={module.name} aria-label={"Módulo " + module.name}>
       <div className="preview-module-head">
@@ -270,17 +287,35 @@ function PreviewRail({
           <span className="module-count">{module.count}</span>
           {autoPlay && overflowing && (
             <div className="preview-controls" aria-label={"Controles de " + module.name}>
-              <button type="button" onClick={() => manual(-1)} aria-label={"Ficha anterior de " + module.name}>‹</button>
               <button type="button" onClick={() => setPaused((value) => !value)}
                 aria-label={(paused ? "Retomar" : "Pausar") + " avanço automático de " + module.name}
                 aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>
-              <button type="button" onClick={() => manual(1)} aria-label={"Próxima ficha de " + module.name}>›</button>
             </div>
           )}
         </div>
       </div>
       <div className={"preview-rail" + (autoPlay ? " preview-rail-loop" : "")} ref={railRef}
-        onPointerDown={() => { interactionUntil.current = Date.now() + 3200; }}
+        onPointerDown={(event) => {
+          if (!event.isPrimary || event.button !== 0) return;
+          heldPointer.current = {
+            id: event.pointerId, started: Date.now(),
+            x: event.clientX, y: event.clientY, moved: false,
+          };
+          interactionUntil.current = 0;
+          suppressClickUntil.current = 0;
+        }}
+        onClickCapture={(event) => {
+          // A deliberate short tap still opens the original zoom lightbox.
+          // Holding or swiping a card must not open it on release.
+          if (event.detail > 0 && Date.now() < suppressClickUntil.current) {
+            event.preventDefault();
+            event.stopPropagation();
+            suppressClickUntil.current = 0;
+          }
+        }}
+        onContextMenu={(event) => {
+          if (heldPointer.current || Date.now() < suppressClickUntil.current) event.preventDefault();
+        }}
         onWheel={(event) => {
           if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
             interactionUntil.current = Date.now() + 3200;
@@ -411,30 +446,6 @@ function Index() {
           </div>
         </Section>
 
-        <Section id="comparacao" label="ORGANIZAÇÃO NA PRÁTICA" heading="Menos improviso. Mais clareza em cada etapa." tone="tint">
-          <div className="compare">
-            <article className="card">
-              <p className="tag">SEM UM MATERIAL ORGANIZADO</p>
-              <h3>Informações espalhadas</h3>
-              <ul>
-                <li>Receitas salvas em lugares diferentes.</li>
-                <li>Medidas e etapas difíceis de consultar em conjunto.</li>
-                <li>Mais trabalho para padronizar a produção.</li>
-              </ul>
-            </article>
-            <article className="card highlight">
-              <p className="tag">COM AS FICHAS</p>
-              <h3>Um roteiro de consulta</h3>
-              <ul>
-                <li>Ingredientes e preparo reunidos.</li>
-                <li>Etapas ilustradas para acompanhar.</li>
-                <li>Uma base para organizar lotes e porções.</li>
-              </ul>
-            </article>
-          </div>
-          <p className="disclaimer">O material ajuda na organização, mas não garante vendas, faturamento ou margem de lucro.</p>
-        </Section>
-
         <Section id="bonus" label="EXCLUSIVO DO COMPLETO" heading="Seis bônus para complementar sua coleção.">
           <p className="section-intro">
             Além das 50 receitas, o Plano Completo reúne materiais digitais para organizar o cardápio, a produção e as encomendas.
@@ -461,17 +472,8 @@ function Index() {
           </div>
         </Section>
 
-        <Section id="passo-a-passo" label="COMO USAR" heading="Da escolha da receita à hora de servir." tone="tint">
-          <ol className="steps">
-            <li className="step-card"><span>01</span><h3>Escolha as receitas</h3><p>Selecione os salgados de acordo com a ocasião e o cardápio desejado.</p></li>
-            <li className="step-card"><span>02</span><h3>Separe os ingredientes</h3><p>Confira as quantidades indicadas e organize o que será utilizado.</p></li>
-            <li className="step-card"><span>03</span><h3>Prepare as porções</h3><p>Acompanhe as etapas e organize a produção em lotes quando necessário.</p></li>
-            <li className="step-card"><span>04</span><h3>Sirva ou organize encomendas</h3><p>Planeje apresentação, embalagem e entrega conforme o tipo de salgado.</p></li>
-          </ol>
-          <p className="sample-note">A entrega é digital. O formato e o fluxo de acesso devem corresponder à operação efetiva da plataforma.</p>
-        </Section>
-
-        <section id="depoimentos" hidden aria-hidden="true" />
+        {/* Espaço reservado para feedbacks reais e autorizados. */}
+        <Section id="depoimentos" label="DEPOIMENTOS" heading="Feedbacks" tone="tint" children={null} />
 
         <Section id="planos" label="ESCOLHA SEU PLANO" heading="Escolha a versão que combina com seu objetivo.">
           <div className="plans">
