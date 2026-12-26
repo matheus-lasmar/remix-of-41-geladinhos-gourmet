@@ -153,7 +153,6 @@ function PreviewRail({
 }) {
   const railRef = useRef<HTMLDivElement>(null);
   const interactionUntil = useRef(0);
-  const visibleRef = useRef(false);
   const [paused, setPaused] = useState(false);
   const [overflowing, setOverflowing] = useState(false);
 
@@ -184,33 +183,31 @@ function PreviewRail({
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(rail);
-    const observer = new IntersectionObserver(([entry]) => {
-      visibleRef.current = entry.isIntersecting;
-    }, { threshold: 0.15 });
-    observer.observe(rail);
-    return () => { resize.disconnect(); observer.disconnect(); };
+    return () => resize.disconnect();
   }, []);
 
   useEffect(() => {
     if (paused || !overflowing) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const timer = window.setInterval(() => {
+    // Keep advancing even if the pointer rests over the carousel in the editor.
+    // Only an explicit pause, recent horizontal gesture, or keyboard focus pauses it.
+    const tick = () => {
       const rail = railRef.current;
-      if (!rail || motion.matches || document.hidden || !visibleRef.current ||
-          rail.matches(":hover") || rail.contains(document.activeElement) ||
-          Date.now() < interactionUntil.current) return;
+      if (!rail || Date.now() < interactionUntil.current) return;
+      const focus = document.activeElement;
+      if (focus && rail.contains(focus) && focus.matches(":focus-visible")) return;
       advance(1);
-    }, 3200);
+    };
+    const timer = window.setInterval(tick, 2200);
     return () => window.clearInterval(timer);
   }, [paused, overflowing]);
 
   function manual(direction: 1 | -1) {
-    interactionUntil.current = Date.now() + 8000;
+    interactionUntil.current = Date.now() + 3200;
     advance(direction);
   }
 
   return (
-    <section className="preview-module" aria-label={"Módulo " + module.name}>
+    <section className="preview-module" data-module={module.name} aria-label={"Módulo " + module.name}>
       <div className="preview-module-head">
         <div>
           <p className="tag">MÓDULO · {module.name.toUpperCase()}</p>
@@ -231,9 +228,12 @@ function PreviewRail({
         </div>
       </div>
       <div className="preview-rail" ref={railRef}
-        onPointerDown={() => { interactionUntil.current = Date.now() + 8000; }}
-        onTouchStart={() => { interactionUntil.current = Date.now() + 8000; }}
-        onWheel={() => { interactionUntil.current = Date.now() + 8000; }}>
+        onPointerDown={() => { interactionUntil.current = Date.now() + 3200; }}
+        onWheel={(event) => {
+          if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+            interactionUntil.current = Date.now() + 3200;
+          }
+        }}>
         {previews.filter((preview) => preview.module === module.name).map((preview) => (
           <PreviewCard key={preview.number} preview={preview} onOpen={onOpen} />
         ))}
