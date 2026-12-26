@@ -344,7 +344,7 @@ function PaymentTrust() {
       <p>Meios de pagamento e condições de segurança serão confirmados no checkout quando estiver disponível.</p>
       <div className="satisfaction-trust">
         <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="24" cy="24" r="20"/><path d="m15 24 6 6 12-12"/><circle cx="24" cy="24" r="16" strokeDasharray="1 4"/></svg>
-        <div><strong>Garantia de satisfação de 7 dias</strong><p>As condições da garantia serão informadas antes da compra.</p></div>
+        <div><strong>Garantia de 7 dias</strong><p>As condições da garantia serão informadas antes da compra.</p></div>
       </div>
     </div>
   );
@@ -353,13 +353,12 @@ function PaymentTrust() {
 function Index() {
   const heroCtaRef = useRef<HTMLAnchorElement>(null);
   const finalCtaRef = useRef<HTMLAnchorElement>(null);
-  const footerCtaRef = useRef<HTMLAnchorElement>(null);
   const completePurchaseRef = useRef<HTMLButtonElement>(null);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [zoomed, setZoomed] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
-    const targets = [heroCtaRef.current, finalCtaRef.current, footerCtaRef.current, completePurchaseRef.current].filter(
+    const targets = [heroCtaRef.current, finalCtaRef.current, completePurchaseRef.current].filter(
       (target): target is HTMLAnchorElement | HTMLButtonElement => target !== null,
     );
     if (!targets.length) return;
@@ -585,7 +584,6 @@ function Index() {
         <div className="wrap">
           <strong className="footer-brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.8 12 2.8 2.8 5.6-5.6"/></svg>50 Salgados da Folia · Carnaval 2027</strong>
           <span>Material digital de apoio. Receitas piloto sujeitas à validação.</span>
-          <a ref={footerCtaRef} className="btn primary cta-shine footer-cta" href="#plano-completo">Ver Plano Completo</a>
           <a href="#topo">Voltar ao topo ↑</a>
         </div>
       </footer>
