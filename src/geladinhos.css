@@ -66,9 +66,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .g-page .preview-module-actions { flex-direction: column; align-items: flex-end; gap: 5px; }
 }
 .g-page .preview-rail { display: grid; grid-auto-flow: column; grid-auto-columns: max(190px, 24%); gap: 14px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: 3px 2px 14px; scrollbar-width: thin; }
-@media (min-width: 769px) {
-  .g-page .preview-module[data-module="Especiais"] .preview-rail { grid-auto-columns: max(190px, 36%); }
-}
+.g-page .preview-module[data-module="Especiais"] .preview-rail { grid-auto-columns: minmax(190px, 22%); }
 .g-page .preview-card { min-width: 0; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px #78182f0b; }
 .g-page .preview-image-button { display: flex; width: 100%; aspect-ratio: 3 / 4; padding: 0; align-items: center; justify-content: center; overflow: hidden; border: 0; background: #fff; cursor: zoom-in; }
 .g-page .preview-image-button img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
@@ -157,6 +155,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .g-page .block { padding: 56px 0; }
   .g-page .preview-module-head { align-items: start; }
   .g-page .preview-rail { grid-auto-columns: max(168px, 48%); gap: 11px; }
+  .g-page .preview-module[data-module="Especiais"] .preview-rail { grid-auto-columns: minmax(168px, 48%); }
   .g-page .audience-grid, .g-page .module-summary, .g-page .compare, .g-page .recipe-anatomy, .g-page .plans, .g-page .info-grid, .g-page .bonus-grid { grid-template-columns: 1fr; }
   .g-page .recipe-anatomy { gap: 15px; padding: 22px; }
   .g-page .steps { grid-template-columns: 1fr 1fr; }
@@ -170,6 +169,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .g-page h1 { font-size: 2.15rem; }
   .g-page .showcase-actions .btn { font-size: .74rem; }
   .g-page .preview-rail { grid-auto-columns: max(158px, 72%); }
+  .g-page .preview-module[data-module="Especiais"] .preview-rail { grid-auto-columns: minmax(158px, 72%); }
   .g-page .steps { grid-template-columns: 1fr; }
   .g-page .flow-strip { gap: 7px; font-size: .83rem; }
 }

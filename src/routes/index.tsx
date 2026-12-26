@@ -64,13 +64,12 @@ const previews: Preview[] = [
   { number: "41", name: "Pão", module: "Assados", file: "preview-41-pao.webp" },
   { number: "43", name: "Coxinha de cogumelos", module: "Especiais", file: "preview-43-coxinha-de-cogumelos.webp" },
   { number: "45", name: "Bolinho de abóbora com carne-seca", module: "Especiais", file: "preview-45-bolinho-de-abobora-com-carne-seca.webp" },
-  { number: "46", name: "Croquete de lentilha", module: "Especiais", file: "preview-46-croquete-de-lentilha.webp" },
 ];
 
 const modules = [
   { name: "Fritos" as const, description: "Clássicos crocantes para porções, festas e encomendas.", count: "12 amostras" },
   { name: "Assados" as const, description: "Opções de forno para variar o cardápio da folia.", count: "5 amostras" },
-  { name: "Especiais" as const, description: "Combinações diferentes para ampliar as escolhas.", count: "3 amostras" },
+  { name: "Especiais" as const, description: "Combinações diferentes para ampliar as escolhas.", count: "2 amostras" },
 ];
 
 function Section({
@@ -151,6 +150,7 @@ function PreviewRail({
   module: (typeof modules)[number];
   onOpen: (src: string, alt: string) => void;
 }) {
+  const autoPlay = module.name !== "Especiais";
   const railRef = useRef<HTMLDivElement>(null);
   const interactionUntil = useRef(0);
   const [paused, setPaused] = useState(false);
@@ -187,7 +187,7 @@ function PreviewRail({
   }, []);
 
   useEffect(() => {
-    if (paused || !overflowing) return;
+    if (!autoPlay || paused || !overflowing) return;
     // Keep advancing even if the pointer rests over the carousel in the editor.
     // Only an explicit pause, recent horizontal gesture, or keyboard focus pauses it.
     const tick = () => {
@@ -199,7 +199,7 @@ function PreviewRail({
     };
     const timer = window.setInterval(tick, 2200);
     return () => window.clearInterval(timer);
-  }, [paused, overflowing]);
+  }, [autoPlay, paused, overflowing]);
 
   function manual(direction: 1 | -1) {
     interactionUntil.current = Date.now() + 3200;
@@ -216,7 +216,7 @@ function PreviewRail({
         </div>
         <div className="preview-module-actions">
           <span className="module-count">{module.count}</span>
-          {overflowing && (
+          {autoPlay && overflowing && (
             <div className="preview-controls" aria-label={"Controles de " + module.name}>
               <button type="button" onClick={() => manual(-1)} aria-label={"Ficha anterior de " + module.name}>‹</button>
               <button type="button" onClick={() => setPaused((value) => !value)}
@@ -317,7 +317,7 @@ function Index() {
 
         <Section id="amostras" label="AMOSTRAS DO MATERIAL" heading="Veja o que você vai preparar.">
           <p className="section-intro">
-            20 amostras ilustradas no total: 12 de fritos, 5 de assados e 3 especiais. As fichas são amostras piloto, com rendimento estimado, e devem passar por validação antes de serem comercializadas.
+            19 amostras ilustradas no total: 12 de fritos, 5 de assados e 2 especiais. As fichas são amostras piloto, com rendimento estimado, e devem passar por validação antes de serem comercializadas.
           </p>
           <div className="preview-modules">
             {modules.map((module) => (
@@ -325,7 +325,7 @@ function Index() {
             ))}
           </div>
           <p className="sample-note">
-            As fichas são amostras de apresentação. Não representam um download das 20 receitas completas nem substituem conferência técnica de ingredientes, medidas, alergênicos, preparo e conservação.
+            As fichas são amostras de apresentação. Não representam um download das 19 receitas completas nem substituem conferência técnica de ingredientes, medidas, alergênicos, preparo e conservação.
           </p>
         </Section>
 
