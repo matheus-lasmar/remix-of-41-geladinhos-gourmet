@@ -118,7 +118,7 @@ function PreviewCard({
   duplicate = false,
 }: {
   preview: Preview;
-  onOpen: (src: string, alt: string) => void;
+  onOpen: (src: string, alt: string, number: string) => void;
   duplicate?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
@@ -129,33 +129,31 @@ function PreviewCard({
         className="preview-image-button"
         type="button"
         tabIndex={duplicate ? -1 : undefined}
-        onClick={() => !failed && onOpen(src, "Ficha " + preview.number + ": " + preview.name)}
-        aria-label={failed ? "Imagem da ficha " + preview.number + " ainda não adicionada" : "Ampliar ficha " + preview.number + ": " + preview.name}
+        onClick={() => !failed && onOpen(src, preview.name, preview.number)}
+        aria-label={failed ? "Imagem ainda não adicionada: " + preview.name : "Ampliar ficha: " + preview.name}
         disabled={failed}
       >
         {failed ? (
           <span className="preview-missing">
-            <span>FICHA {preview.number}</span>
             <strong>{preview.name}</strong>
             <small>Imagem a inserir manualmente</small>
           </span>
         ) : (
-          <img
-            src={src}
-            alt={"Ficha " + preview.number + ": " + preview.name}
-            width="600"
-            height="800"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            onError={() => setFailed(true)}
-          />
+          <span className="preview-art" data-sheet={preview.number}>
+            <img
+              src={src}
+              alt={preview.name}
+              width="600"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              onError={() => setFailed(true)}
+            />
+            <span className="preview-unnumbered-badge" aria-hidden="true">FICHA</span>
+          </span>
         )}
       </button>
-      <div className="preview-card-meta">
-        <strong>{preview.name}</strong>
-        {preview.supplied ? <small>Arquivo original preservado</small> : <small>Prévia piloto · rendimento estimado</small>}
-      </div>
     </article>
   );
 }
@@ -165,7 +163,7 @@ function PreviewRail({
   onOpen,
 }: {
   module: (typeof modules)[number];
-  onOpen: (src: string, alt: string) => void;
+  onOpen: (src: string, alt: string, number: string) => void;
 }) {
   const autoPlay = module.name !== "Especiais";
   const direction = module.name === "Fritos" ? 1 : -1;
@@ -360,9 +358,9 @@ function PaymentTrust() {
       </div>
       <div className="payment-trust-badges">
         <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 3.5 5.5v6.3c0 4.7 3.5 8 8.5 10.2 5-2.2 8.5-5.5 8.5-10.2V5.5L12 2Z"/><path d="m8 12 2.8 2.8L16 9.6"/></svg>Pagamento seguro</span>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Privacidade</span>
         {/* Símbolo vetorial do Manual de Uso da Marca Pix (BCB, v1.6, pp. 6 e 10). */}
         <span><svg aria-hidden="true" className="official-pix-mark" viewBox="0 0 76.5080 76.5084" fill="#77B6A8"><path d="M17.4587 57.9444 C20.3737 57.9444 23.1157 56.8094 25.1777 54.7484 L36.3228 43.6044 C37.1047 42.8194 38.4688 42.8214 39.2507 43.6044 L50.4368 54.7894 C52.4977 56.8504 55.2397 57.9854 58.1547 57.9854 L60.3507 57.9854 L46.2357 72.1004 C41.8278 76.5084 34.6807 76.5084 30.2717 72.1004 L16.1157 57.9444 L17.4587 57.9444 Z"/><path d="M58.1550 18.5230 C55.2400 18.5230 52.4980 19.6580 50.4360 21.7180 L39.2510 32.9060 C38.4449 33.7120 37.1299 33.7150 36.3220 32.9050 L25.1769 21.7590 C23.1160 19.6990 20.3740 18.5640 17.4590 18.5640 L16.1169 18.5640 L30.2720 4.4080 C34.6810 0.0000 41.8279 0.0000 46.2360 4.4080 L60.3510 18.5230 L58.1550 18.5230 Z"/><path d="M4.4080 30.2721 L12.8400 21.8401 L17.4590 21.8401 C19.4700 21.8401 21.4380 22.6561 22.8590 24.0781 L34.0040 35.2231 C35.0460 36.2651 36.4170 36.7881 37.7860 36.7881 C39.1560 36.7881 40.5250 36.2651 41.5680 35.2241 L52.7550 24.0371 C54.1760 22.6151 56.1440 21.8001 58.1550 21.8001 L63.6270 21.8001 L72.1000 30.2721 C76.5080 34.6801 76.5080 41.8281 72.1000 46.2361 L63.6281 54.7081 L58.1550 54.7081 C56.1440 54.7081 54.1760 53.8931 52.7550 52.4711 L41.5690 41.2851 C39.5470 39.2661 36.0230 39.2641 34.0040 41.2861 L22.8590 52.4301 C21.4380 53.8521 19.4700 54.6681 17.4590 54.6681 L12.8390 54.6671 L4.4080 46.2361 C0.0000 41.8281 0.0000 34.6801 4.4080 30.2721 Z"/></svg>Pix</span>
-        <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Privacidade</span>
       </div>
       <p>Meios de pagamento e condições de segurança serão confirmados no checkout quando estiver disponível.</p>
 
@@ -374,7 +372,7 @@ function Index() {
   const heroRef = useRef<HTMLElement>(null);
   const finalCtaRef = useRef<HTMLAnchorElement>(null);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
-  const [zoomed, setZoomed] = useState<{ src: string; alt: string } | null>(null);
+  const [zoomed, setZoomed] = useState<{ src: string; alt: string; number: string } | null>(null);
 
   useEffect(() => {
     // Hide the floating CTA throughout the entire hero and pricing section,
@@ -460,12 +458,9 @@ function Index() {
           </p>
           <div className="preview-modules">
             {modules.map((module) => (
-              <PreviewRail key={module.name} module={module} onOpen={(src, alt) => setZoomed({ src, alt })} />
+              <PreviewRail key={module.name} module={module} onOpen={(src, alt, number) => setZoomed({ src, alt, number })} />
             ))}
           </div>
-          <p className="sample-note">
-            As fichas são amostras de apresentação. Não representam um download das 20 receitas completas nem substituem conferência técnica de ingredientes, medidas, alergênicos, preparo e conservação.
-          </p>
         </Section>
 
         <Section id="conteudo" label="CONTEÚDO DA COLEÇÃO" heading="50 receitas divididas em três módulos.">
@@ -527,6 +522,15 @@ function Index() {
               <p className="tag">PLANO COMPLETO</p>
               <h3>50 Salgados da Folia</h3>
               <p className="plan-description">A coleção completa para preparar em casa ou organizar um cardápio para vender.</p>
+              <img
+                className="plan-product-image"
+                src={mainImage.url}
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                alt="50 Salgados da Folia, coleção completa"
+              />
               <div className="price">R$ 19,90 <small>pagamento único</small></div>
               <ul>
                 <li>50 receitas ilustradas</li>
@@ -587,7 +591,19 @@ function Index() {
         <Section id="oferta-final" label="SALGADOS DA FOLIA · CARNAVAL 2027" heading="Prepare suas receitas e organize o cardápio da folia." tone="tint">
           <div className="final-offer">
             <p>Conheça a coleção completa com 50 receitas ilustradas e seis bônus exclusivos.</p>
-            <a ref={finalCtaRef} className="btn primary cta-shine" href="#plano-completo">Ver Plano Completo</a>
+            <img
+              className="final-product-image"
+              src={mainImage.url}
+              width="1122"
+              height="1402"
+              loading="lazy"
+              decoding="async"
+              alt="50 Salgados da Folia, edição Carnaval 2027"
+            />
+            <div className="actions final-actions">
+              <a ref={finalCtaRef} className="btn primary cta-shine" href="#plano-completo">Ver Plano Completo</a>
+              <a className="btn secondary" href="#amostras">Conhecer as receitas</a>
+            </div>
           </div>
         </Section>
       </main>
@@ -612,7 +628,10 @@ function Index() {
       {zoomed && (
         <div className="preview-lightbox" role="dialog" aria-modal="true" aria-label={zoomed.alt} onClick={() => setZoomed(null)}>
           <button className="lightbox-close" type="button" onClick={() => setZoomed(null)} aria-label="Fechar imagem">×</button>
-          <img src={zoomed.src} alt={zoomed.alt} onClick={(event) => event.stopPropagation()} />
+          <div className="preview-art preview-art-zoom" data-sheet={zoomed.number} onClick={(event) => event.stopPropagation()}>
+            <img src={zoomed.src} alt={zoomed.alt} />
+            <span className="preview-unnumbered-badge" aria-hidden="true">FICHA</span>
+          </div>
         </div>
       )}
     </div>
