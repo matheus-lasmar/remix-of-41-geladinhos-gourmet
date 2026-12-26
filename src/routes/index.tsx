@@ -423,7 +423,7 @@ function Index() {
           </p>
         </Section>
 
-        <Section id="conteudo" label="CONTEÚDO DA COLEÇÃO" heading="50 receitas divididas em três módulos.">
+        <Section id="conteudo" label="CONTEÚDO DA COLEÇÃO" heading="50 receitas divididas em três módulos." tone="tint">
           <div className="module-summary">
             <article className="module-summary-card">
               <span className="module-number">01</span><p className="tag">MÓDULO 01</p><h3>30 fritos</h3><p>Opções clássicas e variadas para montar porções e mesas de festa.</p>
@@ -446,69 +446,109 @@ function Index() {
           </div>
         </Section>
 
-        <Section id="bonus" label="EXCLUSIVO DO COMPLETO" heading="Seis bônus para complementar sua coleção.">
-          <p className="section-intro">
-            Além das 50 receitas, o Plano Completo reúne materiais digitais para organizar o cardápio, a produção e as encomendas.
-          </p>
-          <div className="bonus-grid">
-            {bonuses.map((bonus) => (
-              <article className="bonus-card" key={bonus.number}>
-                <img
-                  className="bonus-image"
-                  src={"/images/bonus/bonus-" + bonus.number + ".webp"}
-                  alt=""
-                  width="800"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="bonus-copy">
-                  <p className="tag">BÔNUS {bonus.number}</p>
-                  <h3>{bonus.title}</h3>
-                  <p>{bonus.description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Section>
-
-        {/* Espaço reservado para feedbacks reais e autorizados. */}
-        <Section id="depoimentos" label="DEPOIMENTOS" heading="Feedbacks" tone="tint" children={null} />
+        {/* Feedbacks serão exibidos somente quando houver relatos reais e autorizados. */}
+        <section id="depoimentos" hidden aria-label="Feedbacks de clientes" />
 
         <Section id="planos" label="ESCOLHA SEU PLANO" heading="Escolha a versão que combina com seu objetivo.">
           <div className="plans">
-            <article className="plan plan-featured" id="plano-completo">
-              <span className="plan-ribbon">MAIS COMPLETO</span>
-              <p className="tag">PLANO COMPLETO</p>
-              <h3>50 Salgados da Folia</h3>
-              <p className="plan-description">A coleção completa para preparar em casa ou organizar um cardápio para vender.</p>
-              <div className="price">R$ 19,90 <small>pagamento único</small></div>
-              <ul>
-                <li>50 receitas ilustradas</li>
-                <li>30 fritos, 12 assados e 8 especiais</li>
-                <li>6 bônus exclusivos do plano Completo</li>
-                <li>Material digital para consulta</li>
-              </ul>
-              <button type="button" className="btn primary" disabled>Pagamento indisponível nesta prévia</button>
-            </article>
-            <article className="plan">
-              <p className="tag">PLANO BÁSICO</p>
-              <h3>15 receitas clássicas</h3>
-              <p className="plan-description">Uma seleção enxuta para começar com receitas tradicionais.</p>
-              <div className="price">R$ 9,90 <small>pagamento único</small></div>
-              <ul>
-                <li>15 receitas clássicas</li>
-                <li>Fichas com ingredientes e preparo</li>
-                <li>Sem os bônus do plano Completo</li>
-                <li>Material digital para consulta</li>
-              </ul>
-              <button type="button" className="btn secondary" disabled>Pagamento indisponível nesta prévia</button>
-            </article>
+            <div className="plan-shell plan-shell-featured" id="plano-completo">
+              <div className="plan-label plan-label-featured">PLANO COMPLETO</div>
+              <article className="plan plan-featured" aria-labelledby="completo-titulo">
+                <div className="plan-intro">
+                  <img
+                    className="plan-product-image"
+                    src={mainImage.url}
+                    width="1122"
+                    height="1402"
+                    loading="lazy"
+                    decoding="async"
+                    alt="50 Salgados da Folia: coleção completa de receitas ilustradas"
+                  />
+                  <div>
+                    <h3 id="completo-titulo">50 Salgados da Folia</h3>
+                    <p className="plan-description">A coleção completa para preparar em casa ou organizar um cardápio para vender.</p>
+                    <ul className="plan-inclusions">
+                      <li>50 receitas ilustradas</li>
+                      <li>30 fritos, 12 assados e 8 especiais</li>
+                      <li>Material digital para consulta</li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="plan-bonus-heading">
+                  <p className="tag">INCLUÍDOS NO PLANO COMPLETO</p>
+                  <h4>6 bônus exclusivos</h4>
+                </div>
+                <div className="bonus-grid plan-bonus-grid">
+                  {bonuses.map((bonus) => (
+                    <article className="bonus-card" key={bonus.number}>
+                      <img
+                        className="bonus-image"
+                        src={"/images/bonus/bonus-" + bonus.number + ".webp"}
+                        alt={"Capa do bônus " + bonus.number + ": " + bonus.title}
+                        width="800"
+                        height="1000"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="bonus-copy">
+                        <p className="tag">BÔNUS {bonus.number}</p>
+                        <h4>{bonus.title}</h4>
+                        <p>{bonus.description}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+                <div className="plan-purchase">
+                  <div className="price">R$ 19,90 <small>pagamento único</small></div>
+                  <button type="button" className="btn primary plan-cta" disabled>Pagamento indisponível nesta prévia</button>
+                  <div className="plan-trust">Compra segura · Acesso digital · Pagamento único</div>
+                </div>
+              </article>
+            </div>
+            <div className="plan-shell">
+              <div className="plan-label plan-label-basic">PLANO BÁSICO</div>
+              <article className="plan plan-basic" aria-labelledby="basico-titulo">
+                <h3 id="basico-titulo">15 receitas clássicas</h3>
+                <p className="plan-description">Uma seleção enxuta para começar com receitas tradicionais.</p>
+                <ul className="plan-inclusions">
+                  <li>15 receitas clássicas</li>
+                  <li>Fichas com ingredientes e preparo</li>
+                  <li>Sem os bônus do plano Completo</li>
+                  <li>Material digital para consulta</li>
+                </ul>
+                <div className="plan-purchase">
+                  <div className="price">R$ 9,90 <small>pagamento único</small></div>
+                  <button type="button" className="btn secondary" disabled>Pagamento indisponível nesta prévia</button>
+                  <div className="plan-trust">Compra segura · Acesso digital · Pagamento único</div>
+                </div>
+              </article>
+            </div>
           </div>
           <p className="sample-note">Esta é uma prévia de apresentação. Nenhum pagamento ou checkout está ativo nesta página.</p>
         </Section>
 
-        <Section id="informacoes" label="INFORMAÇÕES IMPORTANTES" heading="Confira o que está incluído antes de escolher." tone="tint">
+        <section className="guarantee block" id="garantia" aria-labelledby="garantia-titulo">
+          <div className="wrap">
+            <div className="guarantee-panel">
+              <div className="guarantee-seal" aria-hidden="true">
+                <div className="guarantee-seal-inner">
+                  <span className="guarantee-stars">✦ ✦ ✦</span>
+                  <span className="guarantee-brand">SALGADOS<br/>DA FOLIA</span>
+                  <strong>7</strong>
+                  <span className="guarantee-days">DIAS</span>
+                  <span className="guarantee-stamp">GARANTIA</span>
+                </div>
+              </div>
+              <div className="guarantee-copy">
+                <p className="tag">COMPRE COM TRANQUILIDADE</p>
+                <h2 id="garantia-titulo">Garantia de 7 dias</h2>
+                <p>Após a compra, você terá até 7 dias para solicitar o reembolso, conforme as condições da oferta e as orientações da plataforma de pagamento.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <Section id="informacoes" label="INFORMAÇÕES IMPORTANTES" heading="Confira o que está incluído antes de escolher.">
           <div className="info-grid">
             <article><h3>Material digital</h3><p>Não há envio de produto físico. A forma de acesso deve seguir as instruções apresentadas após a compra.</p></article>
             <article><h3>Planos distintos</h3><p>O Básico inclui 15 receitas clássicas. O Completo inclui 50 receitas e seis bônus exclusivos.</p></article>
@@ -517,7 +557,7 @@ function Index() {
           </div>
         </Section>
 
-        <Section id="faq" label="DÚVIDAS FREQUENTES" heading="Perguntas frequentes.">
+        <Section id="faq" label="DÚVIDAS FREQUENTES" heading="Perguntas frequentes." tone="tint">
           <div className="faq">
             {[
               ["Que tipos de salgados aparecem na coleção?", "A coleção está organizada em 30 fritos, 12 assados e 8 especiais."],
@@ -537,7 +577,7 @@ function Index() {
           </div>
         </Section>
 
-        <Section id="oferta-final" label="SALGADOS DA FOLIA · CARNAVAL 2027" heading="Prepare suas receitas e organize o cardápio da folia." tone="tint">
+        <Section id="oferta-final" label="SALGADOS DA FOLIA · CARNAVAL 2027" heading="Prepare suas receitas e organize o cardápio da folia.">
           <div className="final-offer">
             <p>Conheça a coleção completa com 50 receitas ilustradas e seis bônus exclusivos.</p>
             <a className="btn primary" href="#plano-completo">Ver Plano Completo</a>
