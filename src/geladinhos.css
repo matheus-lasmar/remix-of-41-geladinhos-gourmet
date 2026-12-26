@@ -373,3 +373,71 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .g-page .guarantee-medal-face span { font-size: .55rem; }
   .g-page .guarantee-medal-face strong { font-size: 2.7rem; }
 }
+
+/* Flat actions, stronger gold accents and unified module panels. */
+.g-page .hero-inner { padding-top: 16px; }
+.g-page .hero-tag {
+  margin-bottom: 14px; padding: 9px 18px; background: #ffd05c; color: #571326;
+  font-size: clamp(.82rem, 2vw, 1.04rem); letter-spacing: .095em; box-shadow: none;
+}
+.g-page .btn.primary, .g-page .btn.primary.cta-shine, .g-page .plan-featured .btn.primary, .g-page .g-fixed {
+  background: #e7b06d; color: #381a0e; border: 0; box-shadow: none;
+}
+.g-page .btn.secondary, .g-page .hero .btn.secondary { background: #dedbd7; color: #45413f; border: 0; box-shadow: none; }
+.g-page .btn:hover:not(:disabled), .g-page .btn.primary:hover:not(:disabled), .g-page .btn.primary:active:not(:disabled) { box-shadow: none; transform: none; filter: brightness(1.055); }
+.g-page .g-fixed:not(.is-hidden) { animation: none; }
+.g-page .preview-module:not([data-module="Especiais"]) {
+  padding: 30px 12px 16px; border: 2px solid #e69a4d; border-radius: 23px;
+  background: radial-gradient(ellipse at center top, #b42b31, transparent 72%), linear-gradient(145deg, #861b2f, #5e1225);
+  box-shadow: 0 10px 30px #761b303a, inset 0 1px 0 #ffda9055;
+}
+.g-page .preview-module:not([data-module="Especiais"]) .preview-module-head h3 { color: #ffdd9b; }
+.g-page .preview-module:not([data-module="Especiais"]) .preview-module-head h3::before,
+.g-page .preview-module:not([data-module="Especiais"]) .preview-module-head h3::after { content: "✦"; display: inline-block; margin-inline: 12px; color: #f3b75c; font-size: .65em; vertical-align: 12%; }
+.g-page .preview-module:not([data-module="Especiais"]) .preview-card { border: 3px solid #f04439; box-shadow: 0 0 0 1px #ffda90; }
+.g-page .special-ingredient { display: grid; place-items: center; height: 44px; font-size: 1.75rem; line-height: 1; background: #761b30; }
+.g-page .preview-module[data-module="Especiais"] .preview-image-button { border-radius: 0 0 13px 13px; }
+.g-page .bonus-copy { text-align: center; padding: 15px 12px; }
+.g-page .bonus-copy h3 { margin: 0; }
+.g-page .price { text-align: center; font-size: clamp(3rem, 5.8vw, 4.2rem); line-height: 1; margin: 22px 0 16px; }
+.g-page .price small { font-size: .85rem; margin-top: 8px; }
+.g-page .plan-featured .price { color: #ffd05c; }
+.g-page #oferta-final { background: #981c30; color: #fff9ee; }
+.g-page #oferta-final .section-head h2 { color: #fff9ee; }
+.g-page #oferta-final .section-head .tag { color: #ffda90; }
+.g-page .final-offer { background: transparent; padding-top: 0; padding-bottom: 0; }
+.g-page .final-offer .btn.primary.cta-shine { background: #20833e; color: #fff; box-shadow: none; gap: 12px; }
+.g-page .final-offer .btn span { font-size: 1.35em; line-height: 1; }
+.g-page .g-footer { background: #981c30; border-top: 1px solid #ffffff30; }
+@media (max-width: 520px) {
+  .g-page .hero-inner { padding-top: 12px; }
+  .g-page .preview-module:not([data-module="Especiais"]) { padding: 24px 8px 12px; }
+  .g-page .special-ingredient { height: 36px; font-size: 1.45rem; }
+  .g-page .final-offer { padding: 0; }
+  .g-page .final-actions .btn.primary { width: 100%; }
+}
+
+/* Pricing and guarantee layout follow the supplied reference, in Folia colors. */
+.g-page .price { text-align: left; }
+.g-page .plan-featured .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: auto; margin-bottom: 14px; font-size: clamp(3rem, 4.8vw, 3.9rem); }
+.g-page .plan-featured .price small { white-space: nowrap; }
+.g-page .plan-featured .btn { margin-top: 0; }
+.g-page .payment-trust { width: min(100%, 900px); border-radius: 18px; background: radial-gradient(ellipse at 52% 10%, #ae2548 0%, transparent 75%), linear-gradient(125deg, #901c3e, #72182e); }
+.g-page .satisfaction-trust { justify-content: flex-start; gap: 34px; padding: 32px 38px; }
+.g-page .guarantee-medal { width: 148px; flex-basis: 148px; }
+.g-page .guarantee-copy { flex: 1; }
+.g-page .guarantee-copy p { max-width: 520px; font-size: .92rem; }
+.g-page .payment-trust-badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 15px 12px; gap: 0; background: #3b2028; }
+.g-page .payment-trust-badges span { flex-direction: column; justify-content: center; text-align: center; gap: 5px; padding: 3px 8px; min-height: 54px; font-size: .78rem; }
+.g-page .payment-trust-badges span + span { border-left: 1px solid #ffda9040; }
+.g-page .payment-trust-badges svg { width: 24px; height: 24px; flex: none; }
+@media (max-width: 520px) {
+  .g-page .satisfaction-trust { gap: 16px; padding: 24px 16px; }
+  .g-page .guarantee-medal { width: 138px; flex: none; }
+  .g-page .payment-trust-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
+  .g-page .payment-trust-badges span:nth-child(3) { border-left: 0; }
+  .g-page .plan-featured .price small { white-space: normal; }
+}
+
+.g-page .special-ingredient svg { width: 35px; height: 32px; }
+@media (max-width: 520px) { .g-page .special-ingredient svg { width: 29px; height: 27px; } }
