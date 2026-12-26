@@ -52,19 +52,19 @@ const previews: Preview[] = [
   { number: "11", name: "Quibe tradicional", module: "Fritos", file: "preview-11-quibe-tradicional.webp", src: preview11.url, supplied: true },
   { number: "13", name: "Croquete de carne", module: "Fritos", file: "preview-13-croquete-de-carne.webp", src: preview13.url, supplied: true },
   { number: "16", name: "Bolinho de mandioca com carne-seca", module: "Fritos", file: "preview-16-bolinho-de-mandioca-com-carne-seca.webp", src: preview16.url, supplied: true },
-  { number: "21", name: "Mini pastel de carne", module: "Fritos", file: "preview-21-mini-pastel-de-carne.webp", supplied: true },
+  { number: "21", name: "Mini pastel de carne", module: "Fritos", file: "preview-21-mini-pastel-de-carne.webp" },
   { number: "22", name: "Mini pastel de queijo", module: "Fritos", file: "preview-22-mini-pastel-de-queijo.webp", src: preview22.url, supplied: true },
   { number: "24", name: "Mini pastel de frango", module: "Fritos", file: "preview-24-mini-pastel-de-frango.webp", src: preview24.url, supplied: true },
   { number: "26", name: "Enroladinho de salsicha frito", module: "Fritos", file: "preview-26-enroladinho-de-salsicha-frito.webp", src: preview26.url, supplied: true },
   { number: "28", name: "Dadinho de tapioca", module: "Fritos", file: "preview-28-dadinho-de-tapioca.webp" },
   { number: "31", name: "Mini esfiha de carne", module: "Assados", file: "preview-31-mini-esfiha-de-carne.webp" },
-  { number: "33", name: "Mini esfiha de queijo", module: "Assados", file: "preview-33-mini-esfiha-de-queijo.webp", supplied: true },
+  { number: "33", name: "Mini esfiha de queijo", module: "Assados", file: "preview-33-mini-esfiha-de-queijo.webp" },
   { number: "34", name: "Mini empada de frango", module: "Assados", file: "preview-34-mini-empada-de-frango.webp" },
   { number: "39", name: "Mini pizza de calabresa", module: "Assados", file: "preview-39-mini-pizza-de-calabresa.webp" },
   { number: "41", name: "Pão", module: "Assados", file: "preview-41-pao.webp" },
   { number: "43", name: "Coxinha de cogumelos", module: "Especiais", file: "preview-43-coxinha-de-cogumelos.webp" },
   { number: "45", name: "Bolinho de abóbora com carne-seca", module: "Especiais", file: "preview-45-bolinho-de-abobora-com-carne-seca.webp" },
-  { number: "46", name: "Croquete de lentilha", module: "Especiais", file: "preview-46-croquete-de-lentilha.webp", supplied: true },
+  { number: "46", name: "Croquete de lentilha", module: "Especiais", file: "preview-46-croquete-de-lentilha.webp" },
 ];
 
 const modules = [
@@ -141,6 +141,104 @@ function PreviewCard({
         {preview.supplied ? <small>Arquivo original preservado</small> : <small>Prévia piloto · rendimento estimado</small>}
       </div>
     </article>
+  );
+}
+
+function PreviewRail({
+  module,
+  onOpen,
+}: {
+  module: (typeof modules)[number];
+  onOpen: (src: string, alt: string) => void;
+}) {
+  const railRef = useRef<HTMLDivElement>(null);
+  const interactionUntil = useRef(0);
+  const visibleRef = useRef(false);
+  const [paused, setPaused] = useState(false);
+  const [overflowing, setOverflowing] = useState(false);
+
+  function advance(direction: 1 | -1, wrap = true) {
+    const rail = railRef.current;
+    if (!rail) return;
+    const limit = rail.scrollWidth - rail.clientWidth;
+    if (limit <= 2) return;
+    const offsets = Array.from(rail.children).map((card) =>
+      (card as HTMLElement).offsetLeft - (rail.firstElementChild as HTMLElement).offsetLeft,
+    );
+    const left = rail.scrollLeft;
+    let target: number;
+    if (direction === 1) {
+      target = left >= limit - 3 ? (wrap ? 0 : limit) :
+        Math.min(limit, offsets.find((offset) => offset > left + 3) ?? limit);
+    } else {
+      target = left <= 3 ? (wrap ? limit : 0) :
+        Math.max(0, offsets.filter((offset) => offset < left - 3).at(-1) ?? 0);
+    }
+    rail.scrollTo({ left: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const measure = () => setOverflowing(rail.scrollWidth - rail.clientWidth > 2);
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(rail);
+    const observer = new IntersectionObserver(([entry]) => {
+      visibleRef.current = entry.isIntersecting;
+    }, { threshold: 0.15 });
+    observer.observe(rail);
+    return () => { resize.disconnect(); observer.disconnect(); };
+  }, []);
+
+  useEffect(() => {
+    if (paused || !overflowing) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = window.setInterval(() => {
+      const rail = railRef.current;
+      if (!rail || motion.matches || document.hidden || !visibleRef.current ||
+          rail.matches(":hover") || rail.contains(document.activeElement) ||
+          Date.now() < interactionUntil.current) return;
+      advance(1);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [paused, overflowing]);
+
+  function manual(direction: 1 | -1) {
+    interactionUntil.current = Date.now() + 8000;
+    advance(direction);
+  }
+
+  return (
+    <section className="preview-module" aria-label={"Módulo " + module.name}>
+      <div className="preview-module-head">
+        <div>
+          <p className="tag">MÓDULO · {module.name.toUpperCase()}</p>
+          <h3>{module.name}</h3>
+          <p>{module.description}</p>
+        </div>
+        <div className="preview-module-actions">
+          <span className="module-count">{module.count}</span>
+          {overflowing && (
+            <div className="preview-controls" aria-label={"Controles de " + module.name}>
+              <button type="button" onClick={() => manual(-1)} aria-label={"Ficha anterior de " + module.name}>‹</button>
+              <button type="button" onClick={() => setPaused((value) => !value)}
+                aria-label={(paused ? "Retomar" : "Pausar") + " avanço automático de " + module.name}
+                aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>
+              <button type="button" onClick={() => manual(1)} aria-label={"Próxima ficha de " + module.name}>›</button>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="preview-rail" ref={railRef}
+        onPointerDown={() => { interactionUntil.current = Date.now() + 8000; }}
+        onTouchStart={() => { interactionUntil.current = Date.now() + 8000; }}
+        onWheel={() => { interactionUntil.current = Date.now() + 8000; }}>
+        {previews.filter((preview) => preview.module === module.name).map((preview) => (
+          <PreviewCard key={preview.number} preview={preview} onOpen={onOpen} />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -223,21 +321,7 @@ function Index() {
           </p>
           <div className="preview-modules">
             {modules.map((module) => (
-              <section className="preview-module" key={module.name} aria-label={"Módulo " + module.name}>
-                <div className="preview-module-head">
-                  <div>
-                    <p className="tag">MÓDULO · {module.name.toUpperCase()}</p>
-                    <h3>{module.name}</h3>
-                    <p>{module.description}</p>
-                  </div>
-                  <span className="module-count">{module.count}</span>
-                </div>
-                <div className="preview-rail">
-                  {previews.filter((preview) => preview.module === module.name).map((preview) => (
-                    <PreviewCard key={preview.number} preview={preview} onOpen={(src, alt) => setZoomed({ src, alt })} />
-                  ))}
-                </div>
-              </section>
+              <PreviewRail key={module.name} module={module} onOpen={(src, alt) => setZoomed({ src, alt })} />
             ))}
           </div>
           <p className="sample-note">

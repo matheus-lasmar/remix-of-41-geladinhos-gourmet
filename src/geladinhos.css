@@ -58,6 +58,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .g-page .preview-module-head h3 { margin-top: 3px; font-size: 1.55rem; }
 .g-page .preview-module-head p:not(.tag) { margin-top: 5px; color: var(--muted); font-size: .92rem; }
 .g-page .module-count { flex: none; color: var(--wine); background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .78rem; font-weight: 800; }
+.g-page .preview-module-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+.g-page .preview-controls { display: flex; gap: 4px; align-items: center; }
+.g-page .preview-controls button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--wine); cursor: pointer; font: inherit; font-weight: 800; line-height: 1; display: grid; place-items: center; }
+.g-page .preview-controls button:hover, .g-page .preview-controls button:focus-visible { border-color: var(--red); color: var(--red); }
+@media (max-width: 560px) {
+  .g-page .preview-module-actions { flex-direction: column; align-items: flex-end; gap: 5px; }
+}
 .g-page .preview-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(190px, 22%); gap: 14px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: 3px 2px 14px; scrollbar-width: thin; }
 .g-page .preview-card { min-width: 0; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px #78182f0b; }
 .g-page .preview-image-button { display: flex; width: 100%; aspect-ratio: 3 / 4; padding: 0; align-items: center; justify-content: center; overflow: hidden; border: 0; background: #fff; cursor: zoom-in; }
