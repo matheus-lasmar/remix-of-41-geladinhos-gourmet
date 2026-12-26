@@ -351,26 +351,27 @@ function PaymentTrust() {
 }
 
 function Index() {
-  const heroCtaRef = useRef<HTMLAnchorElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const finalCtaRef = useRef<HTMLAnchorElement>(null);
-  const completePurchaseRef = useRef<HTMLButtonElement>(null);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [zoomed, setZoomed] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
-    const targets = [heroCtaRef.current, finalCtaRef.current, completePurchaseRef.current].filter(
-      (target): target is HTMLAnchorElement | HTMLButtonElement => target !== null,
+    // Hide the floating CTA throughout the entire hero and pricing section,
+    // as well as whenever the standalone final CTA is visible.
+    const targets = [heroRef.current, document.getElementById("planos"), finalCtaRef.current].filter(
+      (target): target is HTMLElement => target !== null,
     );
     if (!targets.length) return;
     const visible = new Map<Element, boolean>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          visible.set(entry.target, entry.isIntersecting && entry.intersectionRatio > 0);
+          visible.set(entry.target, entry.isIntersecting);
         }
         setShowFloatingCta(visible.size === targets.length && ![...visible.values()].some(Boolean));
       },
-      { threshold: [0, 0.01] },
+      { threshold: 0 },
     );
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
@@ -387,7 +388,7 @@ function Index() {
 
   return (
     <div className="g-page" id="topo">
-      <header className="hero hero-showcase">
+      <header ref={heroRef} className="hero hero-showcase">
         <div className="wrap">
           <a href="#topo" className="wordmark" aria-label="Salgados da Folia, início">
             <span aria-hidden="true">✦</span> SALGADOS DA FOLIA
@@ -415,7 +416,7 @@ function Index() {
                 />
               </div>
               <div className="actions showcase-actions">
-                <a ref={heroCtaRef} className="btn primary cta-shine" href="#plano-completo">Ver Plano Completo</a>
+                <a className="btn primary cta-shine" href="#plano-completo">Ver Plano Completo</a>
                 <a className="btn secondary" href="#amostras">Conhecer as receitas</a>
               </div>
             </div>
@@ -521,7 +522,7 @@ function Index() {
                   ))}
                 </ul>
               </div>
-              <button ref={completePurchaseRef} type="button" className="btn primary" disabled>Pagamento indisponível nesta prévia</button>
+              <button type="button" className="btn primary" disabled>Pagamento indisponível nesta prévia</button>
               <PlanTrust />
             </article>
             <article className="plan">
