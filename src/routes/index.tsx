@@ -102,17 +102,20 @@ function Section({
 function PreviewCard({
   preview,
   onOpen,
+  duplicate = false,
 }: {
   preview: Preview;
   onOpen: (src: string, alt: string) => void;
+  duplicate?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const src = preview.src ?? "/images/previews/" + preview.file;
   return (
-    <article className="preview-card">
+    <article className="preview-card" aria-hidden={duplicate || undefined}>
       <button
         className="preview-image-button"
         type="button"
+        tabIndex={duplicate ? -1 : undefined}
         onClick={() => !failed && onOpen(src, "Ficha " + preview.number + ": " + preview.name)}
         aria-label={failed ? "Imagem da ficha " + preview.number + " ainda não adicionada" : "Ampliar ficha " + preview.number + ": " + preview.name}
         disabled={failed}
@@ -152,59 +155,107 @@ function PreviewRail({
   onOpen: (src: string, alt: string) => void;
 }) {
   const autoPlay = module.name !== "Especiais";
+  const direction = module.name === "Fritos" ? 1 : -1;
+  const cards = previews.filter((preview) => preview.module === module.name);
   const railRef = useRef<HTMLDivElement>(null);
+  const periodRef = useRef(0);
   const interactionUntil = useRef(0);
   const [paused, setPaused] = useState(false);
   const [overflowing, setOverflowing] = useState(false);
 
-  function advance(direction: 1 | -1, wrap = true) {
+  // The middle copy is the accessible list. Two identical visual copies make
+  // the end and beginning line up exactly, including the gap between cards.
+  function centerPosition(left: number, period: number) {
+    return period + (((left - period) % period + period) % period);
+  }
+
+  function advance(step: 1 | -1) {
     const rail = railRef.current;
-    if (!rail) return;
-    const limit = rail.scrollWidth - rail.clientWidth;
-    if (limit <= 2) return;
-    const offsets = Array.from(rail.children).map((card) =>
-      (card as HTMLElement).offsetLeft - (rail.firstElementChild as HTMLElement).offsetLeft,
-    );
-    const left = rail.scrollLeft;
-    let target: number;
-    if (direction === 1) {
-      target = left >= limit - 3 ? (wrap ? 0 : limit) :
-        Math.min(limit, offsets.find((offset) => offset > left + 3) ?? limit);
-    } else {
-      target = left <= 3 ? (wrap ? limit : 0) :
-        Math.max(0, offsets.filter((offset) => offset < left - 3).at(-1) ?? 0);
+    const period = periodRef.current;
+    if (!rail || period <= rail.clientWidth) return;
+    const left = centerPosition(rail.scrollLeft, period);
+    if (Math.abs(left - rail.scrollLeft) > 1) rail.scrollLeft = left;
+    const first = rail.firstElementChild;
+    if (!first) return;
+    const origin = first.getBoundingClientRect().left;
+    const offsets = Array.from(rail.children, (card) => card.getBoundingClientRect().left - origin);
+    const target = step === 1
+      ? offsets.find((offset) => offset > left + 3)
+      : offsets.filter((offset) => offset < left - 3).at(-1);
+    if (target !== undefined) {
+      rail.scrollTo({ left: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
-    rail.scrollTo({ left: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
   useEffect(() => {
     const rail = railRef.current;
     if (!rail) return;
-    const measure = () => setOverflowing(rail.scrollWidth - rail.clientWidth > 2);
+    const measure = () => {
+      if (!autoPlay) {
+        setOverflowing(rail.scrollWidth - rail.clientWidth > 2);
+        return;
+      }
+      const first = rail.children[0];
+      const middle = rail.children[cards.length];
+      if (!first || !middle) return;
+      const period = middle.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      if (period <= 0) return;
+      const oldPeriod = periodRef.current;
+      const relative = oldPeriod > 0
+        ? (((rail.scrollLeft % oldPeriod) + oldPeriod) % oldPeriod) / oldPeriod
+        : 0;
+      periodRef.current = period;
+      setOverflowing(period > rail.clientWidth + 2);
+      if (oldPeriod !== period) rail.scrollLeft = period * (1 + relative);
+    };
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(rail);
     return () => resize.disconnect();
-  }, []);
+  }, [autoPlay, cards.length]);
 
   useEffect(() => {
     if (!autoPlay || paused || !overflowing) return;
-    // Keep advancing even if the pointer rests over the carousel in the editor.
-    // Only an explicit pause, recent horizontal gesture, or keyboard focus pauses it.
-    const tick = () => {
-      const rail = railRef.current;
-      if (!rail || Date.now() < interactionUntil.current) return;
-      const focus = document.activeElement;
-      if (focus && rail.contains(focus) && focus.matches(":focus-visible")) return;
-      advance(1);
-    };
-    const timer = window.setInterval(tick, 2200);
-    return () => window.clearInterval(timer);
-  }, [autoPlay, paused, overflowing]);
+    const rail = railRef.current;
+    if (!rail) return;
+    let frame = 0;
+    let lastTime = 0;
+    let position = rail.scrollLeft;
+    let written = rail.scrollLeft;
+    const speed = 58; // pixels per second
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function manual(direction: 1 | -1) {
+    function tick(now: number) {
+      if (!rail) return;
+      const elapsed = lastTime === 0 ? 0 : Math.min(now - lastTime, 50);
+      lastTime = now;
+      const focus = document.activeElement;
+      const interacting =
+        Date.now() < interactionUntil.current ||
+        (focus && rail.contains(focus) && focus.matches(":focus-visible"));
+      if (interacting || reducedMotion.matches || document.hidden) {
+        position = written = rail.scrollLeft;
+      } else {
+        // Track fractional pixels separately from the rounded DOM scrollLeft.
+        // If the user has scrolled or the rail was resized, adopt that position.
+        if (Math.abs(rail.scrollLeft - written) > 1) position = rail.scrollLeft;
+        const period = periodRef.current;
+        if (period > rail.clientWidth) {
+          position = centerPosition(position + direction * speed * elapsed / 1000, period);
+          rail.scrollLeft = position;
+          written = rail.scrollLeft;
+        }
+      }
+      frame = window.requestAnimationFrame(tick);
+    }
+
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [autoPlay, direction, paused, overflowing]);
+
+  function manual(step: 1 | -1) {
     interactionUntil.current = Date.now() + 3200;
-    advance(direction);
+    advance(step);
   }
 
   return (
@@ -228,16 +279,23 @@ function PreviewRail({
           )}
         </div>
       </div>
-      <div className="preview-rail" ref={railRef}
+      <div className={"preview-rail" + (autoPlay ? " preview-rail-loop" : "")} ref={railRef}
         onPointerDown={() => { interactionUntil.current = Date.now() + 3200; }}
         onWheel={(event) => {
           if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
             interactionUntil.current = Date.now() + 3200;
           }
         }}>
-        {previews.filter((preview) => preview.module === module.name).map((preview) => (
-          <PreviewCard key={preview.number} preview={preview} onOpen={onOpen} />
-        ))}
+        {(autoPlay ? [0, 1, 2] : [1]).flatMap((copy) =>
+          cards.map((preview) => (
+            <PreviewCard
+              key={copy + "-" + preview.number}
+              preview={preview}
+              onOpen={onOpen}
+              duplicate={copy !== 1}
+            />
+          )),
+        )}
       </div>
     </section>
   );
@@ -330,26 +388,6 @@ function Index() {
           </p>
         </Section>
 
-        <Section id="metodo" label="MÉTODO E APLICAÇÃO" heading="Um cardápio, dois jeitos de usar." tone="tint">
-          <div className="audience-grid">
-            <article className="audience-card">
-              <span className="audience-icon" aria-hidden="true">⌂</span>
-              <p className="tag">PARA CASA</p>
-              <h3>Prepare para compartilhar</h3>
-              <p>Escolha uma receita, confira os ingredientes e acompanhe o preparo ilustrado para organizar uma produção em casa.</p>
-            </article>
-            <article className="audience-card">
-              <span className="audience-icon" aria-hidden="true">▤</span>
-              <p className="tag">PARA VENDER</p>
-              <h3>Organize seu cardápio</h3>
-              <p>Selecione opções, planeje lotes e monte porções ou combos para encomendas, lanchonetes e eventos.</p>
-            </article>
-          </div>
-          <div className="flow-strip" aria-label="Etapas de uso">
-            <span>Escolha o salgado</span><b>→</b><span>Prepare</span><b>→</b><span>Organize porções ou combos</span>
-          </div>
-        </Section>
-
         <Section id="conteudo" label="CONTEÚDO DA COLEÇÃO" heading="50 receitas divididas em três módulos.">
           <div className="module-summary">
             <article className="module-summary-card">
@@ -395,16 +433,6 @@ function Index() {
             </article>
           </div>
           <p className="disclaimer">O material ajuda na organização, mas não garante vendas, faturamento ou margem de lucro.</p>
-        </Section>
-
-        <Section id="material" label="MATERIAL DIGITAL" heading="Consulte no celular ou no computador.">
-          <div className="material-panel">
-            <div className="material-mark" aria-hidden="true">▧</div>
-            <div>
-              <h3>Seu guia de receitas para a folia</h3>
-              <p>As fichas foram pensadas para facilitar a leitura durante o planejamento e a consulta ao preparo. Confira o formato final dos arquivos e os requisitos do dispositivo antes da compra.</p>
-            </div>
-          </div>
         </Section>
 
         <Section id="bonus" label="EXCLUSIVO DO COMPLETO" heading="Seis bônus para complementar sua coleção.">
