@@ -573,20 +573,18 @@ function Index() {
             </article>
           </div>
           <PaymentTrust />
-          <p className="sample-note">Esta é uma prévia de apresentação. Nenhum pagamento ou checkout está ativo nesta página.</p>
         </Section>
 
         <Section id="faq" label="DÚVIDAS FREQUENTES" heading="Perguntas frequentes.">
           <div className="faq">
             {[
               ["Que tipos de salgados aparecem na coleção?", "A coleção está organizada em 30 fritos, 12 assados e 8 especiais."],
-              ["As fichas têm medidas e modo de preparo?", "A proposta das fichas é reunir ingredientes, medidas, rendimento estimado, etapas ilustradas e dicas de produção."],
+              ["As fichas têm medidas e modo de preparo?", "A proposta das fichas é reunir ingredientes, medidas, rendimento estimado, etapas ilustradas e dicas de produção, facilitando o preparo."],
               ["É adequado para quem está começando?", "O material foi estruturado para consulta por iniciantes, mas cada receita exige atenção às etapas, aos equipamentos e aos cuidados de segurança alimentar."],
-              ["Posso usar para preparar em casa ou vender?", "Sim. A proposta contempla preparo em casa e organização de lotes, porções, combos e encomendas. Não há garantia de resultados comerciais."],
+              ["Posso usar para preparar em casa ou vender?", "Sim. A proposta contempla preparo em casa e organização de lotes, porções, combos e encomendas."],
               ["Qual é a diferença entre os planos?", "O Básico inclui 15 receitas clássicas e não inclui bônus. O Completo inclui 50 receitas e seis bônus exclusivos."],
-              ["Como recebo o material?", "O produto é digital. O formato, o prazo e o fluxo de acesso devem ser os efetivamente informados pela plataforma no momento da compra."],
+              ["Como recebo o material?", "O material é digital e a entrega é feita por e-mail e WhatsApp."],
               ["Preciso de equipamentos específicos?", "Isso varia conforme a receita. Consulte os ingredientes e as etapas de cada ficha e utilize equipamentos adequados ao preparo."],
-              ["As receitas já foram testadas e têm validade definida?", "As prévias visuais são materiais piloto e não devem ser tratadas como receitas validadas. Ingredientes, medidas, temperaturas, alergênicos, conservação e validade precisam ser conferidos antes da comercialização."]
             ].map(([question, answer]) => (
               <details key={question}>
                 <summary>{question}</summary>
@@ -609,7 +607,6 @@ function Index() {
       <footer className="g-footer">
         <div className="wrap">
           <strong className="footer-brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.8 12 2.8 2.8 5.6-5.6"/></svg>50 Salgados da Folia · Carnaval 2027</strong>
-          <span>Material digital de apoio. Receitas piloto sujeitas à validação.</span>
           <a href="#topo">Voltar ao topo ↑</a>
         </div>
       </footer>
