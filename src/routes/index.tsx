@@ -242,7 +242,7 @@ function PreviewRail({
     let lastTime = 0;
     let position = rail.scrollLeft;
     let written = rail.scrollLeft;
-    const speed = 38; // pixels per second
+    const speed = 30; // pixels per second
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function tick(now: number) {
@@ -344,7 +344,7 @@ function PaymentTrust() {
       <p>Meios de pagamento e condições de segurança serão confirmados no checkout quando estiver disponível.</p>
       <div className="satisfaction-trust">
         <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="24" cy="24" r="20"/><path d="m15 24 6 6 12-12"/><circle cx="24" cy="24" r="16" strokeDasharray="1 4"/></svg>
-        <div><strong>Garantia de satisfação</strong><p>As condições da garantia serão informadas antes da compra.</p></div>
+        <div><strong>Garantia de satisfação de 7 dias</strong><p>As condições da garantia serão informadas antes da compra.</p></div>
       </div>
     </div>
   );
