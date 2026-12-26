@@ -73,6 +73,15 @@ const bonuses = [
   { number: "06", title: "Cardápios editáveis", description: "12 modelos para mostrar seus sabores e porções." },
 ];
 
+function CoxinhaMark() {
+  return (
+    <svg className="coxinha-mark" aria-hidden="true" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4C20 12 9 19 8 30c-1 9 6 14 16 14s17-5 16-14C39 19 28 12 24 4Z" fill="currentColor" fillOpacity=".32" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M15 32c0-4 2-8 5-11m-2 15h.1m9-15h.1m4 7h.1m-6 7h.1m-1-9h.1m9 9h.1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
 function Section({
   id,
   label,
@@ -90,7 +99,11 @@ function Section({
     <section className={"block " + tone} id={id} aria-labelledby={id + "-title"}>
       <div className="wrap">
         <div className="section-head">
-          <p className="tag">{label}</p>
+          <p className={"tag" + (["amostras", "bonus", "planos"].includes(id) ? " tag-folia" : "")}>
+            {["amostras", "bonus", "planos"].includes(id) && <CoxinhaMark />}
+            {label}
+            {["amostras", "bonus", "planos"].includes(id) && <CoxinhaMark />}
+          </p>
           <h2 id={id + "-title"}>{heading}</h2>
         </div>
         {children}
@@ -336,16 +349,23 @@ function PlanTrust() {
 function PaymentTrust() {
   return (
     <div className="payment-trust" aria-label="Informações de segurança do pagamento">
+      <div className="satisfaction-trust">
+        <div className="guarantee-medal" aria-hidden="true">
+          <div className="guarantee-medal-face"><span>GARANTIA</span><strong>7</strong><span>DIAS</span><span className="medal-stars">✦ ✦ ✦</span></div>
+        </div>
+        <div className="guarantee-copy">
+          <span className="guarantee-eyebrow">SALGADOS DA FOLIA</span>
+          <strong>Compre com segurança.<br/><em>7 dias de garantia.</em></strong>
+          <p>As condições da garantia serão informadas antes da compra.</p>
+        </div>
+      </div>
       <div className="payment-trust-badges">
         <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 3.5 5.5v6.3c0 4.7 3.5 8 8.5 10.2 5-2.2 8.5-5.5 8.5-10.2V5.5L12 2Z"/><path d="m8 12 2.8 2.8L16 9.6"/></svg>Pagamento seguro</span>
         <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3 4.5 4.5a3 3 0 0 0 2 1H20l3 3-3 3h-1.5a3 3 0 0 0-2 1L12 20l-4.5-4.5a3 3 0 0 0-2-1H4l-3-3 3-3h1.5a3 3 0 0 0 2-1Z"/><path d="m8 9 4 4 4-4"/></svg>Pix</span>
         <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Privacidade</span>
       </div>
       <p>Meios de pagamento e condições de segurança serão confirmados no checkout quando estiver disponível.</p>
-      <div className="satisfaction-trust">
-        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="24" cy="24" r="20"/><path d="m15 24 6 6 12-12"/><circle cx="24" cy="24" r="16" strokeDasharray="1 4"/></svg>
-        <div><strong>Garantia de 7 dias</strong><p>As condições da garantia serão informadas antes da compra.</p></div>
-      </div>
+
     </div>
   );
 }
@@ -542,15 +562,6 @@ function Index() {
           </div>
           <PaymentTrust />
           <p className="sample-note">Esta é uma prévia de apresentação. Nenhum pagamento ou checkout está ativo nesta página.</p>
-        </Section>
-
-        <Section id="informacoes" label="INFORMAÇÕES IMPORTANTES" heading="Confira o que está incluído antes de escolher." tone="tint">
-          <div className="info-grid">
-            <article><h3>Material digital</h3><p>Não há envio de produto físico. A forma de acesso deve seguir as instruções apresentadas após a compra.</p></article>
-            <article><h3>Planos distintos</h3><p>O Básico inclui 15 receitas clássicas. O Completo inclui 50 receitas e seis bônus exclusivos.</p></article>
-            <article><h3>Uso e conservação</h3><p>As fichas piloto precisam de validação. Siga boas práticas de higiene e orientações sanitárias adequadas para preparo, armazenamento e transporte.</p></article>
-            <article><h3>Resultados</h3><p>O material é um apoio de consulta e organização. Não existe promessa de vendas, faturamento ou lucro.</p></article>
-          </div>
         </Section>
 
         <Section id="faq" label="DÚVIDAS FREQUENTES" heading="Perguntas frequentes.">
