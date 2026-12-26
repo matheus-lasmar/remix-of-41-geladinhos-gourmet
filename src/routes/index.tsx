@@ -503,7 +503,7 @@ function Index() {
         <Section id="planos" label="ESCOLHA SEU PLANO" heading="Escolha a versão que combina com seu objetivo.">
           <div className="plans">
             <article className="plan plan-featured" id="plano-completo">
-              <span className="plan-ribbon">MAIS COMPLETO</span>
+              <span className="plan-ribbon">COMPLETO</span>
               <p className="tag">PLANO COMPLETO</p>
               <h3>50 Salgados da Folia</h3>
               <p className="plan-description">A coleção completa para preparar em casa ou organizar um cardápio para vender.</p>
