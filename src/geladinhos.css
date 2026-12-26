@@ -59,11 +59,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   content: ""; position: absolute; inset: -8px auto -8px 0; width: 42%;
   background: linear-gradient(100deg, transparent 0%, #ffffff20 20%, #ffffffa6 49%, #ffffff40 70%, transparent 100%);
   pointer-events: none; transform: translateX(-125%) skewX(-15deg);
-  animation: cta-shine 4s linear infinite;
+  animation: cta-shine 7s linear infinite;
 }
 @keyframes cta-shine {
-  0%, 5% { transform: translateX(-125%) skewX(-15deg); }
-  31%, 100% { transform: translateX(385%) skewX(-15deg); }
+  0% { transform: translateX(-125%) skewX(-15deg); }
+  42.857%, 100% { transform: translateX(385%) skewX(-15deg); }
 }
 .g-page .btn.secondary { background: #fff4e4; color: var(--wine); border-color: var(--wine); }
 .g-page .btn.primary.cta-shine { background: linear-gradient(180deg, #ffd49a, #ffb75e 50%, #ee933b); color: #5e1023; border-color: #ffd7a0; box-shadow: 0 5px 18px #440b2545, inset 0 1px 1px #ffffffb0; }
@@ -190,7 +190,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .g-page .guarantee-medal-face span { font-size: .59rem; font-weight: 900; letter-spacing: .13em; }
 .g-page .guarantee-medal-face strong { font-size: 3.2rem; font-weight: 950; line-height: .95; text-shadow: 0 2px 2px #2b0b12; }
 .g-page .guarantee-medal-face .medal-stars { margin-top: 6px; font-size: .66rem; letter-spacing: .03em; }
-.g-page .guarantee-medal-face::after { content: ""; pointer-events: none; position: absolute; inset: -14px 0; width: 48%; background: linear-gradient(100deg, transparent, #fff8cb9c, transparent); transform: translateX(-130%) skewX(-15deg); animation: cta-shine 4s linear infinite; }
+.g-page .guarantee-medal-face::after { content: ""; pointer-events: none; position: absolute; inset: -14px 0; width: 48%; background: linear-gradient(100deg, transparent, #fff8cb9c, transparent); transform: translateX(-130%) skewX(-15deg); animation: cta-shine 7s linear infinite; }
 .g-page .guarantee-copy { min-width: 0; }
 .g-page .guarantee-eyebrow { color: #ffda90; font-weight: 900; font-size: .7rem; letter-spacing: .12em; }
 .g-page .guarantee-copy strong { display: block; font-size: clamp(1.4rem, 3.3vw, 2rem); line-height: 1.15; margin-top: 5px; font-weight: 900; color: #fff8ef; }
@@ -381,7 +381,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-size: clamp(.82rem, 2vw, 1.04rem); letter-spacing: .095em; box-shadow: none;
 }
 .g-page .btn.primary, .g-page .btn.primary.cta-shine, .g-page .plan-featured .btn.primary, .g-page .g-fixed {
-  background: #e7b06d; color: #381a0e; border: 0; box-shadow: none;
+  background: #f4a139; color: #381a0e; border: 0; box-shadow: none;
 }
 .g-page .btn.secondary, .g-page .hero .btn.secondary { background: #dedbd7; color: #45413f; border: 0; box-shadow: none; }
 .g-page .btn:hover:not(:disabled), .g-page .btn.primary:hover:not(:disabled), .g-page .btn.primary:active:not(:disabled) { box-shadow: none; transform: none; filter: brightness(1.055); }
@@ -406,7 +406,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .g-page #oferta-final .section-head h2 { color: #fff9ee; }
 .g-page #oferta-final .section-head .tag { color: #ffda90; }
 .g-page .final-offer { background: transparent; padding-top: 0; padding-bottom: 0; }
-.g-page .final-offer .btn.primary.cta-shine { background: #20833e; color: #fff; box-shadow: none; gap: 12px; }
+.g-page .final-offer .btn.primary.cta-shine { background: #087c33; color: #fff; box-shadow: none; gap: 12px; }
 .g-page .final-offer .btn span { font-size: 1.35em; line-height: 1; }
 .g-page .g-footer { background: #981c30; border-top: 1px solid #ffffff30; }
 @media (max-width: 520px) {
@@ -460,4 +460,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .g-page .hero-topbar .wordmark span { font-size: 1rem; }
   .g-page .hero-topbar .hero-tag { font-size: .66rem; line-height: 1.25; padding: 8px 10px; }
   .g-page .hero-inner { padding-top: 18px; }
+}
+
+
+/* A stronger flat amber CTA, sized to its label rather than a fixed width. */
+.g-page .showcase-actions .btn.primary {
+  width: fit-content; min-width: 0; max-width: 100%;
+  min-height: 52px; padding: 12px 30px; font-size: 1rem; line-height: 1.25;
+}
+@media (max-width: 520px) {
+  .g-page .showcase-actions .btn.primary { padding-inline: 26px; font-size: .97rem; }
 }
