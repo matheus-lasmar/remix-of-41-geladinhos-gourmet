@@ -337,18 +337,28 @@ function PreviewRail({
 }
 
 function Index() {
-  const heroActionsRef = useRef<HTMLDivElement>(null);
+  const heroCtaRef = useRef<HTMLAnchorElement>(null);
+  const finalCtaRef = useRef<HTMLAnchorElement>(null);
+  const completePurchaseRef = useRef<HTMLButtonElement>(null);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [zoomed, setZoomed] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
-    const target = heroActionsRef.current;
-    if (!target) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setShowFloatingCta(!(entry?.isIntersecting ?? true)),
-      { threshold: 0.01 },
+    const targets = [heroCtaRef.current, finalCtaRef.current, completePurchaseRef.current].filter(
+      (target): target is HTMLAnchorElement | HTMLButtonElement => target !== null,
     );
-    observer.observe(target);
+    if (!targets.length) return;
+    const visible = new Map<Element, boolean>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visible.set(entry.target, entry.isIntersecting && entry.intersectionRatio > 0);
+        }
+        setShowFloatingCta(visible.size === targets.length && ![...visible.values()].some(Boolean));
+      },
+      { threshold: [0, 0.01] },
+    );
+    targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
 
@@ -390,8 +400,8 @@ function Index() {
                   alt="Imagem principal original do produto 50 Salgados da Folia"
                 />
               </div>
-              <div className="actions showcase-actions" ref={heroActionsRef}>
-                <a className="btn primary" href="#plano-completo">Ver Plano Completo</a>
+              <div className="actions showcase-actions">
+                <a ref={heroCtaRef} className="btn primary" href="#plano-completo">Ver Plano Completo</a>
                 <a className="btn secondary" href="#amostras">Conhecer as receitas</a>
               </div>
             </div>
@@ -489,7 +499,22 @@ function Index() {
                 <li>6 bônus exclusivos do plano Completo</li>
                 <li>Material digital para consulta</li>
               </ul>
-              <button type="button" className="btn primary" disabled>Pagamento indisponível nesta prévia</button>
+              <div className="plan-bonuses">
+                <p>Seus 6 bônus exclusivos:</p>
+                <ul>
+                  {bonuses.map((bonus) => (
+                    <li key={bonus.number}><span aria-hidden="true">✓</span>{bonus.title}</li>
+                  ))}
+                </ul>
+              </div>
+              <button ref={completePurchaseRef} type="button" className="btn primary" disabled>Pagamento indisponível nesta prévia</button>
+              <div className="plan-trust" aria-label="Compra segura, acesso imediato e material digital">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2 3.5 5.5v6.3c0 4.7 3.5 8 8.5 10.2 5-2.2 8.5-5.5 8.5-10.2V5.5L12 2Z"/>
+                  <path d="m8 12 2.8 2.8L16 9.6"/>
+                </svg>
+                <span>Compra segura <i aria-hidden="true">·</i> Acesso imediato <i aria-hidden="true">·</i> Material digital</span>
+              </div>
             </article>
             <article className="plan">
               <p className="tag">PLANO BÁSICO</p>
@@ -540,7 +565,7 @@ function Index() {
         <Section id="oferta-final" label="SALGADOS DA FOLIA · CARNAVAL 2027" heading="Prepare suas receitas e organize o cardápio da folia." tone="tint">
           <div className="final-offer">
             <p>Conheça a coleção completa com 50 receitas ilustradas e seis bônus exclusivos.</p>
-            <a className="btn primary" href="#plano-completo">Ver Plano Completo</a>
+            <a ref={finalCtaRef} className="btn primary" href="#plano-completo">Ver Plano Completo</a>
           </div>
         </Section>
       </main>
