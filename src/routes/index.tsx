@@ -169,120 +169,162 @@ function PreviewRail({
   const direction = module.name === "Fritos" ? 1 : -1;
   const cards = previews.filter((preview) => preview.module === module.name);
   const railRef = useRef<HTMLDivElement>(null);
-  const periodRef = useRef(0);
-  const interactionUntil = useRef(0);
-  const heldPointer = useRef<{ id: number; started: number; x: number; y: number; moved: boolean } | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const suppressClickUntil = useRef(0);
-  const [overflowing, setOverflowing] = useState(false);
-
-  // The middle copy is the accessible list. Two identical visual copies make
-  // the end and beginning line up exactly, including the gap between cards.
-  function centerPosition(left: number, period: number) {
-    return period + (((left - period) % period + period) % period);
-  }
 
   useEffect(() => {
-    // Window listeners also handle releasing outside the carousel. Do not take
-    // pointer capture: normal taps and native mobile scrolling must still work.
-    function move(event: PointerEvent) {
-      const held = heldPointer.current;
-      if (held?.id === event.pointerId &&
-        Math.hypot(event.clientX - held.x, event.clientY - held.y) > 8) held.moved = true;
+    const rail = railRef.current;
+    const track = trackRef.current;
+    if (!autoPlay || !rail || !track) return;
+
+    const speed = 30; // pixels per second, including fractional pixels
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animation: Animation | null = null;
+    let period = 0;
+    let duration = 0;
+    let held: { id: number; started: number; x: number; y: number; offset: number; moved: boolean } | null = null;
+    let resumeTimer: number | undefined;
+    let wheelPaused = false;
+    let keyboardFocused = false;
+    let visible = true;
+
+    const wrap = (n: number, size: number) => ((n % size) + size) % size;
+    function offset() {
+      if (!animation || !duration) return 0;
+      const progress = wrap(Number(animation.currentTime ?? 0), duration) / duration;
+      return direction === 1 ? progress * period : (1 - progress) * period;
     }
-    function release(event: PointerEvent) {
-      const held = heldPointer.current;
+    function seek(x: number) {
+      if (!animation || !period) return;
+      const progress = wrap(x, period) / period;
+      animation.currentTime = (direction === 1 ? progress : 1 - progress) * duration;
+    }
+    function updatePlayback() {
+      if (!animation) return;
+      if (held || wheelPaused || keyboardFocused || !visible || reducedMotion.matches || document.hidden) {
+        animation.pause();
+      } else {
+        animation.play();
+      }
+    }
+    function measure() {
+      const first = track.children[0];
+      const middle = track.children[cards.length];
+      if (!first || !middle) return;
+      const next = middle.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      if (next <= 0 || Math.abs(next - period) < .1) return;
+      const relative = period ? offset() / period : 0;
+      animation?.cancel();
+      period = next;
+      duration = period / speed * 1000;
+      // The browser compositor interpolates subpixels at the display refresh
+      // rate. No main-thread scrollLeft writes or rounded-pixel stepping.
+      animation = track.animate(
+        [
+          { transform: `translate3d(-${period}px, 0, 0)` },
+          { transform: `translate3d(-${2 * period}px, 0, 0)` },
+        ],
+        { duration, iterations: Infinity, easing: "linear", direction: direction === 1 ? "normal" : "reverse" },
+      );
+      seek(relative * period);
+      updatePlayback();
+    }
+    function down(event: PointerEvent) {
+      if (!event.isPrimary || event.button !== 0) return;
+      suppressClickUntil.current = 0;
+      held = { id: event.pointerId, started: Date.now(), x: event.clientX, y: event.clientY, offset: offset(), moved: false };
+      updatePlayback();
+    }
+    function move(event: PointerEvent) {
       if (!held || held.id !== event.pointerId) return;
-      const cancelled = event.type === "pointercancel";
-      if (cancelled || held.moved || Date.now() - held.started >= 250) {
+      const dx = event.clientX - held.x;
+      const dy = event.clientY - held.y;
+      if (!held.moved && Math.hypot(dx, dy) > 8) held.moved = true;
+      if (held.moved && Math.abs(dx) > Math.abs(dy)) {
+        seek(held.offset - dx);
+        if (event.cancelable) event.preventDefault();
+      }
+    }
+    function release(event?: PointerEvent) {
+      if (!held || (event && held.id !== event.pointerId)) return;
+      if (!event || event.type === "pointercancel" || held.moved || Date.now() - held.started >= 250) {
         suppressClickUntil.current = Date.now() + 500;
       }
-      heldPointer.current = null;
-      // A native touch swipe may have momentum after pointercancel. A stationary
-      // hold resumes immediately on pointerup.
-      if (cancelled) interactionUntil.current = Date.now() + 250;
+      held = null;
+      updatePlayback();
     }
-    function clearHold() {
-      heldPointer.current = null;
-      suppressClickUntil.current = 0;
+    function wheel(event: WheelEvent) {
+      const delta = event.shiftKey ? event.deltaY || event.deltaX : event.deltaX;
+      if (!delta || (!event.shiftKey && Math.abs(delta) <= Math.abs(event.deltaY))) return;
+      if (event.cancelable) event.preventDefault();
+      wheelPaused = true;
+      updatePlayback();
+      seek(offset() + delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientWidth : 1));
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => { wheelPaused = false; updatePlayback(); }, 650);
     }
-    window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("pointerup", release, { passive: true });
-    window.addEventListener("pointercancel", release, { passive: true });
-    window.addEventListener("blur", clearHold);
+    function focusIn(event: FocusEvent) {
+      const target = event.target;
+      if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+      const card = target.closest(".preview-card");
+      if (!card) return;
+      keyboardFocused = true;
+      updatePlayback();
+      const first = track.children[0];
+      if (first) seek(card.getBoundingClientRect().left - first.getBoundingClientRect().left - period);
+    }
+    function focusOut(event: FocusEvent) {
+      if (event.relatedTarget instanceof Node && rail.contains(event.relatedTarget)) return;
+      keyboardFocused = false;
+      updatePlayback();
+    }
+    const resize = new ResizeObserver(measure);
+    resize.observe(rail);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePlayback();
+    });
+    observer.observe(rail);
+    measure();
+    rail.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move, { passive: false });
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    const blur = () => release();
+    window.addEventListener("blur", blur);
+    rail.addEventListener("wheel", wheel, { passive: false });
+    rail.addEventListener("focusin", focusIn);
+    rail.addEventListener("focusout", focusOut);
+    document.addEventListener("visibilitychange", updatePlayback);
+    reducedMotion.addEventListener("change", updatePlayback);
     return () => {
+      animation?.cancel();
+      resize.disconnect();
+      observer.disconnect();
+      window.clearTimeout(resumeTimer);
+      rail.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", release);
       window.removeEventListener("pointercancel", release);
-      window.removeEventListener("blur", clearHold);
+      window.removeEventListener("blur", blur);
+      rail.removeEventListener("wheel", wheel);
+      rail.removeEventListener("focusin", focusIn);
+      rail.removeEventListener("focusout", focusOut);
+      document.removeEventListener("visibilitychange", updatePlayback);
+      reducedMotion.removeEventListener("change", updatePlayback);
     };
-  }, []);
+  }, [autoPlay, direction, cards.length]);
 
-  useEffect(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const measure = () => {
-      if (!autoPlay) {
-        setOverflowing(rail.scrollWidth - rail.clientWidth > 2);
-        return;
-      }
-      const first = rail.children[0];
-      const middle = rail.children[cards.length];
-      if (!first || !middle) return;
-      const period = middle.getBoundingClientRect().left - first.getBoundingClientRect().left;
-      if (period <= 0) return;
-      const oldPeriod = periodRef.current;
-      const relative = oldPeriod > 0
-        ? (((rail.scrollLeft % oldPeriod) + oldPeriod) % oldPeriod) / oldPeriod
-        : 0;
-      periodRef.current = period;
-      setOverflowing(period > rail.clientWidth + 2);
-      if (oldPeriod !== period) rail.scrollLeft = period * (1 + relative);
-    };
-    measure();
-    const resize = new ResizeObserver(measure);
-    resize.observe(rail);
-    return () => resize.disconnect();
-  }, [autoPlay, cards.length]);
-
-  useEffect(() => {
-    if (!autoPlay || !overflowing) return;
-    const rail = railRef.current;
-    if (!rail) return;
-    let frame = 0;
-    let lastTime = 0;
-    let position = rail.scrollLeft;
-    let written = rail.scrollLeft;
-    const speed = 30; // pixels per second
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    function tick(now: number) {
-      if (!rail) return;
-      const elapsed = lastTime === 0 ? 0 : Math.min(now - lastTime, 50);
-      lastTime = now;
-      const focus = document.activeElement;
-      const interacting =
-        heldPointer.current !== null ||
-        Date.now() < interactionUntil.current ||
-        (focus && rail.contains(focus) && focus.matches(":focus-visible"));
-      if (interacting || reducedMotion.matches || document.hidden) {
-        position = written = rail.scrollLeft;
-      } else {
-        // Track fractional pixels separately from the rounded DOM scrollLeft.
-        // If the user has scrolled or the rail was resized, adopt that position.
-        if (Math.abs(rail.scrollLeft - written) > 1) position = rail.scrollLeft;
-        const period = periodRef.current;
-        if (period > rail.clientWidth) {
-          position = centerPosition(position + direction * speed * elapsed / 1000, period);
-          rail.scrollLeft = position;
-          written = rail.scrollLeft;
-        }
-      }
-      frame = window.requestAnimationFrame(tick);
-    }
-
-    frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
-  }, [autoPlay, direction, overflowing]);
+  const renderCards = (copies: number[]) => copies.flatMap((copy) =>
+    cards.map((preview) => (
+      <PreviewCard
+        key={copy + "-" + preview.number}
+        preview={preview}
+        onOpen={onOpen}
+        duplicate={copy !== 1}
+      />
+    )),
+  );
 
   return (
     <section className="preview-module" data-module={module.name} aria-label={module.name}>
@@ -290,18 +332,7 @@ function PreviewRail({
         <h3>{module.name}</h3>
       </div>
       <div className={"preview-rail" + (autoPlay ? " preview-rail-loop" : "")} ref={railRef}
-        onPointerDown={(event) => {
-          if (!event.isPrimary || event.button !== 0) return;
-          heldPointer.current = {
-            id: event.pointerId, started: Date.now(),
-            x: event.clientX, y: event.clientY, moved: false,
-          };
-          interactionUntil.current = 0;
-          suppressClickUntil.current = 0;
-        }}
         onClickCapture={(event) => {
-          // A deliberate short tap still opens the original zoom lightbox.
-          // Holding or swiping a card must not open it on release.
           if (event.detail > 0 && Date.now() < suppressClickUntil.current) {
             event.preventDefault();
             event.stopPropagation();
@@ -309,23 +340,11 @@ function PreviewRail({
           }
         }}
         onContextMenu={(event) => {
-          if (heldPointer.current || Date.now() < suppressClickUntil.current) event.preventDefault();
-        }}
-        onWheel={(event) => {
-          if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
-            interactionUntil.current = Date.now() + 3200;
-          }
+          if (autoPlay) event.preventDefault();
         }}>
-        {(autoPlay ? [0, 1, 2] : [1]).flatMap((copy) =>
-          cards.map((preview) => (
-            <PreviewCard
-              key={copy + "-" + preview.number}
-              preview={preview}
-              onOpen={onOpen}
-              duplicate={copy !== 1}
-            />
-          )),
-        )}
+        {autoPlay
+          ? <div className="preview-track" ref={trackRef}>{renderCards([0, 1, 2])}</div>
+          : renderCards([1])}
       </div>
     </section>
   );

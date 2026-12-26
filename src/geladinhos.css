@@ -97,7 +97,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .g-page .preview-module-head { margin-bottom: 16px; text-align: center; }
 .g-page .preview-module-head h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.1rem); }
 .g-page .preview-rail { display: grid; grid-auto-flow: column; grid-auto-columns: max(190px, 24%); gap: 14px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: 3px 2px 14px; scrollbar-width: thin; }
-.g-page .preview-rail-loop { scroll-snap-type: none; scroll-behavior: auto; overflow-anchor: none; scrollbar-width: none; user-select: none; -webkit-touch-callout: none; }
+.g-page .preview-rail-loop { display: block; overflow: hidden; overflow: clip; scroll-snap-type: none; scroll-behavior: auto; overflow-anchor: none; scrollbar-width: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-y; }
+.g-page .preview-track { display: grid; width: 100%; grid-auto-flow: column; grid-auto-columns: inherit; gap: inherit; will-change: transform; }
+.g-page .preview-track .preview-card { scroll-snap-align: none; }
+.g-page .preview-track .preview-image-button { touch-action: pan-y; }
 .g-page .preview-rail-loop::-webkit-scrollbar { display: none; }
 .g-page .preview-module[data-module="Especiais"] {
   padding: 30px 12px 16px;
