@@ -163,7 +163,6 @@ function PreviewRail({
   const interactionUntil = useRef(0);
   const heldPointer = useRef<{ id: number; started: number; x: number; y: number; moved: boolean } | null>(null);
   const suppressClickUntil = useRef(0);
-  const [paused, setPaused] = useState(false);
   const [overflowing, setOverflowing] = useState(false);
 
   // The middle copy is the accessible list. Two identical visual copies make
@@ -236,14 +235,14 @@ function PreviewRail({
   }, [autoPlay, cards.length]);
 
   useEffect(() => {
-    if (!autoPlay || paused || !overflowing) return;
+    if (!autoPlay || !overflowing) return;
     const rail = railRef.current;
     if (!rail) return;
     let frame = 0;
     let lastTime = 0;
     let position = rail.scrollLeft;
     let written = rail.scrollLeft;
-    const speed = 58; // pixels per second
+    const speed = 38; // pixels per second
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function tick(now: number) {
@@ -273,26 +272,12 @@ function PreviewRail({
 
     frame = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frame);
-  }, [autoPlay, direction, paused, overflowing]);
+  }, [autoPlay, direction, overflowing]);
 
   return (
-    <section className="preview-module" data-module={module.name} aria-label={"Módulo " + module.name}>
+    <section className="preview-module" data-module={module.name} aria-label={module.name}>
       <div className="preview-module-head">
-        <div>
-          <p className="tag">MÓDULO · {module.name.toUpperCase()}</p>
-          <h3>{module.name}</h3>
-          <p>{module.description}</p>
-        </div>
-        <div className="preview-module-actions">
-          <span className="module-count">{module.count}</span>
-          {autoPlay && overflowing && (
-            <div className="preview-controls" aria-label={"Controles de " + module.name}>
-              <button type="button" onClick={() => setPaused((value) => !value)}
-                aria-label={(paused ? "Retomar" : "Pausar") + " avanço automático de " + module.name}
-                aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>
-            </div>
-          )}
-        </div>
+        <h3>{module.name}</h3>
       </div>
       <div className={"preview-rail" + (autoPlay ? " preview-rail-loop" : "")} ref={railRef}
         onPointerDown={(event) => {
@@ -336,15 +321,45 @@ function PreviewRail({
   );
 }
 
+function PlanTrust() {
+  return (
+    <div className="plan-trust" aria-label="Compra segura, acesso imediato e material digital">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2 3.5 5.5v6.3c0 4.7 3.5 8 8.5 10.2 5-2.2 8.5-5.5 8.5-10.2V5.5L12 2Z"/>
+        <path d="m8 12 2.8 2.8L16 9.6"/>
+      </svg>
+      <span>Compra segura <i aria-hidden="true">·</i> Acesso imediato <i aria-hidden="true">·</i> Material digital</span>
+    </div>
+  );
+}
+
+function PaymentTrust() {
+  return (
+    <div className="payment-trust" aria-label="Informações de segurança do pagamento">
+      <div className="payment-trust-badges">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 3.5 5.5v6.3c0 4.7 3.5 8 8.5 10.2 5-2.2 8.5-5.5 8.5-10.2V5.5L12 2Z"/><path d="m8 12 2.8 2.8L16 9.6"/></svg>Pagamento seguro</span>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3 4.5 4.5a3 3 0 0 0 2 1H20l3 3-3 3h-1.5a3 3 0 0 0-2 1L12 20l-4.5-4.5a3 3 0 0 0-2-1H4l-3-3 3-3h1.5a3 3 0 0 0 2-1Z"/><path d="m8 9 4 4 4-4"/></svg>Pix</span>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Privacidade</span>
+      </div>
+      <p>Meios de pagamento e condições de segurança serão confirmados no checkout quando estiver disponível.</p>
+      <div className="satisfaction-trust">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="24" cy="24" r="20"/><path d="m15 24 6 6 12-12"/><circle cx="24" cy="24" r="16" strokeDasharray="1 4"/></svg>
+        <div><strong>Garantia de satisfação</strong><p>As condições da garantia serão informadas antes da compra.</p></div>
+      </div>
+    </div>
+  );
+}
+
 function Index() {
   const heroCtaRef = useRef<HTMLAnchorElement>(null);
   const finalCtaRef = useRef<HTMLAnchorElement>(null);
+  const footerCtaRef = useRef<HTMLAnchorElement>(null);
   const completePurchaseRef = useRef<HTMLButtonElement>(null);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [zoomed, setZoomed] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
-    const targets = [heroCtaRef.current, finalCtaRef.current, completePurchaseRef.current].filter(
+    const targets = [heroCtaRef.current, finalCtaRef.current, footerCtaRef.current, completePurchaseRef.current].filter(
       (target): target is HTMLAnchorElement | HTMLButtonElement => target !== null,
     );
     if (!targets.length) return;
@@ -401,7 +416,7 @@ function Index() {
                 />
               </div>
               <div className="actions showcase-actions">
-                <a ref={heroCtaRef} className="btn primary" href="#plano-completo">Ver Plano Completo</a>
+                <a ref={heroCtaRef} className="btn primary cta-shine" href="#plano-completo">Ver Plano Completo</a>
                 <a className="btn secondary" href="#amostras">Conhecer as receitas</a>
               </div>
             </div>
@@ -508,13 +523,7 @@ function Index() {
                 </ul>
               </div>
               <button ref={completePurchaseRef} type="button" className="btn primary" disabled>Pagamento indisponível nesta prévia</button>
-              <div className="plan-trust" aria-label="Compra segura, acesso imediato e material digital">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2 3.5 5.5v6.3c0 4.7 3.5 8 8.5 10.2 5-2.2 8.5-5.5 8.5-10.2V5.5L12 2Z"/>
-                  <path d="m8 12 2.8 2.8L16 9.6"/>
-                </svg>
-                <span>Compra segura <i aria-hidden="true">·</i> Acesso imediato <i aria-hidden="true">·</i> Material digital</span>
-              </div>
+              <PlanTrust />
             </article>
             <article className="plan">
               <p className="tag">PLANO BÁSICO</p>
@@ -528,8 +537,10 @@ function Index() {
                 <li>Material digital para consulta</li>
               </ul>
               <button type="button" className="btn secondary" disabled>Pagamento indisponível nesta prévia</button>
+              <PlanTrust />
             </article>
           </div>
+          <PaymentTrust />
           <p className="sample-note">Esta é uma prévia de apresentação. Nenhum pagamento ou checkout está ativo nesta página.</p>
         </Section>
 
@@ -565,15 +576,16 @@ function Index() {
         <Section id="oferta-final" label="SALGADOS DA FOLIA · CARNAVAL 2027" heading="Prepare suas receitas e organize o cardápio da folia." tone="tint">
           <div className="final-offer">
             <p>Conheça a coleção completa com 50 receitas ilustradas e seis bônus exclusivos.</p>
-            <a ref={finalCtaRef} className="btn primary" href="#plano-completo">Ver Plano Completo</a>
+            <a ref={finalCtaRef} className="btn primary cta-shine" href="#plano-completo">Ver Plano Completo</a>
           </div>
         </Section>
       </main>
 
       <footer className="g-footer">
         <div className="wrap">
-          <strong>50 Salgados da Folia · Carnaval 2027</strong>
+          <strong className="footer-brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.8 12 2.8 2.8 5.6-5.6"/></svg>50 Salgados da Folia · Carnaval 2027</strong>
           <span>Material digital de apoio. Receitas piloto sujeitas à validação.</span>
+          <a ref={footerCtaRef} className="btn primary cta-shine footer-cta" href="#plano-completo">Ver Plano Completo</a>
           <a href="#topo">Voltar ao topo ↑</a>
         </div>
       </footer>
