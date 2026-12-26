@@ -1,15 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import mainImage from "../assets/salgados-da-folia-principal.webp.asset.json";
-import preview02 from "../assets/preview-02-coxinha-de-frango-com-requeijao.webp.asset.json";
-import preview05 from "../assets/preview-05-bolinha-de-queijo.webp.asset.json";
-import preview08 from "../assets/preview-08-risole-de-carne.webp.asset.json";
-import preview11 from "../assets/preview-11-quibe-tradicional.webp.asset.json";
-import preview13 from "../assets/preview-13-croquete-de-carne.webp.asset.json";
-import preview16 from "../assets/preview-16-bolinho-de-mandioca-com-carne-seca.webp.asset.json";
-import preview22 from "../assets/preview-22-mini-pastel-de-queijo.webp.asset.json";
-import preview24 from "../assets/preview-24-mini-pastel-de-frango.webp.asset.json";
-import preview26 from "../assets/preview-26-enroladinho-de-salsicha-frito.webp.asset.json";
 import styles from "../geladinhos.css?url";
 import themeStyles from "../styles.css?url";
 
@@ -46,29 +37,30 @@ type Preview = {
 
 const previews: Preview[] = [
   { number: "01", name: "Coxinha de frango", module: "Fritos", file: "preview-01-coxinha-de-frango.webp", supplied: true },
-  { number: "02", name: "Coxinha de frango com requeijão", module: "Fritos", file: "preview-02-coxinha-de-frango-com-requeijao.webp", src: preview02.url, supplied: true },
-  { number: "05", name: "Bolinha de queijo", module: "Fritos", file: "preview-05-bolinha-de-queijo.webp", src: preview05.url, supplied: true },
-  { number: "08", name: "Risole de carne", module: "Fritos", file: "preview-08-risole-de-carne.webp", src: preview08.url, supplied: true },
-  { number: "11", name: "Quibe tradicional", module: "Fritos", file: "preview-11-quibe-tradicional.webp", src: preview11.url, supplied: true },
-  { number: "13", name: "Croquete de carne", module: "Fritos", file: "preview-13-croquete-de-carne.webp", src: preview13.url, supplied: true },
-  { number: "16", name: "Bolinho de mandioca com carne-seca", module: "Fritos", file: "preview-16-bolinho-de-mandioca-com-carne-seca.webp", src: preview16.url, supplied: true },
-  { number: "21", name: "Mini pastel de carne", module: "Fritos", file: "preview-21-mini-pastel-de-carne.webp" },
-  { number: "22", name: "Mini pastel de queijo", module: "Fritos", file: "preview-22-mini-pastel-de-queijo.webp", src: preview22.url, supplied: true },
-  { number: "24", name: "Mini pastel de frango", module: "Fritos", file: "preview-24-mini-pastel-de-frango.webp", src: preview24.url, supplied: true },
-  { number: "26", name: "Enroladinho de salsicha frito", module: "Fritos", file: "preview-26-enroladinho-de-salsicha-frito.webp", src: preview26.url, supplied: true },
-  { number: "28", name: "Dadinho de tapioca", module: "Fritos", file: "preview-28-dadinho-de-tapioca.webp" },
-  { number: "31", name: "Mini esfiha de carne", module: "Assados", file: "preview-31-mini-esfiha-de-carne.webp" },
-  { number: "33", name: "Mini esfiha de queijo", module: "Assados", file: "preview-33-mini-esfiha-de-queijo.webp" },
-  { number: "34", name: "Mini empada de frango", module: "Assados", file: "preview-34-mini-empada-de-frango.webp" },
-  { number: "39", name: "Mini pizza de calabresa", module: "Assados", file: "preview-39-mini-pizza-de-calabresa.webp" },
-  { number: "41", name: "Pão", module: "Assados", file: "preview-41-pao.webp" },
-  { number: "43", name: "Coxinha de cogumelos", module: "Especiais", file: "preview-43-coxinha-de-cogumelos.webp" },
-  { number: "45", name: "Bolinho de abóbora com carne-seca", module: "Especiais", file: "preview-45-bolinho-de-abobora-com-carne-seca.webp" },
+  { number: "02", name: "Coxinha de frango com requeijão", module: "Fritos", file: "preview-02-coxinha-de-frango-com-requeijao.webp", src: "/images/previews-numbered/preview-02-coxinha-de-frango-com-requeijao.webp", supplied: true },
+  { number: "03", name: "Bolinha de queijo", module: "Fritos", file: "preview-03-bolinha-de-queijo.webp", src: "/images/previews-numbered/preview-03-bolinha-de-queijo.webp", supplied: true },
+  { number: "04", name: "Risole de carne", module: "Fritos", file: "preview-04-risole-de-carne.webp", src: "/images/previews-numbered/preview-04-risole-de-carne.webp", supplied: true },
+  { number: "05", name: "Quibe tradicional", module: "Fritos", file: "preview-05-quibe-tradicional.webp", src: "/images/previews-numbered/preview-05-quibe-tradicional.webp", supplied: true },
+  { number: "06", name: "Croquete de carne", module: "Fritos", file: "preview-06-croquete-de-carne.webp", src: "/images/previews-numbered/preview-06-croquete-de-carne.webp", supplied: true },
+  { number: "07", name: "Bolinho de mandioca com carne-seca", module: "Fritos", file: "preview-07-bolinho-de-mandioca-com-carne-seca.webp", src: "/images/previews-numbered/preview-07-bolinho-de-mandioca-com-carne-seca.webp", supplied: true },
+  { number: "08", name: "Mini pastel de carne", module: "Fritos", file: "preview-08-mini-pastel-de-carne.webp", src: "/images/previews-numbered/preview-08-mini-pastel-de-carne.webp" },
+  { number: "09", name: "Mini pastel de queijo", module: "Fritos", file: "preview-09-mini-pastel-de-queijo.webp", src: "/images/previews-numbered/preview-09-mini-pastel-de-queijo.webp", supplied: true },
+  { number: "10", name: "Mini pastel de frango", module: "Fritos", file: "preview-10-mini-pastel-de-frango.webp", src: "/images/previews-numbered/preview-10-mini-pastel-de-frango.webp", supplied: true },
+  { number: "11", name: "Enroladinho de salsicha frito", module: "Fritos", file: "preview-11-enroladinho-de-salsicha-frito.webp", src: "/images/previews-numbered/preview-11-enroladinho-de-salsicha-frito.webp", supplied: true },
+  { number: "12", name: "Dadinho de tapioca", module: "Fritos", file: "preview-12-dadinho-de-tapioca.webp", src: "/images/previews-numbered/preview-12-dadinho-de-tapioca.webp" },
+  { number: "13", name: "Mini esfiha de carne", module: "Assados", file: "preview-13-mini-esfiha-de-carne.webp", src: "/images/previews-numbered/preview-13-mini-esfiha-de-carne.webp" },
+  { number: "14", name: "Mini esfiha de queijo", module: "Assados", file: "preview-14-mini-esfiha-de-queijo.webp", src: "/images/previews-numbered/preview-14-mini-esfiha-de-queijo.webp" },
+  { number: "15", name: "Mini empada de frango", module: "Assados", file: "preview-15-mini-empada-de-frango.webp", src: "/images/previews-numbered/preview-15-mini-empada-de-frango.webp" },
+  { number: "16", name: "Mini pizza de calabresa", module: "Assados", file: "preview-16-mini-pizza-de-calabresa.webp", src: "/images/previews-numbered/preview-16-mini-pizza-de-calabresa.webp" },
+  { number: "17", name: "Pão", module: "Assados", file: "preview-17-pao.webp", src: "/images/previews-numbered/preview-17-pao.webp" },
+  { number: "18", name: "Mini empada de palmito", module: "Assados", file: "preview-18-mini-empada-de-palmito.webp", src: "/images/previews-numbered/preview-18-mini-empada-de-palmito.webp" },
+  { number: "19", name: "Coxinha de cogumelos", module: "Especiais", file: "preview-19-coxinha-de-cogumelos.webp", src: "/images/previews-numbered/preview-19-coxinha-de-cogumelos.webp" },
+  { number: "20", name: "Bolinho de abóbora com carne-seca", module: "Especiais", file: "preview-20-bolinho-de-abobora-com-carne-seca.webp", src: "/images/previews-numbered/preview-20-bolinho-de-abobora-com-carne-seca.webp" },
 ];
 
 const modules = [
   { name: "Fritos" as const, description: "Clássicos crocantes para porções, festas e encomendas.", count: "12 amostras" },
-  { name: "Assados" as const, description: "Opções de forno para variar o cardápio da folia.", count: "5 amostras" },
+  { name: "Assados" as const, description: "Opções de forno para variar o cardápio da folia.", count: "6 amostras" },
   { name: "Especiais" as const, description: "Combinações diferentes para ampliar as escolhas.", count: "2 amostras" },
 ];
 
@@ -326,7 +318,7 @@ function Index() {
 
         <Section id="amostras" label="AMOSTRAS DO MATERIAL" heading="Veja o que você vai preparar.">
           <p className="section-intro">
-            19 amostras ilustradas no total: 12 de fritos, 5 de assados e 2 especiais. As fichas são amostras piloto, com rendimento estimado, e devem passar por validação antes de serem comercializadas.
+            20 amostras ilustradas no total: 12 de fritos, 6 de assados e 2 especiais. As fichas são amostras piloto, com rendimento estimado, e devem passar por validação antes de serem comercializadas.
           </p>
           <div className="preview-modules">
             {modules.map((module) => (
@@ -334,7 +326,7 @@ function Index() {
             ))}
           </div>
           <p className="sample-note">
-            As fichas são amostras de apresentação. Não representam um download das 19 receitas completas nem substituem conferência técnica de ingredientes, medidas, alergênicos, preparo e conservação.
+            As fichas são amostras de apresentação. Não representam um download das 20 receitas completas nem substituem conferência técnica de ingredientes, medidas, alergênicos, preparo e conservação.
           </p>
         </Section>
 
