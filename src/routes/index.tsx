@@ -72,6 +72,15 @@ const modules = [
   { name: "Especiais" as const, description: "Combinações diferentes para ampliar as escolhas.", count: "2 amostras" },
 ];
 
+const bonuses = [
+  { number: "01", title: "Massas e recheios coringa", description: "6 massas e 10 recheios para variar o cardápio." },
+  { number: "02", title: "Produção em escala", description: "Organize lotes de 50, 100 e 200 unidades." },
+  { number: "03", title: "Do freezer à entrega", description: "Organize, conserve e transporte com boas práticas." },
+  { number: "04", title: "Combos da Folia", description: "10 ideias de porções e caixas para vender." },
+  { number: "05", title: "Planilha de precificação", description: "Calcule custos e organize o seu preço." },
+  { number: "06", title: "Cardápios editáveis", description: "12 modelos para mostrar seus sabores e porções." },
+];
+
 function Section({
   id,
   label,
@@ -406,24 +415,31 @@ function Index() {
           </div>
         </Section>
 
-        <section id="bonus" hidden aria-hidden="true" aria-label="Seis bônus do Plano Completo">
-          <div className="wrap">
-            <div className="section-head">
-              <p className="tag">EXCLUSIVO DO COMPLETO</p>
-              <h2>Seis bônus para complementar sua coleção.</h2>
-            </div>
-            <div className="bonus-grid">
-              {Array.from({ length: 6 }, (_, index) => (
-                <article className="bonus-card" key={index}>
-                  <div className="bonus-image-slot" aria-hidden="true" />
-                  <p className="tag">BÔNUS {String(index + 1).padStart(2, "0")}</p>
-                  <h3 />
-                  <p />
-                </article>
-              ))}
-            </div>
+        <Section id="bonus" label="EXCLUSIVO DO COMPLETO" heading="Seis bônus para complementar sua coleção.">
+          <p className="section-intro">
+            Além das 50 receitas, o Plano Completo reúne materiais digitais para organizar o cardápio, a produção e as encomendas.
+          </p>
+          <div className="bonus-grid">
+            {bonuses.map((bonus) => (
+              <article className="bonus-card" key={bonus.number}>
+                <img
+                  className="bonus-image"
+                  src={"/images/bonus/bonus-" + bonus.number + ".webp"}
+                  alt=""
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="bonus-copy">
+                  <p className="tag">BÔNUS {bonus.number}</p>
+                  <h3>{bonus.title}</h3>
+                  <p>{bonus.description}</p>
+                </div>
+              </article>
+            ))}
           </div>
-        </section>
+        </Section>
 
         <Section id="passo-a-passo" label="COMO USAR" heading="Da escolha da receita à hora de servir." tone="tint">
           <ol className="steps">
