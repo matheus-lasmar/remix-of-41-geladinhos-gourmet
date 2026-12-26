@@ -441,3 +441,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .g-page .special-ingredient svg { width: 35px; height: 32px; }
 @media (max-width: 520px) { .g-page .special-ingredient svg { width: 29px; height: 27px; } }
+
+
+/* Keep the gold season label level with the wordmark at the top. */
+.g-page .hero-topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.g-page .hero-topbar .wordmark { justify-self: start; }
+.g-page .hero-topbar .hero-tag { grid-column: 2; margin: 0; justify-content: center; text-align: center; }
+.g-page .hero-inner { padding-top: 24px; }
+.g-page .medal-number { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.g-page .guarantee-medal-face .medal-side-star { color: #ffdf8e; font-size: 1.05rem; letter-spacing: 0; line-height: 1; text-shadow: 0 1px 3px #c78a3b; }
+@media (max-width: 760px) {
+  .g-page .hero-topbar { display: flex; justify-content: space-between; gap: 8px; }
+  .g-page .hero-topbar .wordmark { font-size: .7rem; letter-spacing: .06em; }
+  .g-page .hero-topbar .hero-tag { font-size: .74rem; padding: 8px 12px; letter-spacing: .06em; }
+}
+@media (max-width: 520px) {
+  .g-page .hero-topbar .wordmark { font-size: .63rem; line-height: 1.25; gap: 5px; }
+  .g-page .hero-topbar .wordmark span { font-size: 1rem; }
+  .g-page .hero-topbar .hero-tag { font-size: .66rem; line-height: 1.25; padding: 8px 10px; }
+  .g-page .hero-inner { padding-top: 18px; }
+}

@@ -368,7 +368,7 @@ function PaymentTrust() {
     <div className="payment-trust" aria-label="Informações de segurança do pagamento">
       <div className="satisfaction-trust">
         <div className="guarantee-medal" aria-hidden="true">
-          <div className="guarantee-medal-face"><span>GARANTIA</span><strong>7</strong><span>DIAS</span><span className="medal-stars">✦ ✦ ✦</span></div>
+          <div className="guarantee-medal-face"><span>GARANTIA</span><div className="medal-number"><span className="medal-side-star">✦</span><strong>7</strong><span className="medal-side-star">✦</span></div><span>DIAS</span><span className="medal-stars">✦ ✦ ✦</span></div>
         </div>
         <div className="guarantee-copy">
           <span className="guarantee-eyebrow">SUA COMPRA PROTEGIDA</span>
@@ -428,12 +428,14 @@ function Index() {
     <div className="g-page" id="topo">
       <header ref={heroRef} className="hero hero-showcase">
         <div className="wrap">
-          <a href="#topo" className="wordmark" aria-label="Salgados da Folia, início">
-            <span aria-hidden="true">✦</span> SALGADOS DA FOLIA
-          </a>
+          <div className="hero-topbar">
+            <a href="#topo" className="wordmark" aria-label="Salgados da Folia, início">
+              <span aria-hidden="true">✦</span> SALGADOS DA FOLIA
+            </a>
+            <span className="hero-tag">RECEITAS PARA A FOLIA 2027</span>
+          </div>
           <div className="hero-inner">
             <div className="hero-copy">
-              <span className="hero-tag">RECEITAS PARA A FOLIA 2027</span>
               <h1>
                 50 Salgados da Folia para fazer em casa ou vender no <em>Carnaval 2027</em>
               </h1>
@@ -474,7 +476,7 @@ function Index() {
 
         <Section id="amostras" label="AMOSTRAS DO MATERIAL" heading="Veja o que você vai preparar.">
           <p className="section-intro">
-            20 amostras ilustradas no total: 12 de fritos, 6 de assados e 2 especiais. As fichas são amostras piloto, com rendimento estimado, e devem passar por validação antes de serem comercializadas.
+            20 amostras no total: 12 de fritos, 6 de assados e 2 especiais. As fichas são amostras, com rendimento estimado, e devem passar por validação antes de serem comercializadas.
           </p>
           <div className="preview-modules">
             {modules.map((module) => (
