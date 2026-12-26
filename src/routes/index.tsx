@@ -150,7 +150,7 @@ function PreviewCard({
               draggable={false}
               onError={() => setFailed(true)}
             />
-            <span className="preview-unnumbered-badge" aria-hidden="true">FICHA</span>
+            <span className="preview-unnumbered-badge" aria-hidden="true" />
           </span>
         )}
       </button>
@@ -537,8 +537,7 @@ function Index() {
         <Section id="planos" label="ESCOLHA SEU PLANO" heading="Escolha a versão que combina com seu objetivo.">
           <div className="plans">
             <article className="plan plan-featured" id="plano-completo">
-              <span className="plan-ribbon">COMPLETO</span>
-              <p className="tag">PLANO COMPLETO</p>
+              <p className="plan-title">PLANO COMPLETO</p>
               <h3>50 Salgados da Folia</h3>
               <p className="plan-description">A coleção completa para preparar em casa ou organizar um cardápio para vender.</p>
               <img
@@ -569,7 +568,7 @@ function Index() {
               <PlanTrust />
             </article>
             <article className="plan">
-              <p className="tag">PLANO BÁSICO</p>
+              <p className="plan-title">PLANO BÁSICO</p>
               <h3>15 receitas clássicas</h3>
               <p className="plan-description">Uma seleção enxuta para começar com receitas tradicionais.</p>
               <div className="price">R$ 9,90 <small>pagamento único</small></div>
@@ -610,15 +609,6 @@ function Index() {
         <Section id="oferta-final" label="SALGADOS DA FOLIA · CARNAVAL 2027" heading="Prepare suas receitas e organize o cardápio da folia." tone="tint">
           <div className="final-offer">
             <p>Conheça a coleção completa com 50 receitas ilustradas e seis bônus exclusivos.</p>
-            <img
-              className="final-product-image"
-              src={mainImage.url}
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              alt="50 Salgados da Folia, edição Carnaval 2027"
-            />
             <div className="actions final-actions">
               <a ref={finalCtaRef} className="btn primary cta-shine" href="#plano-completo">Ver Plano Completo</a>
               <a className="btn secondary" href="#amostras">Conhecer as receitas</a>
@@ -649,7 +639,7 @@ function Index() {
           <button className="lightbox-close" type="button" onClick={() => setZoomed(null)} aria-label="Fechar imagem">×</button>
           <div className="preview-art preview-art-zoom" data-sheet={zoomed.number} onClick={(event) => event.stopPropagation()}>
             <img src={zoomed.src} alt={zoomed.alt} />
-            <span className="preview-unnumbered-badge" aria-hidden="true">FICHA</span>
+            <span className="preview-unnumbered-badge" aria-hidden="true" />
           </div>
         </div>
       )}
